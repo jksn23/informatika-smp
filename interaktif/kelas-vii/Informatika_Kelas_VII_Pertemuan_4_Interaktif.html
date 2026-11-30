@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112c39">
+  <title>Lab Biner: Peminjaman Ruang | Informatika VII · Pertemuan 4</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #112c39;
+      --ink-soft: #48616a;
+      --paper: #f7f8f4;
+      --white: #ffffff;
+      --teal: #087e7c;
+      --teal-soft: #dcf5ed;
+      --coral: #e36e4e;
+      --orange-soft: #fff1e8;
+      --line: #d7e2df;
+      --shadow: 0 18px 46px rgba(17,44,57,.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.56 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #ffbd59; outline-offset: 3px; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1100px, calc(100% - 36px)); margin-inline: auto; }
+    .hero { background: #112c39; color: white; overflow: hidden; position: relative; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 78% 23%, rgba(74,198,169,.19), transparent 38%), linear-gradient(130deg, transparent 50%, rgba(255,255,255,.035) 50%); pointer-events: none; }
+    .hero-inner { position: relative; padding: 70px 0 67px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+    .kicker { font-size: 12px; font-weight: 850; text-transform: uppercase; letter-spacing: .15em; color: #85e0ce; }
+    h1 { font-size: clamp(2.5rem, 6.5vw, 5.2rem); line-height: 1.06; letter-spacing: -.055em; margin: 16px 0; max-width: 700px; }
+    h1 em { color: #9bedcb; font-style: normal; }
+    .hero p { font-size: 1.07rem; color: #d6e8e8; max-width: 540px; margin: 0 0 24px; }
+    .chips { display: flex; gap: 9px; flex-wrap: wrap; }
+    .chip { font-size: 13px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.24); border-radius: 99px; color: #ecf8f6; font-weight: 650; }
+    .hero-visual { position: relative; min-height: 270px; display: flex; align-items: center; justify-content: center; }
+    .visual-card { width: min(100%, 345px); border: 1px solid rgba(255,255,255,.27); border-radius: 26px; background: rgba(255,255,255,.09); backdrop-filter: blur(8px); padding: 25px; transform: rotate(-4deg); box-shadow: 18px 20px 0 rgba(119,216,193,.13); }
+    .visual-top { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: #c7e6e1; font-weight: 900; }
+    .binary-deck { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; margin: 21px 0; }
+    .binary-deck span { display: grid; place-items: center; height: 43px; border-radius: 12px; background: #d9faf0; color: #075b5c; font-size: 1.5rem; font-weight: 900; }
+    .binary-deck span:nth-child(3n) { background: #ffb28d; color: #462719; }
+    .visual-bottom { display: flex; justify-content: space-between; align-items: center; color: #e8f5f0; font-size: 13px; }
+    .visual-bottom strong { font-size: 22px; }
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 13px; }
+    .nav-links { display: flex; gap: 5px; flex-wrap: wrap; }
+    .nav-links a { border-radius: 99px; text-decoration: none; font-size: 13px; font-weight: 750; padding: 7px 11px; }
+    .nav-links a:hover { background: #e7f3f0; }
+    .progress { display: inline-flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 850; white-space: nowrap; }
+    .progress-track { width: 90px; height: 7px; border-radius: 99px; background: #d8e8e5; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0; background: var(--teal); transition: width .2s; }
+    main { padding: 24px 0 64px; }
+    section { scroll-margin-top: 90px; margin: 28px 0; }
+    .panel { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: clamp(20px, 4.3vw, 34px); box-shadow: var(--shadow); }
+    h2 { font-size: clamp(1.55rem, 3.2vw, 2.25rem); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 10px; }
+    h3 { font-size: 1.1rem; line-height: 1.35; margin: 0 0 10px; }
+    .eyebrow { color: var(--teal); font-size: 12px; text-transform: uppercase; letter-spacing: .15em; font-weight: 900; margin: 0 0 9px; }
+    .lead { color: var(--ink-soft); margin: 0 0 23px; max-width: 760px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 19px; }
+    .mini { border: 1px solid var(--line); background: #fcfdfb; border-radius: 17px; padding: 18px; }
+    .mini p:last-child { margin-bottom: 0; }
+    .bullets { padding-left: 22px; margin-bottom: 0; }
+    .bullets li { padding-bottom: 7px; }
+    .hint { border-left: 4px solid var(--teal); background: var(--teal-soft); padding: 15px 18px; margin: 17px 0; border-radius: 0 13px 13px 0; }
+    .hint.orange { border-color: var(--coral); background: var(--orange-soft); }
+    .small { font-size: 13px; color: var(--ink-soft); }
+    textarea { width: 100%; min-height: 85px; resize: vertical; padding: 12px 13px; border: 1px solid #bccfcb; background: #fff; border-radius: 12px; color: var(--ink); }
+    input[type="number"] { padding: 10px 12px; width: 105px; border: 1px solid #adc7c3; border-radius: 11px; background: white; color: var(--ink); }
+    .label { display: block; font-weight: 750; margin: 11px 0 7px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+    .btn { border: 1px solid transparent; border-radius: 11px; background: var(--ink); color: white; font-weight: 800; padding: 11px 17px; min-height: 44px; }
+    .btn:hover { background: #234c5a; }
+    .btn.primary { background: var(--teal); }
+    .btn.primary:hover { background: #086d6b; }
+    .btn.secondary { background: #ecf5f3; color: var(--ink); border-color: #cadfdb; }
+    .btn.secondary:hover { background: #dcefeb; }
+    .btn:disabled { opacity: .53; cursor: not-allowed; }
+    .feedback { margin: 14px 0 0; padding: 13px 15px; background: #edf4f5; border-radius: 12px; font-size: .96rem; }
+    .feedback.good { background: #dff7eb; color: #115d3d; }
+    .feedback.try { background: #fff0e7; color: #8d3d24; }
+    .map { background: #f1f7f5; border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: grid; grid-template-columns: 1fr 38px 1fr 38px 1fr; align-items: center; gap: 10px; text-align: center; margin: 20px 0; }
+    .map-node { padding: 15px 11px; background: white; border: 1px solid #cbded9; border-radius: 14px; font-weight: 800; }
+    .map-node small { display: block; font-weight: 500; color: var(--ink-soft); margin-top: 5px; }
+    .map-arrow { font-weight: 900; font-size: 24px; color: var(--teal); }
+    .truth { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .truth th, .truth td { text-align: center; border-bottom: 1px solid var(--line); padding: 11px 7px; }
+    .truth th { color: var(--ink-soft); font-size: 13px; }
+    .truth td:last-child { font-weight: 850; }
+    .truth .zero td:last-child { background: #e2f7ef; color: #095f43; }
+    .lab-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 16px; }
+    .source-pill { border-radius: 99px; background: #e4f1ee; padding: 7px 13px; color: #145e5a; font-size: 12px; font-weight: 850; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; font-weight: 750; color: var(--ink-soft); margin-bottom: 18px; }
+    .key { padding: 4px 9px; border-radius: 8px; background: #dff6ee; color: #116048; }
+    .key.busy { background: #fff0e7; color: #a34f32; }
+    .rooms { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 11px; }
+    .room { border: 1px solid var(--line); padding: 12px 9px; border-radius: 14px; background: #fbfdfc; min-width: 0; }
+    .room > strong { display: block; margin-bottom: 9px; font-size: 15px; }
+    .state { display: flex; flex-direction: column; align-items: stretch; text-align: center; gap: 3px; width: 100%; padding: 9px 5px; border: 1px solid #a8d8c6; background: #e3f6ee; color: #155741; border-radius: 9px; margin: 5px 0; font-size: 11px; line-height: 1.32; }
+    .state b { font-size: 14px; }
+    .state.on { background: #fff1e8; border-color: #f5c0a8; color: #8b432c; }
+    .state:hover { filter: brightness(.96); }
+    .room-answer { font-size: 12px; background: #e9f2f5; padding: 7px 4px; margin-top: 8px; border-radius: 8px; font-weight: 800; text-align: center; }
+    .room-answer.vacant { background: #d9f6e9; color: #075e3f; }
+    .lab-form { display: grid; grid-template-columns: minmax(170px, .45fr) 1fr; gap: 16px; margin-top: 20px; align-items: end; }
+    .lab-form .label { margin-top: 0; }
+    .lab-result { border: 1px solid #b8ddd2; border-radius: 15px; background: #f0fbf6; padding: 18px; margin-top: 17px; }
+    .lab-result h3 { margin: 0 0 10px; }
+    .code-line { background: #143845; color: #d1fbe8; padding: 12px 15px; border-radius: 11px; font: 800 16px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 1px; overflow-wrap: anywhere; }
+    .quiz-item { padding: 19px 0; border-bottom: 1px dashed #cbdeda; }
+    .quiz-item:last-child { border-bottom: 0; }
+    .options { display: grid; gap: 8px; margin-top: 10px; }
+    .option { border: 1px solid var(--line); padding: 11px 12px; border-radius: 11px; display: flex; gap: 10px; align-items: baseline; cursor: pointer; background: #fcfdfb; }
+    .option:has(input:checked) { border-color: var(--teal); background: #e8f7f1; }
+    .option input { accent-color: var(--teal); flex: none; }
+    .quiz-explain { padding: 11px 13px; border-radius: 10px; margin-top: 10px; background: #eaf5f0; font-size: 14px; }
+    .quiz-explain.wrong { background: #fff1e8; }
+    .reflection-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .reflection-choice { display: block; border: 1px solid var(--line); border-radius: 13px; padding: 13px; cursor: pointer; }
+    .reflection-choice:has(input:checked) { border-color: var(--teal); background: #edf8f4; }
+    .reflection-choice strong { display: block; margin: 5px 0; }
+    .reflection-choice p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+    .reflection-choice input { accent-color: var(--teal); }
+    footer { margin-top: 25px; color: var(--ink-soft); font-size: 12px; line-height: 1.65; }
+    @media (max-width: 940px) { .rooms { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hero-inner { grid-template-columns: 1fr .7fr; gap: 18px; } .hero-visual { min-height: 230px; } .visual-card { padding: 19px; } .binary-deck span { height: 35px; } }
+    @media (max-width: 690px) { .hero-inner { grid-template-columns: 1fr; padding: 45px 0; } .hero-visual { display: none; } .nav-inner { flex-direction: column; gap: 7px; } .nav-links { justify-content: center; } .grid-2 { grid-template-columns: 1fr; } .map { grid-template-columns: 1fr; gap: 7px; } .map-arrow { transform: rotate(90deg); font-size: 19px; } .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lab-form { grid-template-columns: 1fr; } section { scroll-margin-top: 145px; } .reflection-options { grid-template-columns: 1fr; } }
+    @media (max-width: 390px) { .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav-links a { font-size: 12px; padding: 5px 8px; } .wrap { width: min(100% - 24px, 1100px); } .panel { border-radius: 16px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .progress-bar { transition: none; } }
+    @media print { .hero { background: white; color: var(--ink); } .hero p, .kicker { color: var(--ink); } .hero-inner { padding: 10px 0; } .hero-visual, .nav, .actions, button, .progress { display: none !important; } .panel { box-shadow: none; } section { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="kicker">Informatika kelas VII · Pertemuan 04 · 2 JP</div>
+        <h1>Satu bit.<br><em>Dua keadaan.</em><br>Banyak keputusan.</h1>
+        <p>Selidiki ruang yang dipinjam Senin dan Selasa. Baca kode 0 dan 1, coba ubah datanya, lalu buktikan ruangan mana yang kosong pada kedua hari.</p>
+        <div class="chips"><span class="chip">Representasi data</span><span class="chip">Peminjaman ruang</span><span class="chip">Latihan tanpa internet</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card">
+          <div class="visual-top">Sampel data biner</div>
+          <div class="binary-deck"><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span></div>
+          <div class="visual-bottom"><span>Setiap digit = satu keadaan</span><strong>01</strong></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="nav" aria-label="Navigasi pembelajaran">
+    <div class="wrap nav-inner">
+      <div class="nav-links"><a href="#pemanasan">Pemanasan</a><a href="#konsep">Konsep</a><a href="#ingat">Ingat</a><a href="#lab">Laboratorium</a><a href="#kuis">Kuis</a><a href="#refleksi">Refleksi</a></div>
+      <div class="progress" aria-label="Progres kegiatan"><span id="progressText">0/3 tahap selesai</span><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div></div>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section id="pemanasan" aria-labelledby="pemanasanTitle"><div class="panel">
+      <p class="eyebrow">01 / Mengingat kembali</p><h2 id="pemanasanTitle">Apa yang masih kamu ingat?</h2>
+      <p class="lead">Sebelum membaca materi baru, tutup catatanmu. Jika sudah mempelajari daftar (*list*), jawablah dari ingatan. Kesulitan mengingat adalah bagian wajar dari latihan.</p>
+      <div class="grid-2"><div><label class="label" for="warm1">Apa kegunaan sebuah daftar (*list*)?</label><textarea id="warm1" placeholder="Tulis jawabanmu sendiri ..."></textarea></div><div><label class="label" for="warm2">Mengapa urutan daftar giliran presentasi penting?</label><textarea id="warm2" placeholder="Menurutku, urutan penting karena ..."></textarea></div></div>
+      <div class="actions"><button class="btn secondary" id="warmCheck" type="button">Periksa arah jawaban</button></div>
+      <p id="warmFeedback" class="feedback" role="status" aria-live="polite">Isi kedua jawaban terlebih dahulu, kemudian periksa.</p>
+    </div></section>
+
+    <section id="konsep" aria-labelledby="konsepTitle"><div class="panel">
+      <p class="eyebrow">02 / Pahami pola</p><h2 id="konsepTitle">Bagaimana kejadian berubah menjadi 0 dan 1?</h2>
+      <p class="lead">Pertanyaan “Apakah ruang musik dipinjam?” bisa dijawab <strong>ya</strong> atau <strong>tidak</strong>. Dua kemungkinan ini bisa diwakili satu <strong>bit</strong>, yaitu angka 0 atau 1.</p>
+      <div class="map" aria-label="Peta konsep representasi biner"><div class="map-node">Kejadian nyata<small>Ruang dipinjam?</small></div><span class="map-arrow" aria-hidden="true">→</span><div class="map-node">Aturan kode<small>0 = tidak, 1 = ya</small></div><span class="map-arrow" aria-hidden="true">→</span><div class="map-node">Deret per hari<small>A sampai L, posisi tetap</small></div></div>
+      <div class="grid-2"><div class="mini"><h3>1. Satu ruang, satu posisi</h3><p>Jika urutan ruang <strong>A, B, C</strong>, deret <strong>101</strong> berarti A dipinjam, B tidak dipinjam, C dipinjam.</p><p class="small">Tukar posisi tanpa mengganti label? Arti data ikut berubah.</p></div><div class="mini"><h3>2. Dua hari, satu kesimpulan</h3><p><strong>OR</strong> memberi hasil 1 apabila ruang dipinjam <strong>setidaknya pada salah satu hari</strong>. Hasil 0 berarti tidak dipinjam pada kedua hari.</p><p class="small">OR menyatakan kondisi, bukan penjumlahan biasa.</p></div></div>
+      <div class="hint orange"><strong>Kesepakatan kode untuk latihan ini</strong><br><strong>0 = tidak dipinjam</strong> dan <strong>1 = dipinjam</strong>. Pada masalah lain, arti bit bisa berbeda sesuai aturan yang ditetapkan.</div>
+      <div class="grid-2"><div><h3>Tabel pasangan OR</h3><table class="truth"><thead><tr><th>Senin</th><th>Selasa</th><th>OR</th></tr></thead><tbody><tr class="zero"><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table></div><div class="mini"><h3>Pikirkan sebelum melanjutkan</h3><p>Jika sebuah ruang bernilai <strong>1</strong> pada Senin dan <strong>1</strong> pada Selasa, hasil OR adalah <strong>1</strong>.</p><p>Mengapa hasilnya tidak 2? Karena kita sedang memeriksa apakah <strong>pernah dipinjam</strong> pada kedua hari, bukan menghitung banyak peminjaman.</p></div></div>
+    </div></section>
+
+    <section id="ingat" aria-labelledby="ingatTitle"><div class="panel">
+      <p class="eyebrow">03 / Ingat tanpa melihat</p><h2 id="ingatTitle">Tutup catatan. Tantangan 2 menit.</h2>
+      <p class="lead">Coba tulis arti bit, alasan posisi A–L harus tetap, dan kapan OR menghasilkan 0. Setelah menulis dari ingatan, kamu boleh membuka kembali materi.</p>
+      <label class="label" for="brainText">Catatan dari ingatanku</label><textarea id="brainText" placeholder="Bit adalah ...  Posisi harus tetap karena ...  OR bernilai 0 ketika ..."></textarea>
+      <div class="actions"><button class="btn secondary" id="brainCheck" type="button">Saya selesai mengingat · lihat panduan cek</button></div>
+      <p id="brainFeedback" class="feedback" role="status" aria-live="polite">Tulis beberapa kalimat dari ingatan selama kurang lebih 2 menit.</p>
+    </div></section>
+
+    <section id="lab" aria-labelledby="labTitle"><div class="panel">
+      <p class="eyebrow">04 / Bereksperimen</p><h2 id="labTitle">Laboratorium 12 ruang</h2>
+      <p class="lead">Setiap kartu mewakili satu ruang A–L. Tekan status <strong>Senin</strong> atau <strong>Selasa</strong> untuk menukar 0 ↔ 1. Prediksi ruang yang kosong di <strong>kedua hari</strong>, tulis alasan, lalu periksa.</p>
+      <div class="lab-head"><span class="source-pill" id="scenarioName">Data Buku Guru · VII-BK-05-U</span><div class="actions" style="margin-top:0"><button class="btn secondary" id="originalBtn" type="button">Muat data buku</button><button class="btn secondary" id="practiceBtn" type="button">Skenario latihan</button></div></div>
+      <div class="legend"><span class="key">0 = tidak dipinjam</span><span class="key busy">1 = dipinjam</span><span>Hasil OR akan muncul setelah prediksi.</span></div>
+      <div id="rooms" class="rooms" role="group" aria-label="Status peminjaman ruang A sampai L"></div>
+      <div class="lab-form"><div><label class="label" for="roomPrediction">Prediksiku: berapa ruang kosong di kedua hari?</label><input id="roomPrediction" type="number" min="0" max="12" step="1" inputmode="numeric" placeholder="0–12"></div><div><label class="label" for="roomReason">Alasanku (pasangan bit mana yang dicari?)</label><textarea id="roomReason" placeholder="Aku mencari ruang yang ..."></textarea></div></div>
+      <div class="actions"><button class="btn primary" id="labCheck" type="button">Periksa prediksi</button><button class="btn secondary" id="labReset" type="button">Mulai ulang data ini</button></div>
+      <p class="feedback" id="labFeedback" role="status" aria-live="polite">Temukan pasangan 0 dan 0 pada posisi ruang yang sama, lalu jelaskan strategimu.</p>
+      <div class="lab-result" id="labResult" hidden><h3>Hasil pemeriksaan</h3><p id="labExplanation"></p><p class="small">Deret OR berurutan dari ruang A sampai L</p><div class="code-line" id="labOr"></div><p id="labRooms"></p><p class="small">Tinjau label hasil OR di bawah setiap kartu ruangan. Jika mengubah data, hasil akan disembunyikan sampai kamu membuat prediksi baru.</p></div>
+      <div class="hint"><strong>Tantangan lanjutan.</strong> Prediksi dampaknya jika ruang E pada Selasa berubah dari 0 menjadi 1, lalu uji dengan menekan kartu ruang E. Apa yang berubah?</div>
+    </div></section>
+
+    <section id="kuis" aria-labelledby="kuisTitle"><div class="panel">
+      <p class="eyebrow">05 / Menguji dan mengkalibrasi</p><h2 id="kuisTitle">Kuis campuran · 5 soal</h2>
+      <p class="lead">Empat soal membahas biner dan satu soal mengulang konsep daftar. Pilih jawaban tanpa melihat catatan. Sebelum memeriksa, tebak juga berapa soal yang dapat kamu jawab dengan benar.</p>
+      <div id="quizQuestions"></div>
+      <div class="actions"><label for="scoreGuess"><strong>Prediksi nilai (0–5)</strong></label><input id="scoreGuess" type="number" min="0" max="5" step="1" inputmode="numeric" placeholder="0–5"><button class="btn primary" id="quizCheck" type="button">Periksa 5 jawaban</button><button class="btn secondary" id="quizReset" type="button">Ulangi kuis</button></div>
+      <p id="quizFeedback" class="feedback" role="status" aria-live="polite">Jawablah seluruh soal, isi prediksi skor, lalu periksa untuk melihat pembahasan.</p>
+    </div></section>
+
+    <section id="refleksi" aria-labelledby="refleksiTitle"><div class="panel">
+      <p class="eyebrow">06 / Refleksi dan tiket keluar</p><h2 id="refleksiTitle">Bisakah kamu menjelaskannya tanpa catatan?</h2>
+      <p>Jawab tiga pertanyaan singkat berikut dari ingatan, lalu lihat arah jawaban untuk memperbaiki pemahaman.</p>
+      <label class="label" for="exitText">1. Arti 0 dalam kasus ini? 2. Kapan OR menghasilkan 0? 3. Mengapa posisi A–L harus sama?</label><textarea id="exitText" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+      <div class="actions"><button class="btn secondary" id="exitCheck" type="button">Periksa tiket keluar</button></div>
+      <p id="exitFeedback" class="feedback" role="status" aria-live="polite">Coba jawab ketiga pertanyaan terlebih dahulu.</p>
+      <h3 style="margin-top:26px">Lampu pemahamanku</h3>
+      <p class="small">Pilih berdasarkan <strong>bukti jawabanmu</strong>, kemudian tulis langkah belajar berikutnya.</p>
+      <div class="reflection-options" role="radiogroup" aria-label="Tingkat pemahaman"><label class="reflection-choice"><input type="radio" name="confidence" value="Hijau"><strong>🟢 Hijau</strong><p>Saya bisa menjelaskan tanpa catatan.</p></label><label class="reflection-choice"><input type="radio" name="confidence" value="Kuning"><strong>🟡 Kuning</strong><p>Saya paham sebagian, masih perlu latihan.</p></label><label class="reflection-choice"><input type="radio" name="confidence" value="Merah"><strong>🔴 Merah</strong><p>Saya perlu bantuan dan mencoba lagi.</p></label></div>
+      <label class="label" for="reflectionEvidence">Bukti dari jawaban atau hasil latihan</label><textarea id="reflectionEvidence" placeholder="Contoh: Aku bisa menemukan pasangan (0,0), tetapi sempat salah membaca ruang D ..."></textarea>
+      <label class="label" for="reflectionNext">Langkah belajar berikutnya</label><textarea id="reflectionNext" placeholder="Aku akan mencoba ulang tabel OR untuk 3 ruang tanpa catatan ..."></textarea>
+      <div class="actions"><button class="btn primary" id="reflectionSave" type="button">Selesaikan refleksi</button><button class="btn secondary" id="printBtn" type="button">Cetak halaman</button></div>
+      <p id="reflectionFeedback" class="feedback" role="status" aria-live="polite">Refleksimu akan ditampilkan di sini saja, tanpa dikirim atau disimpan ke layanan luar.</p>
+      <div class="hint orange"><strong>Latihan berjarak.</strong> Uji diri lagi setelah sekitar 3 hari dengan aturan OR, setelah 7 hari dengan contoh biner baru, dan setelah 14 hari dengan daftar ruang dan kode biner. Guru dapat menyesuaikan jadwal.</div>
+    </div></section>
+    <footer><p><strong>Acuan buku.</strong> Buku Siswa <em>Informatika SMP/MTs Kelas VII</em>, halaman PDF 26, bagian Representasi Data. Panduan Guru <em>Informatika SMP/MTs Kelas VII</em>, halaman PDF 81–83, aktivitas VII-BK-05-U dan model biner 12 ruang. Skenario latihan, kuis, dan antarmuka web adalah pengembangan pembelajaran. Kegiatan ini berjalan secara lokal, tanpa akun dan tanpa koneksi internet.</p></footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const letters = 'ABCDEFGHIJKL'.split('');
+      const patterns = {
+        book: { monday: '101001001010', tuesday: '100100000111', title: 'Data Buku Guru · VII-BK-05-U' },
+        practice: { monday: '010101001100', tuesday: '001100101010', title: 'Skenario latihan · contoh buatan' }
+      };
+      const done = { lab: false, quiz: false, reflection: false };
+      let currentScenario = 'book';
+      let rooms = [];
+      let graded = false;
+
+      function setFeedback(id, message, type = '') {
+        const element = $(id);
+        element.className = 'feedback' + (type ? ' ' + type : '');
+        element.textContent = message;
+      }
+
+      function updateProgress() {
+        const total = Object.values(done).filter(Boolean).length;
+        $('progressText').textContent = `${total}/3 tahap selesai`;
+        $('progressBar').style.width = `${total / 3 * 100}%`;
+      }
+
+      function validInteger(input, maximum) {
+        const value = input.value.trim();
+        if (!/^\d+$/.test(value)) return null;
+        const number = Number(value);
+        return Number.isSafeInteger(number) && number >= 0 && number <= maximum ? number : null;
+      }
+
+      $('warmCheck').addEventListener('click', () => {
+        if ($('warm1').value.trim().length < 5 || $('warm2').value.trim().length < 5) {
+          setFeedback('warmFeedback', 'Coba tulis jawaban untuk kedua pertanyaan terlebih dahulu.', 'try');
+          return;
+        }
+        setFeedback('warmFeedback', 'Arah jawaban: daftar mengelompokkan beberapa item agar mudah dikelola. Dalam daftar giliran, urutan menentukan siapa maju lebih dulu. Pada kode biner, posisi angka juga harus tetap agar setiap digit mengacu pada ruang yang benar.', 'good');
+      });
+
+      $('brainCheck').addEventListener('click', () => {
+        if ($('brainText').value.trim().length < 15) {
+          setFeedback('brainFeedback', 'Tambahkan beberapa ide yang kamu ingat sebelum melihat panduan.', 'try');
+          return;
+        }
+        setFeedback('brainFeedback', 'Periksa apakah kamu menuliskan: (1) satu bit = 0 atau 1, (2) arti angka sesuai kesepakatan, (3) posisi A–L tetap, (4) OR bernilai 0 hanya saat 0 dan 0. Tandai sendiri bagian yang belum kamu ingat.', 'good');
+      });
+
+      function createRoomCards() {
+        const grid = $('rooms');
+        letters.forEach((letter, index) => {
+          const card = document.createElement('div');
+          card.className = 'room';
+          const title = document.createElement('strong');
+          title.textContent = `Ruang ${letter}`;
+          card.append(title);
+          ['monday', 'tuesday'].forEach((day) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'state';
+            button.dataset.day = day;
+            button.dataset.index = String(index);
+            button.addEventListener('click', () => {
+              rooms[index][day] = 1 - rooms[index][day];
+              drawRooms();
+              invalidateLab('Status ruangan telah diubah. Buat prediksi baru untuk kondisi sekarang.');
+            });
+            card.append(button);
+          });
+          const answer = document.createElement('div');
+          answer.className = 'room-answer';
+          answer.hidden = true;
+          answer.dataset.answerIndex = String(index);
+          card.append(answer);
+          grid.append(card);
+        });
+      }
+
+      function drawRooms(showAnswers = false) {
+        document.querySelectorAll('.state').forEach((button) => {
+          const letter = letters[Number(button.dataset.index)];
+          const day = button.dataset.day;
+          const value = rooms[Number(button.dataset.index)][day];
+          const dayName = day === 'monday' ? 'Senin' : 'Selasa';
+          const meaning = value ? 'dipinjam' : 'tidak dipinjam';
+          button.classList.toggle('on', Boolean(value));
+          button.setAttribute('aria-pressed', String(Boolean(value)));
+          button.setAttribute('aria-label', `Ruang ${letter}, ${dayName}, ${value} (${meaning}). Tekan untuk mengubah.`);
+          button.innerHTML = `<span>${dayName}</span><b>${value} · ${value ? 'Dipinjam' : 'Kosong'}</b>`;
+        });
+        document.querySelectorAll('[data-answer-index]').forEach((element) => {
+          const index = Number(element.dataset.answerIndex);
+          const combined = rooms[index].monday | rooms[index].tuesday;
+          element.hidden = !showAnswers;
+          element.classList.toggle('vacant', combined === 0);
+          element.textContent = combined === 0 ? 'OR = 0 · Kosong' : 'OR = 1 · Dipakai';
+        });
+      }
+
+      function invalidateLab(message) {
+        $('labResult').hidden = true;
+        $('roomPrediction').value = '';
+        done.lab = false;
+        updateProgress();
+        drawRooms();
+        setFeedback('labFeedback', message);
+      }
+
+      function loadScenario(which) {
+        currentScenario = which;
+        const pattern = patterns[which];
+        rooms = letters.map((_, index) => ({
+          monday: Number(pattern.monday[index]),
+          tuesday: Number(pattern.tuesday[index])
+        }));
+        $('scenarioName').textContent = pattern.title;
+        $('roomReason').value = '';
+        invalidateLab('Data telah dimuat. Cari ruang dengan pasangan (0,0), tulis prediksi dan alasanmu.');
+      }
+
+      $('originalBtn').addEventListener('click', () => loadScenario('book'));
+      $('practiceBtn').addEventListener('click', () => loadScenario('practice'));
+      $('labReset').addEventListener('click', () => loadScenario(currentScenario));
+      $('labCheck').addEventListener('click', () => {
+        const prediction = validInteger($('roomPrediction'), 12);
+        if (prediction === null) {
+          setFeedback('labFeedback', 'Isi prediksi dengan bilangan bulat antara 0 dan 12.', 'try');
+          return;
+        }
+        if ($('roomReason').value.trim().length < 10) {
+          setFeedback('labFeedback', 'Tuliskan alasan singkatmu terlebih dahulu. Contoh petunjuk: pasangan nilai apa yang dicari?', 'try');
+          return;
+        }
+        const vacant = rooms.flatMap((room, index) => (room.monday === 0 && room.tuesday === 0 ? [letters[index]] : []));
+        const combined = rooms.map((room) => room.monday | room.tuesday);
+        const matches = prediction === vacant.length;
+        setFeedback('labFeedback', matches
+          ? `Tepat! Ada ${vacant.length} ruang yang tidak dipinjam pada kedua hari. Cocokkan alasanmu dengan pasangan (0,0).`
+          : `Prediksimu ${prediction}, sedangkan data menunjukkan ${vacant.length}. Coba periksa pasangan (0,0) pada kedua baris dengan posisi ruang yang sama.`, matches ? 'good' : 'try');
+        $('labExplanation').textContent = 'OR menghasilkan 1 jika ruang dipinjam setidaknya satu hari. Hasil 0 berarti ruang kosong baik Senin maupun Selasa.';
+        $('labOr').textContent = combined.join('');
+        $('labRooms').textContent = vacant.length
+          ? `Ruang dengan hasil 0 adalah ${vacant.join(', ')}. Total ${vacant.length} ruang.`
+          : 'Tidak ada ruang yang kosong pada kedua hari.';
+        $('labResult').hidden = false;
+        drawRooms(true);
+        done.lab = true;
+        updateProgress();
+      });
+      $('roomPrediction').addEventListener('input', () => {
+        if (!$('labResult').hidden) {
+          $('labResult').hidden = true;
+          drawRooms();
+          done.lab = false;
+          updateProgress();
+          setFeedback('labFeedback', 'Prediksi berubah. Periksa lagi untuk melihat hasil sesuai prediksi terbaru.');
+        }
+      });
+      $('roomReason').addEventListener('input', () => {
+        if (!$('labResult').hidden) {
+          $('labResult').hidden = true;
+          drawRooms();
+          done.lab = false;
+          updateProgress();
+        }
+      });
+
+      const questions = [
+        { question: 'Untuk ruang A, B, C, deret 010 berarti ruang mana yang dipinjam?', options: ['Hanya A', 'Hanya B', 'A dan C'], correct: 1, explanation: 'A=0 (kosong), B=1 (dipinjam), C=0 (kosong). Urutan posisi menunjukkan ruang yang dimaksud.' },
+        { question: 'Senin = 100 dan Selasa = 010 untuk ruang A, B, C. Ruang mana kosong di kedua hari?', options: ['A', 'B', 'C'], correct: 2, explanation: 'Pasangan A=(1,0), B=(0,1), dan C=(0,0). Hanya C kosong pada kedua hari.' },
+        { question: 'Flashback daftar: mengapa daftar giliran presentasi perlu mempertahankan urutan?', options: ['Urutan menentukan giliran siapa tampil', 'Semua daftar wajib diurutkan menurut abjad', 'Urutan tidak pernah berpengaruh'], correct: 0, explanation: 'Dalam daftar giliran, posisi menentukan siapa tampil terlebih dahulu. Pada deret biner, posisi juga menentukan ruang yang diwakili.' },
+        { question: 'Jika sebuah ruang dipinjam Senin dan Selasa, berapa hasil 1 OR 1?', options: ['2', '0', '1'], correct: 2, explanation: 'OR berarti setidaknya satu keadaan bernilai 1. Dua input 1 tetap menghasilkan 1, karena OR bukan penjumlahan.' },
+        { question: 'Pertanyaan mana yang jawabannya dapat dicatat dengan satu bit ya/tidak?', options: ['Apa warna ruang favoritmu?', 'Apakah ruang komputer dipinjam?', 'Siapa yang meminjam ruang?'], correct: 1, explanation: 'Pertanyaan apakah ruang dipinjam bisa dijawab ya/tidak. Dua pertanyaan lain mempunyai banyak kemungkinan jawaban.' }
+      ];
+
+      function buildQuiz() {
+        const quiz = $('quizQuestions');
+        questions.forEach((item, index) => {
+          const container = document.createElement('div');
+          container.className = 'quiz-item';
+          const title = document.createElement('h3');
+          title.textContent = `${index + 1}. ${item.question}`;
+          container.append(title);
+          const options = document.createElement('div');
+          options.className = 'options';
+          item.options.forEach((text, choiceIndex) => {
+            const label = document.createElement('label');
+            label.className = 'option';
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = `question${index}`;
+            input.value = String(choiceIndex);
+            input.addEventListener('change', invalidateQuiz);
+            label.append(input, document.createTextNode(text));
+            options.append(label);
+          });
+          container.append(options);
+          const explanation = document.createElement('p');
+          explanation.id = `explanation${index}`;
+          explanation.className = 'quiz-explain';
+          explanation.hidden = true;
+          container.append(explanation);
+          quiz.append(container);
+        });
+      }
+
+      function invalidateQuiz() {
+        if (!graded) return;
+        graded = false;
+        done.quiz = false;
+        questions.forEach((_, index) => { $(`explanation${index}`).hidden = true; });
+        setFeedback('quizFeedback', 'Jawaban atau prediksi skor berubah. Tekan Periksa 5 jawaban untuk memperoleh penilaian terbaru.');
+        updateProgress();
+      }
+
+      $('scoreGuess').addEventListener('input', invalidateQuiz);
+      $('quizCheck').addEventListener('click', () => {
+        const selections = questions.map((_, index) => document.querySelector(`input[name="question${index}"]:checked`));
+        if (selections.some((selection) => !selection)) {
+          setFeedback('quizFeedback', 'Jawab kelima soal sebelum melihat pembahasan.', 'try');
+          return;
+        }
+        const guess = validInteger($('scoreGuess'), 5);
+        if (guess === null) {
+          setFeedback('quizFeedback', 'Isi prediksi skor dengan bilangan bulat 0 sampai 5 sebelum memeriksa.', 'try');
+          return;
+        }
+        let score = 0;
+        questions.forEach((item, index) => {
+          const correct = Number(selections[index].value) === item.correct;
+          if (correct) score += 1;
+          const element = $(`explanation${index}`);
+          element.hidden = false;
+          element.className = `quiz-explain${correct ? '' : ' wrong'}`;
+          element.textContent = `${correct ? '✓ Tepat.' : '↺ Perlu diperbaiki.'} ${item.explanation}`;
+        });
+        const difference = Math.abs(guess - score);
+        setFeedback('quizFeedback', `Hasilmu ${score}/5. Prediksimu ${guess}/5 (selisih ${difference}). ${difference === 0 ? 'Prediksi dan hasilmu sesuai.' : 'Periksa soal yang belum tepat untuk memperbaiki perkiraan kemampuanmu.'} Kamu bisa mengubah jawaban dan memeriksa ulang.`, score === 5 ? 'good' : '');
+        graded = true;
+        done.quiz = true;
+        updateProgress();
+      });
+      $('quizReset').addEventListener('click', () => {
+        document.querySelectorAll('#quizQuestions input').forEach((input) => { input.checked = false; });
+        $('scoreGuess').value = '';
+        questions.forEach((_, index) => { $(`explanation${index}`).hidden = true; });
+        graded = false;
+        done.quiz = false;
+        setFeedback('quizFeedback', 'Kuis diulang. Jawab lagi tanpa melihat materi, lalu perkirakan skor sebelum memeriksa.');
+        updateProgress();
+      });
+
+      $('exitCheck').addEventListener('click', () => {
+        if ($('exitText').value.trim().length < 20) {
+          setFeedback('exitFeedback', 'Tuliskan jawaban untuk ketiga nomor sebelum membuka panduan cek.', 'try');
+          return;
+        }
+        setFeedback('exitFeedback', 'Arah jawaban: (1) 0 berarti tidak dipinjam. (2) OR = 0 hanya ketika dua hari sama-sama 0. (3) Posisi A–L harus konsisten agar setiap pasangan bit merujuk ruang yang sama. Perbaiki jawabanmu jika perlu.', 'good');
+      });
+
+      ['reflectionEvidence', 'reflectionNext'].forEach((id) => $(id).addEventListener('input', () => { done.reflection = false; updateProgress(); }));
+      document.querySelectorAll('input[name="confidence"]').forEach((input) => input.addEventListener('change', () => { done.reflection = false; updateProgress(); }));
+      $('reflectionSave').addEventListener('click', () => {
+        const selected = document.querySelector('input[name="confidence"]:checked');
+        if (!selected || $('reflectionEvidence').value.trim().length < 12 || $('reflectionNext').value.trim().length < 10) {
+          setFeedback('reflectionFeedback', 'Pilih warna pemahaman dan tulis bukti serta langkah belajar berikutnya dengan jelas.', 'try');
+          return;
+        }
+        setFeedback('reflectionFeedback', `Refleksi ${selected.value} selesai. Bacakan bukti jawaban dan rencana latihanmu kepada teman atau guru. Tulisanmu tetap ada pada halaman ini selama terbuka.`, 'good');
+        done.reflection = true;
+        updateProgress();
+      });
+      $('printBtn').addEventListener('click', () => window.print());
+
+      createRoomCards();
+      loadScenario('book');
+      buildQuiz();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

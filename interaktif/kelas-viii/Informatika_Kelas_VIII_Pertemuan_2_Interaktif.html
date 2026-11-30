@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103b4b">
+  <meta name="description" content="Modul interaktif Informatika kelas VIII pertemuan 2: MATCH, INDEX, CHOOSE, INDEX + MATCH, LKPD, diskusi, kuis, dan refleksi belajar aktif.">
+  <title>Misi Data: Temukan Posisinya | Informatika VIII · Pertemuan 2</title>
+  <style>
+    :root{--ink:#153543;--muted:#5c7280;--navy:#103b4b;--teal:#087f77;--teal-strong:#096c66;--mint:#e6f6f0;--paper:#f3f7f5;--line:#dce8e4;--gold:#e8ad46;--gold-ink:#785018;--white:#fff;--red:#a44432;--shadow:0 14px 42px #163f4b0d}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{color:#076d72}
+    :focus-visible{outline:3px solid #f5ad39;outline-offset:3px}
+    [hidden]{display:none!important}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+    .hero{position:relative;background:radial-gradient(circle at 85% 18%,#267f8499,transparent 33%),linear-gradient(125deg,#102d43,#155665);color:white;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#bde8de18 1px,transparent 1px),linear-gradient(90deg,#bde8de18 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+    .hero-layout{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(20px,5vw,70px);align-items:center;padding:64px 0 69px}
+    .eyebrow{display:inline-block;font-size:.76rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase;border:1px solid #c1e6dd70;background:#ffffff12;border-radius:100px;padding:7px 13px}
+    h1{font-size:clamp(2.5rem,5.5vw,4.9rem);letter-spacing:-.053em;line-height:1.05;margin:19px 0 18px;max-width:720px}
+    h1 span{color:#b1f2d2}
+    .lead{color:#e0f0ef;max-width:620px;font-size:1.07rem;margin:0 0 23px}
+    .chips{display:flex;flex-wrap:wrap;gap:9px}
+    .chips span{padding:5px 12px;border-radius:50px;border:1px solid #d9f3ed4d;background:#ffffff0a;font-size:.82rem;font-weight:720}
+    .hero-sheet{background:#f7fbf8;color:#173d48;border:1px solid #dcf6e9;border-radius:23px;box-shadow:0 28px 60px #09263678;overflow:hidden;transform:rotate(1.3deg)}
+    .sheet-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 17px;background:#d9ebe7;font-size:.76rem;font-weight:800}
+    .sheet-dots{display:flex;gap:5px}.sheet-dots i{height:8px;width:8px;display:block;border-radius:50%;background:#78b8ac}.sheet-dots i:first-child{background:#e9b773}
+    .sheet-grid{display:grid;grid-template-columns:44px 70px minmax(0,1fr);gap:0;padding:18px}
+    .sheet-grid span{min-width:0;padding:10px 8px;border-right:1px solid #d9e5df;border-bottom:1px solid #d9e5df;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sheet-grid .col{background:#eaf0ee;color:#5d7174;text-align:center;font-weight:800}
+    .sheet-grid .ref{background:#eaf0ee;color:#5d7174;text-align:center}
+    .sheet-grid .key{font-weight:800;color:#12565b}
+    .sheet-grid .selected{background:#fff1c4;color:#644411;box-shadow:inset 0 0 0 2px #edb448}
+    .sheet-grid .selected-out{background:#c8eddb;color:#185c43;box-shadow:inset 0 0 0 2px #36a878}
+    .sheet-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #deebe5;padding:10px 17px;font-size:.79rem;font-weight:800;color:#27746e}
+    .topnav{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(15px);border-bottom:1px solid #dbe6e3;box-shadow:0 4px 20px #123a4610}
+    .topnav-inner{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:66px}
+    .navlinks{display:flex;align-items:center;gap:3px;overflow-x:auto;scrollbar-width:thin}
+    .navlinks a{white-space:nowrap;padding:9px 11px;color:#2e5d62;font-size:.82rem;font-weight:800;text-decoration:none;border-radius:10px}
+    .navlinks a:hover,.navlinks a:focus-visible{background:#e4f3ed;color:#0a5e5a}
+    .progress-wrap{display:flex;flex:0 0 auto;gap:10px;align-items:center;color:#215c59;font-size:.8rem;font-weight:850}
+    .track{width:84px;height:8px;border-radius:30px;background:#dae9e4;overflow:hidden}
+    .track span{display:block;height:100%;background:#16877c;width:0;transition:width .25s}
+    main{padding:29px 0 60px}
+    section{scroll-margin-top:89px}
+    .panel{margin:0 0 24px;padding:clamp(22px,3.3vw,38px);border:1px solid var(--line);border-radius:23px;background:var(--white);box-shadow:var(--shadow)}
+    .stage{color:#0a746d;font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;margin:0 0 8px}
+    h2{margin:0 0 12px;font-size:clamp(1.55rem,3vw,2.17rem);letter-spacing:-.035em;line-height:1.2}
+    h3{font-size:1.13rem;letter-spacing:-.013em;margin:22px 0 8px;line-height:1.35}
+    p{margin:9px 0 13px}
+    .muted{color:var(--muted)}
+    .narrow{max-width:830px}
+    .section-intro{max-width:850px;color:#4b6571}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .card{min-width:0;padding:18px;background:#f8fbfa;border:1px solid #deebe6;border-radius:15px}
+    .card strong{color:#0d6964}
+    .badge{display:inline-flex;align-items:center;border-radius:50px;background:#e2f4ed;color:#1a6964;padding:3px 10px;font-size:.78rem;font-weight:850}
+    .badge.gold{background:#fff0cf;color:#885b1e}
+    .callout{margin:18px 0;padding:15px 18px;border-radius:13px;border-left:5px solid #0e9585;background:#e9f8f0}
+    .callout.amber{background:#fff5e5;border-color:#dc9b2e}
+    .callout.blue{background:#edf6fb;border-color:#5c9fcb}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:10px 16px;border:0;border-radius:11px;background:#12616b;color:white;font-weight:850;line-height:1.35;text-decoration:none;transition:background .18s,transform .18s}
+    .btn:hover{background:#0e4752;transform:translateY(-1px)}
+    .btn.light{background:#e4f3ee;color:#1a5e5a}.btn.light:hover{background:#d2eae1}
+    .btn.gold{background:#a46d17}.btn.gold:hover{background:#86570d}
+    .btn.ghost{background:transparent;border:1px solid #bfd4cb;color:#175c5c}.btn.ghost:hover{background:#edf8f3}
+    .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:15px 0 0}
+    label{font-weight:750}
+    .field-label{display:block;font-weight:750;margin:6px 0}
+    textarea,.textinput,select{width:100%;background:#fff;color:var(--ink);border:1px solid #b8cfc9;border-radius:11px;padding:11px 12px}
+    textarea{resize:vertical;min-height:83px;display:block}
+    select{min-height:44px}
+    .field{margin:10px 0}
+    .prompt{padding:15px 0;border-bottom:1px dashed #cddfd8}
+    .prompt:last-child{border-bottom:0}
+    .prompt label{display:block;margin-bottom:8px}
+    .feedback{border:1px solid #cee3dc;background:#f1f7f4;padding:14px 16px;border-radius:12px;margin:15px 0 0}
+    .feedback.good{background:#e6f7ec;border-color:#b5dfc3;color:#1f5a40}
+    .feedback.bad{background:#fff1e9;border-color:#efcaba;color:#803e2e}
+    .feedback strong{color:inherit}
+    .concept-root{width:fit-content;margin:0 auto;padding:14px 23px;border-radius:12px;background:#153f51;color:#fff;font-weight:900;text-align:center}
+    .concept-arrow{text-align:center;color:#148779;font-weight:900;font-size:1.18rem;margin:7px 0}
+    .concept-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .concept-branches .card{text-align:center;background:#f5fbf8}
+    .concept-branches .card strong{display:block;font-size:1.12rem}
+    .concept-link{text-align:center;margin-top:13px;border:1px dashed #a9cec3;border-radius:13px;background:#edfaf4;padding:12px}
+    .concept-link strong{color:#096f69}
+    .legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;color:#59706d;font-size:.82rem}
+    .swatch{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:middle;margin-right:4px}
+    .swatch.key{background:#ffe4a8}.swatch.value{background:#bcead2}
+    .table-scroll{width:100%;overflow:auto;border:1px solid #dce8e3;border-radius:14px;margin:12px 0}
+    table{width:100%;border-collapse:collapse;font-size:.93rem}
+    th,td{padding:10px 12px;border-bottom:1px solid #e0eae6;text-align:left}
+    tr:last-child td{border-bottom:0}
+    th{background:#e9f2ee;color:#315d61;font-weight:850}
+    td.pos{font-weight:800;color:#5b7778;background:#f5f8f7;text-align:center}
+    td.h-key{background:#ffe4a8!important;color:#73500e!important;font-weight:850;box-shadow:inset 0 0 0 2px #d59b37}
+    td.h-value{background:#c8edda!important;color:#145d46!important;font-weight:850;box-shadow:inset 0 0 0 2px #43af81}
+    code{background:#edf5f2;color:#11605e;padding:2px 5px;border-radius:6px;font-size:.92em}
+    pre{overflow-x:auto;padding:15px 17px;border-radius:13px;background:#173c4d;color:#e9fff7;font-size:.93rem;line-height:1.55}
+    pre code{padding:0;background:none;color:inherit}
+    .function-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+    .function-card{border:1px solid #dcebe4;border-radius:15px;padding:18px;background:#f8fbfa}
+    .function-card .symbol{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+    .function-card .symbol b{font-size:1.03rem;letter-spacing:.025em;color:#075e5c}
+    .function-card code{display:inline-block;margin:5px 0;font-size:.84rem;overflow-wrap:anywhere}
+    .function-card p{font-size:.91rem;color:#49636b;margin:4px 0}
+    .workbench{display:grid;grid-template-columns:1.06fr .94fr;gap:19px;margin-top:18px}
+    .workbench>*{min-width:0}
+    .workbench .table-scroll{margin-top:0}
+    .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+    .controls label{display:block;font-size:.84rem;color:#3b6264}
+    .controls select{margin-top:5px}
+    .readout{margin:12px 0 0;background:#e8f6f0;border:1px solid #bbddcd;border-radius:14px;padding:16px;min-height:76px}
+    .readout strong{display:block;color:#16644d;font-size:1.08rem}
+    .readout.error{background:#fff1ea;border-color:#efcbb8}.readout.error strong{color:#873e2c}
+    .readout code{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;margin:8px 0}
+    .clock{font-size:2rem;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#096d67;font-weight:900}
+    .brainwrap{border-radius:17px;border:1px solid #d8eae2;background:linear-gradient(130deg,#f6fcf9,#eaf6f1);padding:19px;margin:17px 0}
+    .mission{padding:19px 0;border-bottom:1px solid #ddeae5}
+    .mission:last-of-type{border:0}
+    .mission-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+    .mission-num{display:flex;align-items:center;justify-content:center;flex:0 0 38px;height:38px;border-radius:11px;background:#dcefe8;color:#096b64;font-weight:900}
+    .mission-head h3{margin:0 0 5px}
+    .mission-head p{margin:0}
+    .mission-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+    .mission-fields label{font-size:.84rem;color:#386268}
+    .mission-fields .wide{grid-column:1/-1}
+    .mission-fields input,.mission-fields select,.mission-fields textarea{margin-top:5px}
+    .mission-fields textarea{min-height:66px}
+    .discussion{display:grid;grid-template-columns:1fr .95fr;gap:20px;align-items:start}
+    .compare-grid{display:grid;gap:12px}
+    .compare{padding:14px 16px;border:1px solid #d3e5dd;border-radius:13px;background:#f6fbf8}
+    .compare code{overflow-wrap:anywhere}
+    .compare strong{display:block;margin:7px 0 3px;font-size:1.08rem;color:#155f59}
+    fieldset.quiz-question{border:0;border-bottom:1px dashed #d7e4df;padding:19px 0;margin:0;min-width:0}
+    fieldset.quiz-question:last-of-type{border-bottom:0}
+    legend{font-weight:850;line-height:1.5;padding:0}
+    .option{display:block;cursor:pointer;background:#fbfdfc;border:1px solid #dce8e3;border-radius:11px;padding:10px 12px;margin:9px 0;font-weight:510}
+    .option:has(input:checked){background:#e5f7ef;border-color:#48ab8a}
+    input[type=radio]{accent-color:#087f77;margin-right:9px;transform:scale(1.12)}
+    .traffic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:15px 0}
+    .traffic label{padding:17px 15px;border-radius:15px;border:2px solid #e1ebe6;background:#f9fcfa;cursor:pointer;font-weight:520}
+    .traffic label:has(input:checked){background:#e5f6ed;border-color:#0a8c76}
+    .traffic strong{display:block;font-size:1.04rem;color:#19524f;margin:5px 0}
+    details{background:#fbfdfc;border:1px solid #dce8e4;border-radius:13px;margin:12px 0;padding:12px 16px}
+    details summary{cursor:pointer;font-weight:850;color:#195657}
+    details[open] summary{margin-bottom:10px}
+    .spaced{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .spaced .card b{font-size:1.04rem;color:#0b746b}
+    .foot{font-size:.84rem;color:#62787f;padding:6px 2px 30px}
+    @media(max-width:950px){.hero-layout{grid-template-columns:1.1fr .9fr}.workbench,.discussion{grid-template-columns:1fr}.workbench .table-scroll{max-width:100%}}
+    @media(max-width:720px){.hero-layout{grid-template-columns:1fr;padding:46px 0 50px}.hero-sheet{transform:none;max-width:480px}.concept-branches,.grid3,.traffic,.spaced{grid-template-columns:1fr}.topnav-inner{gap:12px}.progress-wrap .track{width:45px}.navlinks a{font-size:.77rem;padding:8px}}
+    @media(max-width:580px){.wrap{width:calc(100% - 26px)}.panel{border-radius:16px}.hero-sheet{display:none}.grid2,.function-cards,.controls,.mission-fields{grid-template-columns:1fr}.mission-fields .wide{grid-column:1}.stage{font-size:.69rem}.hero .lead{font-size:1rem}.navlinks{max-width:calc(100vw - 112px)}.sheet-grid{display:none}.progress-wrap{font-size:.71rem}}
+    @media print{html{scroll-behavior:auto}body{background:white;color:black;font-size:11pt}.hero{background:#fff!important;color:#123643;box-shadow:none}.hero::before,.hero-sheet,.topnav,.actions,.btn{display:none!important}.hero-layout{display:block;padding:10px 0 15px}.lead{color:#233d44}.chips span,.eyebrow{color:#123643;border-color:#aaa}.panel{box-shadow:none;border:1px solid #bbc9c5;border-radius:9px;break-inside:avoid;padding:13px}.workbench,.discussion,.function-cards{display:block}.function-card{margin-bottom:6px}select,input,textarea{border:1px solid #aaa!important}textarea{min-height:47px}section{scroll-margin:0}.foot{font-size:9pt}#materiBahan{display:block!important}#quizFeedback,#lkpdFeedback{display:block!important}.hidden-print{display:none!important}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-layout">
+      <div>
+        <span class="eyebrow">INFORMATIKA · KELAS VIII · PERTEMUAN 2</span>
+        <h1>Misi Data.<br><span>Temukan posisinya.</span></h1>
+        <p class="lead">Satu kode dapat membawa kita ke posisi, nama, atau pilihan yang berbeda. Pelajari <strong>MATCH</strong>, <strong>INDEX</strong>, dan <strong>CHOOSE</strong> lewat eksperimen, diskusi, dan uji ingatan.</p>
+        <div class="chips"><span>Bab I · Analisis Data</span><span>2 JP / 80 menit</span><span>Interaktif &amp; offline</span><span>Belajar aktif</span></div>
+      </div>
+      <div class="hero-sheet" aria-label="Ilustrasi tabel: BIN berada pada posisi relatif tiga dari A2 sampai A5, sedangkan nama Bahasa Indonesia berada di B4.">
+        <div class="sheet-top"><span>LEMBAR DATA · A2:B5</span><span class="sheet-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="sheet-grid" aria-hidden="true">
+          <span class="col"></span><span class="col">A</span><span class="col">B</span>
+          <span class="ref">2</span><span class="key">MAT</span><span>Matematika</span>
+          <span class="ref">3</span><span class="key">IPA</span><span>Ilmu Pengetahuan Alam</span>
+          <span class="ref">4</span><span class="key selected">BIN</span><span class="selected-out">Bahasa Indonesia</span>
+          <span class="ref">5</span><span class="key">IPS</span><span>Ilmu Pengetahuan Sosial</span>
+        </div>
+        <div class="sheet-foot"><span>MATCH("BIN", A2:A5, 0)</span><span>HASIL → 3</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Navigasi modul">
+    <div class="wrap topnav-inner">
+      <div class="navlinks"><a href="#awal">01 Ingat</a><a href="#peta">02 Peta</a><a href="#materi">03 Simulasi</a><a href="#lkpd">04 LKPD</a><a href="#diskusi">05 Diskusi</a><a href="#kuis">06 Kuis</a><a href="#refleksi">07 Refleksi</a><a href="#guru">Guru</a></div>
+      <div class="progress-wrap"><span id="progressText">0/6</span><span class="track" aria-hidden="true"><span id="progressFill"></span></span></div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <noscript><p class="callout amber">Halaman tetap dapat dibaca tanpa JavaScript. Aktifkan JavaScript di browser untuk simulasi, timer, penilaian otomatis, dan tombol umpan balik.</p></noscript>
+
+    <section class="panel" id="awal">
+      <p class="stage">01 / 08 menit · Retrieval practice</p>
+      <h2>🏁 Tiket masuk — masih ingat pertemuan lalu?</h2>
+      <p class="section-intro">Tutup catatanmu selama tiga menit. Jawab dari ingatan sendiri, lalu bandingkan dengan pembahasan. Pertanyaan ini mengulang VLOOKUP dan HLOOKUP pada pertemuan 1.</p>
+      <div class="prompt"><label for="entry1">1. Tabel kode tersusun menurun. Kode ada di kolom paling kiri. Fungsi apa yang dipakai dan mengapa?</label><textarea id="entry1" class="entry" placeholder="Fungsi ... karena ..."></textarea></div>
+      <div class="prompt"><label for="entry2">2. Jika kode disusun mendatar pada baris paling atas, fungsi apa yang sesuai? Jelaskan.</label><textarea id="entry2" class="entry" placeholder="Fungsi ... karena ..."></textarea></div>
+      <div class="prompt"><label for="entry3">3. Apa arti FALSE pada VLOOKUP? Bagaimana jika kode SEN tidak tersedia pada tabel?</label><textarea id="entry3" class="entry" placeholder="FALSE berarti ... Jika kode tidak ada ..."></textarea></div>
+      <div class="actions"><button id="checkEntry" type="button" class="btn light">Periksa ingatan awal</button></div>
+      <div class="feedback" id="entryFeedback" hidden role="status" aria-live="polite"><strong>Pembahasan</strong><p><b>1.</b> VLOOKUP, karena kode ditelusuri pada kolom paling kiri tabel vertikal. <b>2.</b> HLOOKUP, karena kode ditelusuri pada baris pertama tabel mendatar. <b>3.</b> FALSE berarti pencocokan persis. Kode SEN yang tidak ada menghasilkan <code>#N/A</code>. Periksa ejaan dan data sumber.</p><p>Lingkari satu jawaban yang perlu kamu perbaiki.</p></div>
+      <div class="callout amber"><b>Pengingat:</b> Jawaban yang belum tepat adalah petunjuk untuk latihan berikutnya, bukan alasan untuk berhenti mencoba.</div>
+    </section>
+
+    <section class="panel" id="peta">
+      <p class="stage">02 / 10 menit · Peta hubungan konsep</p>
+      <h2>🗺️ Tentukan fungsi dari pertanyaannya</h2>
+      <div class="concept-root">📊 TABEL DATA</div>
+      <div class="concept-arrow">↓ Apa yang ingin diketahui?</div>
+      <div class="concept-branches">
+        <div class="card"><span class="badge">POSISI</span><h3>MATCH</h3><p>“BIN berada pada urutan ke berapa?”</p><strong>Hasil: angka posisi</strong></div>
+        <div class="card"><span class="badge">ISI SEL</span><h3>INDEX</h3><p>“Apa isi baris ke-2, kolom ke-2?”</p><strong>Hasil: nilai sel</strong></div>
+        <div class="card"><span class="badge">PILIHAN</span><h3>CHOOSE</h3><p>“Apa pilihan ke-2 dari daftar?”</p><strong>Hasil: isi pilihan</strong></div>
+      </div>
+      <div class="concept-link">MATCH menemukan <b>posisi</b> → INDEX menggunakan posisi untuk mengambil <b>nilai</b> → <strong>INDEX + MATCH</strong></div>
+      <p class="muted">Kilas balik: VLOOKUP / HLOOKUP mencari informasi pasangan dari tabel dengan arah penelusuran tertentu.</p>
+      <div class="callout blue"><b>Pikirkan bersama teman.</b> Jika BIN ada pada baris lembar kerja nomor 4, mengapa <code>MATCH("BIN",A2:A5,0)</code> justru menghasilkan 3? Simpan penjelasanmu untuk eksperimen berikutnya.</div>
+    </section>
+
+    <section class="panel" id="materi">
+      <p class="stage">03 / 18 menit · Penjelasan, simulasi, read &amp; recall</p>
+      <h2>🧠 Laboratorium posisi &amp; nilai</h2>
+      <p class="section-intro">Baris <strong>1</strong> adalah judul. Data berada pada <strong>A2:C5</strong>. Posisi relatif di dalam rentang dimulai dari <strong>1</strong>, walaupun data pertama berada pada baris lembar kerja nomor <strong>2</strong>.</p>
+      <div id="materiBahan">
+        <div class="function-cards">
+          <div class="function-card"><div class="symbol"><span class="badge">01</span><b>MATCH — cari posisi</b></div><code>=MATCH("BIN",$A$2:$A$5,0)</code><p>BIN adalah data ke-3 dalam rentang A2:A5. Hasil <b>3</b>. Parameter <code>0</code> meminta cocok persis.</p></div>
+          <div class="function-card"><div class="symbol"><span class="badge">02</span><b>INDEX — ambil nilai sel</b></div><code>=INDEX($A$2:$C$5,2,2)</code><p>Baris relatif 2, kolom relatif 2 menunjuk B3. Hasil <b>Ilmu Pengetahuan Alam</b>.</p></div>
+          <div class="function-card"><div class="symbol"><span class="badge">03</span><b>CHOOSE — pilih daftar</b></div><code>=CHOOSE(2,"Rabu","Kamis","Jumat")</code><p>Pilihan nomor 2 adalah <b>Kamis</b>.</p></div>
+          <div class="function-card"><div class="symbol"><span class="badge">04</span><b>INDEX + MATCH — dua langkah</b></div><code>=INDEX($B$2:$B$5,MATCH("IPA",$A$2:$A$5,0))</code><p>MATCH menemukan posisi IPA = <b>2</b>. INDEX mengambil nama pada posisi tersebut: <b>Ilmu Pengetahuan Alam</b>.</p></div>
+        </div>
+        <div class="callout"><b>Kenali argumen rumus.</b> Tanda <code>$</code> mempertahankan alamat rentang saat rumus disalin. Koma pada contoh bisa diganti titik koma sesuai pengaturan aplikasi. Jika kode tidak ditemukan dengan MATCH cocok persis, hasilnya <code>#N/A</code>.</div>
+        <h3>Coba sendiri — apa yang dikembalikan tiap fungsi?</h3>
+        <p class="muted">Pilih fungsi dan inputnya, lalu jalankan simulasi. Sel yang dicari dan sel hasil akan disorot pada tabel. Ini simulasi dari data contoh, sehingga kamu dapat mengecek logika tanpa membuka aplikasi spreadsheet.</p>
+        <div class="workbench">
+          <div>
+            <div class="legend"><span><i class="swatch key"></i>Posisi/kode yang dituju</span><span><i class="swatch value"></i>Nilai yang diambil</span></div>
+            <div class="table-scroll"><table aria-label="Tabel mata pelajaran untuk simulasi"><thead><tr><th>Baris</th><th>Posisi</th><th>A · Kode</th><th>B · Nama mata pelajaran</th><th>C · Kelompok</th></tr></thead><tbody id="dataRows">
+              <tr><td>2</td><td class="pos">1</td><td>MAT</td><td>Matematika</td><td>Numerasi</td></tr>
+              <tr><td>3</td><td class="pos">2</td><td>IPA</td><td>Ilmu Pengetahuan Alam</td><td>Sains</td></tr>
+              <tr><td>4</td><td class="pos">3</td><td>BIN</td><td>Bahasa Indonesia</td><td>Bahasa</td></tr>
+              <tr><td>5</td><td class="pos">4</td><td>IPS</td><td>Ilmu Pengetahuan Sosial</td><td>Sosial</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Panel eksperimen</h3>
+            <label class="field-label" for="funcChoice">Fungsi yang ingin dicoba</label>
+            <select id="funcChoice"><option value="match">MATCH · posisi kode</option><option value="index">INDEX · isi sel</option><option value="choose">CHOOSE · daftar pilihan</option><option value="combined">INDEX + MATCH · nama dari kode</option><option value="vlookup">VLOOKUP · kilas balik</option></select>
+            <div class="controls">
+              <label for="simCode" id="codeGroup">Kode yang dicari<select id="simCode"><option>BIN</option><option>IPA</option><option>MAT</option><option>IPS</option><option>SEN</option></select></label>
+              <label for="simRow" id="rowGroup" hidden>Baris relatif<select id="simRow"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+              <label for="simColumn" id="colGroup" hidden>Kolom relatif<select id="simColumn"><option>1</option><option selected>2</option><option>3</option></select></label>
+              <label for="simPick" id="pickGroup" hidden>Pilihan jadwal<select id="simPick"><option>1</option><option selected>2</option><option>3</option></select></label>
+            </div>
+            <button class="btn" id="runSimulation" type="button">▶ Jalankan rumus</button>
+            <div class="readout" id="simulationResult" role="status" aria-live="polite">Pilih sebuah fungsi, lalu klik <b>Jalankan rumus</b>. Amati hasilnya.</div>
+          </div>
+        </div>
+      </div>
+      <div class="brainwrap">
+        <span class="badge gold">LATIHAN INGAT AKTIF</span>
+        <h3>Read → Tutup → Ingat → Cek</h3>
+        <p>Baca contoh selama dua menit. Setelah siap, <b>sembunyikan materi</b> dan tuliskan dari ingatan apa hasil MATCH, INDEX, CHOOSE, serta cara MATCH membantu INDEX. Gunakan dua menit untuk mengingat, lalu cek dan koreksi.</p>
+        <div class="actions"><button class="btn gold" type="button" id="startRecall">Tutup materi &amp; mulai 2 menit</button><button class="btn light" type="button" id="revealRecall" hidden>Buka materi &amp; periksa</button><span class="clock" id="recallClock" role="timer" aria-label="Penghitung waktu mengingat">02:00</span></div>
+        <label class="field-label" for="brainNotes">Catatan dari ingatan (tanpa melihat penjelasan)</label>
+        <textarea id="brainNotes" placeholder="MATCH menghasilkan ... INDEX menghasilkan ... CHOOSE ... Gabungan MATCH dan INDEX ..." style="min-height:126px"></textarea>
+        <p class="muted">Setelah melihat materi kembali, tambahkan satu kalimat koreksi pada catatanmu.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="lkpd">
+      <p class="stage">04 / 15 menit · LKPD campuran (bagian dari 23 menit)</p>
+      <h2>🔀 Lima misi investigasi data</h2>
+      <p class="section-intro">Kerjakan berpasangan. Siswa A menelusuri posisi dan siswa B memeriksa nama. <b>Tukar peran sesudah misi 3.</b> Untuk tiap misi pilih fungsi, tulis hasil, rumus, dan alasan. Empat misi menguji konsep baru dan satu misi mengingat VLOOKUP dari pertemuan 1.</p>
+      <details open><summary>Data rujukan · A2:C5</summary><div class="table-scroll"><table><thead><tr><th>Baris fisik</th><th>Posisi relatif</th><th>A · Kode</th><th>B · Nama</th><th>C · Kelompok</th></tr></thead><tbody><tr><td>2</td><td>1</td><td>MAT</td><td>Matematika</td><td>Numerasi</td></tr><tr><td>3</td><td>2</td><td>IPA</td><td>Ilmu Pengetahuan Alam</td><td>Sains</td></tr><tr><td>4</td><td>3</td><td>BIN</td><td>Bahasa Indonesia</td><td>Bahasa</td></tr><tr><td>5</td><td>4</td><td>IPS</td><td>Ilmu Pengetahuan Sosial</td><td>Sosial</td></tr></tbody></table></div></details>
+      <form id="lkpdForm">
+        <article class="mission"><div class="mission-head"><span class="mission-num">01</span><div><h3>Mencari posisi BIN</h3><p>Kode BIN berada pada urutan relatif berapa di rentang <code>A2:A5</code> dengan pencocokan persis?</p></div></div><div class="mission-fields"><label>Fungsi yang dipilih<select id="mFunc1" class="mission-function"><option value="">Pilih fungsi...</option><option value="match">MATCH</option><option value="index">INDEX</option><option value="choose">CHOOSE</option><option value="combined">INDEX + MATCH</option><option value="vlookup">VLOOKUP</option></select></label><label>Prediksi hasil<input id="mResult1" class="textinput mission-result" autocomplete="off" placeholder="Contoh: 3"></label><label class="wide">Tulis rumus<input id="mFormula1" class="textinput" autocomplete="off" placeholder="=MATCH(...)"></label><label class="wide">Mengapa hasilnya begitu?<textarea id="mWhy1" placeholder="Saya menghitung dari ..."></textarea></label></div><div id="mFeedback1" class="feedback" hidden role="status"></div></article>
+        <article class="mission"><div class="mission-head"><span class="mission-num">02</span><div><h3>Ambil nama dari koordinat</h3><p>Apa isi <b>baris relatif ke-4, kolom relatif ke-2</b> dari <code>A2:C5</code>?</p></div></div><div class="mission-fields"><label>Fungsi yang dipilih<select id="mFunc2" class="mission-function"><option value="">Pilih fungsi...</option><option value="match">MATCH</option><option value="index">INDEX</option><option value="choose">CHOOSE</option><option value="combined">INDEX + MATCH</option><option value="vlookup">VLOOKUP</option></select></label><label>Prediksi hasil<input id="mResult2" class="textinput mission-result" autocomplete="off" placeholder="Nama mata pelajaran..."></label><label class="wide">Tulis rumus<input id="mFormula2" class="textinput" autocomplete="off" placeholder="=INDEX(...)"></label><label class="wide">Sebutkan sel fisiknya dan alasannya<textarea id="mWhy2" placeholder="Rentang dimulai pada ..."></textarea></label></div><div id="mFeedback2" class="feedback" hidden role="status"></div></article>
+        <article class="mission"><div class="mission-head"><span class="mission-num">03</span><div><h3>Flashback — VLOOKUP</h3><p>Dari tabel vertikal, cari <b>nama lengkap kode BIN</b> dengan pencocokan persis.</p></div></div><div class="mission-fields"><label>Fungsi yang dipilih<select id="mFunc3" class="mission-function"><option value="">Pilih fungsi...</option><option value="match">MATCH</option><option value="index">INDEX</option><option value="choose">CHOOSE</option><option value="combined">INDEX + MATCH</option><option value="vlookup">VLOOKUP</option></select></label><label>Prediksi hasil<input id="mResult3" class="textinput mission-result" autocomplete="off" placeholder="Nama mata pelajaran..."></label><label class="wide">Tulis rumus<input id="mFormula3" class="textinput" autocomplete="off" placeholder="=VLOOKUP(...)"></label><label class="wide">Mengapa VLOOKUP sesuai?<textarea id="mWhy3" placeholder="Karena kode dicari pada ..."></textarea></label></div><div id="mFeedback3" class="feedback" hidden role="status"></div></article>
+        <article class="mission"><div class="mission-head"><span class="mission-num">04</span><div><h3>Jadwal piket</h3><p>Dari pilihan <b>Senin, Selasa, Rabu</b>, ambil <b>pilihan ke-2</b>.</p></div></div><div class="mission-fields"><label>Fungsi yang dipilih<select id="mFunc4" class="mission-function"><option value="">Pilih fungsi...</option><option value="match">MATCH</option><option value="index">INDEX</option><option value="choose">CHOOSE</option><option value="combined">INDEX + MATCH</option><option value="vlookup">VLOOKUP</option></select></label><label>Prediksi hasil<input id="mResult4" class="textinput mission-result" autocomplete="off" placeholder="Nama hari..."></label><label class="wide">Tulis rumus<input id="mFormula4" class="textinput" autocomplete="off" placeholder="=CHOOSE(...)"></label><label class="wide">Mengapa?<textarea id="mWhy4" placeholder="Pilihan nomor ..."></textarea></label></div><div id="mFeedback4" class="feedback" hidden role="status"></div></article>
+        <article class="mission"><div class="mission-head"><span class="mission-num">05</span><div><h3>Dua langkah — satu jawaban</h3><p>Cari <b>nama lengkap IPA</b>. Temukan posisi IPA di <code>A2:A5</code>, lalu gunakan posisi itu untuk membaca <code>B2:B5</code>.</p></div></div><div class="mission-fields"><label>Fungsi yang dipilih<select id="mFunc5" class="mission-function"><option value="">Pilih fungsi...</option><option value="match">MATCH</option><option value="index">INDEX</option><option value="choose">CHOOSE</option><option value="combined">INDEX + MATCH</option><option value="vlookup">VLOOKUP</option></select></label><label>Prediksi hasil<input id="mResult5" class="textinput mission-result" autocomplete="off" placeholder="Nama mata pelajaran..."></label><label class="wide">Tulis rumus gabungan<input id="mFormula5" class="textinput" autocomplete="off" placeholder="=INDEX(...MATCH(...))"></label><label class="wide">Jelaskan kedua langkah<textarea id="mWhy5" placeholder="MATCH menemukan ... kemudian INDEX ..."></textarea></label></div><div id="mFeedback5" class="feedback" hidden role="status"></div></article>
+        <div class="actions"><button class="btn" type="submit">Periksa hasil 5 misi</button><button type="button" class="btn light" id="resetLkpd">Coba lagi</button></div>
+        <div class="readout" id="lkpdFeedback" hidden role="status" aria-live="polite"></div>
+      </form>
+      <p class="muted">Pemeriksaan otomatis menilai <b>pilihan fungsi dan hasil</b>. Cek rumus dan alasan secara mandiri dengan contoh setelah mengerjakan, kemudian diskusikan dengan guru.</p>
+    </section>
+
+    <section class="panel" id="diskusi">
+      <p class="stage">05 / 8 menit · Diskusi 5 menit &amp; koreksi 3 menit</p>
+      <h2>💬 Eksperimen: kalau baris data diacak?</h2>
+      <p class="section-intro">Temanmu menyimpan angka posisi <code>3</code> untuk BIN. Teman lainnya mencari BIN lagi setiap kali dengan MATCH. <b>Ubah urutan data</b> dan amati apakah hasil dua cara tersebut tetap sama.</p>
+      <div class="discussion">
+        <div>
+          <div class="table-scroll"><table aria-label="Tabel yang dapat diurutkan ulang"><thead><tr><th>Baris</th><th>Posisi</th><th>A · Kode</th><th>B · Nama</th></tr></thead><tbody id="reorderRows"><tr><td>2</td><td>1</td><td>MAT</td><td>Matematika</td></tr><tr><td>3</td><td>2</td><td>IPA</td><td>Ilmu Pengetahuan Alam</td></tr><tr><td>4</td><td>3</td><td>BIN</td><td>Bahasa Indonesia</td></tr><tr><td>5</td><td>4</td><td>IPS</td><td>Ilmu Pengetahuan Sosial</td></tr></tbody></table></div>
+          <div class="actions"><button id="shuffleRows" class="btn gold" type="button">⇄ Ubah urutan data</button><button id="restoreRows" class="btn ghost" type="button">Kembali ke urutan awal</button></div>
+          <p class="muted" id="reorderStatus" aria-live="polite">Urutan awal: MAT → IPA → BIN → IPS.</p>
+        </div>
+        <div class="compare-grid">
+          <div class="compare"><span class="badge gold">ANGKA POSISI TETAP</span><p><code>=INDEX(B2:B5,3)</code></p><strong id="fixedResult">Bahasa Indonesia</strong><p class="muted" id="fixedNote">Mengambil isi posisi ke-3, yaitu B4.</p></div>
+          <div class="compare"><span class="badge">CARI ULANG KODE</span><p><code>=INDEX(B2:B5,MATCH("BIN",A2:A5,0))</code></p><strong id="dynamicResult">Bahasa Indonesia</strong><p class="muted" id="dynamicNote">MATCH menemukan posisi BIN = 3, kemudian INDEX mengambil B4.</p></div>
+          <div class="callout" style="margin:0"><b>Pertanyaan diskusi.</b> Setelah diubah, fungsi mana yang mengikuti posisi baru kode BIN? Jelaskan dengan bukti nomor posisi dan nama mata pelajaran.</div>
+        </div>
+      </div>
+      <label class="field-label" for="discussionAnswer">Kesimpulan bersama pasangan</label><textarea id="discussionAnswer" placeholder="Pada tabel yang diubah, BIN berpindah ke posisi ... Rumus pertama menghasilkan ... sedangkan rumus kedua ... karena ..."></textarea>
+      <div class="actions"><button type="button" class="btn light" id="discussionCheck">Bandingkan penjelasan</button></div>
+      <div class="feedback" id="discussionFeedback" hidden role="status" aria-live="polite">Pada urutan baru IPS → MAT → IPA → BIN, posisi relatif BIN menjadi <strong>4</strong>. <code>INDEX(B2:B5,3)</code> mengambil <strong>Ilmu Pengetahuan Alam</strong> (B4), sedangkan gabungan MATCH + INDEX tetap menemukan <strong>Bahasa Indonesia</strong> (B5) karena posisi BIN dicari ulang. Pastikan kode dan nama dipindahkan bersama.</div>
+    </section>
+
+    <section class="panel" id="kuis">
+      <p class="stage">06 / 11 menit · Uji diri campuran</p>
+      <h2>✍️ Kuis singkat — tanpa catatan</h2>
+      <p class="section-intro">Pilih jawaban terbaik dan tulis satu alasan. Satu soal mengulas VLOOKUP dari pertemuan 1. <b>Prediksi skor dahulu</b>, baru periksa hasil. Skor otomatis di halaman ini dihitung dari pilihan A/B/C (maksimum 5). Guru dapat menilai alasan secara terpisah.</p>
+      <div class="card" style="max-width:360px"><label class="field-label" for="prediction">Sebelum memeriksa, saya yakin benar</label><select id="prediction"><option value="">Pilih prediksi...</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><span class="muted" style="font-size:.82rem">dari 5 soal</span></div>
+      <form id="quizForm">
+        <fieldset class="quiz-question"><legend>1. Hasil <code>=MATCH("BIN",A2:A5,0)</code> adalah ...</legend><label class="option"><input type="radio" name="q1" value="a"> A · 3</label><label class="option"><input type="radio" name="q1" value="b"> B · 4</label><label class="option"><input type="radio" name="q1" value="c"> C · Bahasa Indonesia</label><label class="field-label" for="qWhy1">Alasan</label><textarea id="qWhy1" placeholder="Posisi dihitung mulai dari ..."></textarea><div class="feedback" id="qFeedback1" hidden role="status"></div></fieldset>
+        <fieldset class="quiz-question"><legend>2. Kilas balik: hasil <code>=VLOOKUP("IPA",A2:C5,2,FALSE)</code> adalah ...</legend><label class="option"><input type="radio" name="q2" value="a"> A · Sains</label><label class="option"><input type="radio" name="q2" value="b"> B · Ilmu Pengetahuan Alam</label><label class="option"><input type="radio" name="q2" value="c"> C · 2</label><label class="field-label" for="qWhy2">Alasan</label><textarea id="qWhy2" placeholder="Fungsi mengambil kolom ..."></textarea><div class="feedback" id="qFeedback2" hidden role="status"></div></fieldset>
+        <fieldset class="quiz-question"><legend>3. Hasil <code>=INDEX(A2:C5,4,2)</code> adalah ...</legend><label class="option"><input type="radio" name="q3" value="a"> A · Ilmu Pengetahuan Alam</label><label class="option"><input type="radio" name="q3" value="b"> B · Sosial</label><label class="option"><input type="radio" name="q3" value="c"> C · Ilmu Pengetahuan Sosial</label><label class="field-label" for="qWhy3">Alasan</label><textarea id="qWhy3" placeholder="Baris relatif ... kolom relatif ..."></textarea><div class="feedback" id="qFeedback3" hidden role="status"></div></fieldset>
+        <fieldset class="quiz-question"><legend>4. Hasil <code>=CHOOSE(2,"Rabu","Kamis","Jumat")</code> adalah ...</legend><label class="option"><input type="radio" name="q4" value="a"> A · Kamis</label><label class="option"><input type="radio" name="q4" value="b"> B · Rabu</label><label class="option"><input type="radio" name="q4" value="c"> C · Jumat</label><label class="field-label" for="qWhy4">Alasan</label><textarea id="qWhy4" placeholder="Argumen pertama adalah ..."></textarea><div class="feedback" id="qFeedback4" hidden role="status"></div></fieldset>
+        <fieldset class="quiz-question"><legend>5. Kode <code>SEN</code> tidak ada. Apa hasil <code>=INDEX(B2:B5,MATCH("SEN",A2:A5,0))</code>?</legend><label class="option"><input type="radio" name="q5" value="a"> A · Nama pada posisi terdekat</label><label class="option"><input type="radio" name="q5" value="b"> B · #N/A, cek kode atau tabel rujukan</label><label class="option"><input type="radio" name="q5" value="c"> C · 0</label><label class="field-label" for="qWhy5">Alasan</label><textarea id="qWhy5" placeholder="Pencarian kode SEN ..."></textarea><div class="feedback" id="qFeedback5" hidden role="status"></div></fieldset>
+        <div class="actions"><button class="btn" type="submit">Periksa 5 jawaban</button><button class="btn light" id="resetQuiz" type="button">Ulangi kuis</button></div>
+        <div class="readout" id="quizFeedback" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <section class="panel" id="refleksi">
+      <p class="stage">07 / 06 menit · Exit ticket &amp; refleksi</p>
+      <h2>🚦 Seberapa jauh kamu memahami materi?</h2>
+      <p>Tanpa melihat catatan, jawab tiga pertanyaan berikut. Lalu pilih warna berdasarkan <b>bukti jawaban</b> dan tulis langkah perbaikan yang akan kamu lakukan.</p>
+      <div class="prompt"><label for="exit1">1. Mengapa BIN memiliki posisi MATCH = 3 meskipun ada pada baris fisik 4?</label><textarea id="exit1" class="exit" placeholder="Karena rentang dimulai ..."></textarea></div>
+      <div class="prompt"><label for="exit2">2. Apa hasil yang dikembalikan INDEX ketika diberi baris dan kolom relatif?</label><textarea id="exit2" class="exit" placeholder="INDEX mengambil ..."></textarea></div>
+      <div class="prompt"><label for="exit3">3. Apa perbedaan CHOOSE dengan INDEX ketika memilih nilai?</label><textarea id="exit3" class="exit" placeholder="CHOOSE ... sedangkan INDEX ..."></textarea></div>
+      <div class="traffic" role="group" aria-label="Pilih tingkat pemahaman saat ini">
+        <label><input type="radio" name="traffic" value="Hijau"><strong>🟢 Hijau</strong>Saya dapat menjelaskan dengan benar tanpa catatan.</label>
+        <label><input type="radio" name="traffic" value="Kuning"><strong>🟡 Kuning</strong>Saya perlu menguji kembali satu langkah tertentu.</label>
+        <label><input type="radio" name="traffic" value="Merah"><strong>🔴 Merah</strong>Saya memerlukan contoh bertahap untuk mencoba ulang.</label>
+      </div>
+      <label class="field-label" for="evidence">Bukti jawaban dan satu langkah belajar berikutnya</label><textarea id="evidence" placeholder="Saya memilih warna ... karena pada soal ... Saya akan mengulang ..."></textarea>
+      <div class="actions"><button id="checkExit" type="button" class="btn light">Periksa tiket keluar</button></div>
+      <div class="feedback" id="exitFeedback" hidden role="status" aria-live="polite"><b>Panduan koreksi</b><p><b>1.</b> MATCH menghitung dari awal rentang A2:A5 sehingga BIN adalah data ketiga. <b>2.</b> INDEX mengambil isi sel berdasarkan posisi relatif. <b>3.</b> CHOOSE mengambil nilai dari daftar pilihan dalam rumus, sedangkan INDEX mengambil nilai dari rentang sel. Bandingkan jawabanmu lalu revisi bagian yang kurang tepat.</p></div>
+    </section>
+
+    <section class="panel" id="umpan">
+      <p class="stage">08 / 04 menit · Umpan balik &amp; pengulangan berjarak</p>
+      <h2>🔑 Koreksi sekarang, ingat lagi nanti</h2>
+      <p>Sesudah menyelesaikan latihan, gunakan pembahasan yang muncul dari tombol <b>Periksa</b>. Pilih satu jawaban yang awalnya keliru, tulis perbaikan dan alasan. Rencanakan pengulangan singkat tanpa melihat materi.</p>
+      <label class="field-label" for="correction">Jawaban awal → koreksi → alasan yang benar</label><textarea id="correction" placeholder="Saya semula menjawab ... Setelah memeriksa tabel, yang benar ... karena ..."></textarea>
+      <div class="spaced">
+        <div class="card"><b>Hari ke-3</b><p>Kapan VLOOKUP sesuai digunakan untuk tabel menurun? Jelaskan tanpa catatan.</p></div>
+        <div class="card"><b>Hari ke-7</b><p>Apa hasil <code>MATCH("IPS",A2:A5,0)</code> pada tabel awal? Mengapa?</p></div>
+        <div class="card"><b>Hari ke-14</b><p>Mengapa INDEX memerlukan posisi, dan bagaimana MATCH dapat membantunya?</p></div>
+      </div>
+      <div class="actions"><button type="button" class="btn light" id="printPage">🖨️ Cetak / simpan PDF</button><a class="btn ghost" href="#awal">↑ Kembali ke awal</a></div>
+    </section>
+
+    <section class="panel" id="guru">
+      <p class="stage">Catatan pengajar · dapat dibuka setelah kegiatan siswa</p>
+      <h2>📋 Ringkasan panduan guru</h2>
+      <details><summary>Alur 80 menit, pembagian aktivitas, dan sumber</summary><p>Tiket masuk 8 menit → peta konsep 10 menit → materi, simulasi, dan brain dump 18 menit → LKPD dan diskusi 23 menit (15 + 5 + 3) → kuis 11 menit → tiket keluar 6 menit → umpan balik 4 menit.</p><p>Dasar materi: <em>Buku Siswa Informatika SMP/MTs Kelas VIII</em> Edisi Revisi, Bab I, bagian pencarian data dengan fungsi reference (hlm. 14–20), termasuk aktivitas AD-K8-02. Contoh kode mata pelajaran, kuis, dan simulasi merupakan adaptasi untuk pembelajaran ini. Asumsi alokasi: 1 JP = 40 menit.</p></details>
+      <details><summary>Jawaban guru, asesmen, dan rubrik</summary><p>Kunci lima misi LKPD adalah <b>3</b> (MATCH), <b>Ilmu Pengetahuan Sosial</b> (INDEX), <b>Bahasa Indonesia</b> (VLOOKUP), <b>Selasa</b> (CHOOSE), dan <b>Ilmu Pengetahuan Alam</b> (INDEX + MATCH). Kunci kuis pilihan ganda adalah <b>1 A, 2 B, 3 C, 4 A, 5 B</b>. Gunakan pembahasan pada masing-masing bagian untuk koreksi.</p><p>Penskoran kuis oleh guru: 1 poin pilihan tepat + 1 poin alasan yang benar pada setiap nomor (total 10 poin). Rubrik LKPD dapat memuat pemahaman fungsi dan posisi, ketepatan lima misi, penalaran diskusi, serta koreksi dan kontribusi (masing-masing 0–3; total 12 poin).</p></details>
+      <details><summary>Alternatif tanpa perangkat &amp; tindak lanjut</summary><p>Gunakan empat kartu kode dan pasangan nama untuk menghitung posisi relatif mulai dari 1. Ubah urutan pasangan kartu menjadi IPS, MAT, IPA, BIN dan minta siswa membandingkan INDEX dengan INDEX + MATCH. Berikan latihan ulang posisi relatif untuk siswa yang membutuhkan dukungan, dan uji beberapa urutan baru untuk pengayaan. Laksanakan peninjauan singkat pada hari ke-3, ke-7, dan ke-14 jika jadwal memungkinkan.</p></details>
+      <p class="muted">Pembahasan, rubrik terperinci, dan langkah fasilitasi tambahan tersedia pada berkas <code>Informatika_Kelas_VIII_Pertemuan_2_Panduan_Guru.md</code> di folder yang sama.</p>
+    </section>
+
+    <footer class="foot">Materi berbasis Buku Siswa <em>Informatika untuk SMP/MTs Kelas VIII</em> Edisi Revisi, Bab I hlm. 14–20 dan panduan pembelajaran aktif dalam proyek. Contoh latihan disusun untuk pertemuan kedua. Halaman ini dapat digunakan tanpa koneksi internet.</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+
+      const byId = id => document.getElementById(id);
+      const rows = [
+        {code:'MAT',name:'Matematika',group:'Numerasi'},
+        {code:'IPA',name:'Ilmu Pengetahuan Alam',group:'Sains'},
+        {code:'BIN',name:'Bahasa Indonesia',group:'Bahasa'},
+        {code:'IPS',name:'Ilmu Pengetahuan Sosial',group:'Sosial'}
+      ];
+      const steps = {entrance:false,simulation:false,recall:false,lkpd:false,quiz:false,exit:false};
+      const clean = value => value.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('id');
+
+      function updateProgress() {
+        const completed = Object.values(steps).filter(Boolean).length;
+        byId('progressText').textContent = `${completed}/6 aktivitas`;
+        byId('progressFill').style.width = `${completed / 6 * 100}%`;
+      }
+
+      function showResult(container, heading, formula, note, isError = false) {
+        container.replaceChildren();
+        container.classList.toggle('error',isError);
+        const title = document.createElement('strong');
+        title.textContent = heading;
+        container.append(title);
+        if (formula) {
+          const code = document.createElement('code');
+          code.textContent = formula;
+          container.append(code);
+        }
+        const paragraph = document.createElement('p');
+        paragraph.textContent = note;
+        container.append(paragraph);
+      }
+
+      // Latihan mengingat pertemuan sebelumnya.
+      const entryKey = byId('entryFeedback').innerHTML;
+      byId('checkEntry').addEventListener('click',() => {
+        const fields = [...document.querySelectorAll('.entry')];
+        const missing = fields.find(field => !field.value.trim());
+        const target = byId('entryFeedback');
+        target.hidden = false;
+        if (missing) {
+          target.textContent = 'Lengkapi ketiga jawaban dari ingatanmu sebelum membuka pembahasan.';
+          missing.focus();
+          return;
+        }
+        target.innerHTML = entryKey;
+        steps.entrance = true;
+        updateProgress();
+      });
+
+      // Simulasi fungsi: semuanya dihitung dari tabel yang tampak di halaman.
+      function renderRows() {
+        byId('dataRows').innerHTML = rows.map((row,index) =>
+          `<tr><td>${index + 2}</td><td class="pos">${index + 1}</td><td data-col="A">${row.code}</td><td data-col="B">${row.name}</td><td data-col="C">${row.group}</td></tr>`
+        ).join('');
+      }
+
+      function markCell(rowIndex, column, kind) {
+        const row = byId('dataRows').rows[rowIndex];
+        if (row) row.querySelector(`[data-col="${column}"]`)?.classList.add(kind);
+      }
+
+      function clearHighlights() {
+        document.querySelectorAll('#dataRows .h-key,#dataRows .h-value').forEach(cell => cell.classList.remove('h-key','h-value'));
+      }
+
+      function updateControls() {
+        const mode = byId('funcChoice').value;
+        byId('codeGroup').hidden = !['match','combined','vlookup'].includes(mode);
+        byId('rowGroup').hidden = mode !== 'index';
+        byId('colGroup').hidden = mode !== 'index';
+        byId('pickGroup').hidden = mode !== 'choose';
+        clearHighlights();
+        const target = byId('simulationResult');
+        target.classList.remove('error');
+        target.textContent = 'Atur input, lalu klik Jalankan rumus untuk melihat hasil.';
+      }
+
+      byId('funcChoice').addEventListener('change',updateControls);
+      byId('runSimulation').addEventListener('click',() => {
+        clearHighlights();
+        const mode = byId('funcChoice').value;
+        const code = byId('simCode').value;
+        const index = rows.findIndex(row => row.code === code);
+        let formula = '';
+        let heading = '';
+        let note = '';
+        let isError = false;
+
+        if (mode === 'match') {
+          formula = `=MATCH("${code}",$A$2:$A$5,0)`;
+          isError = index === -1;
+          heading = isError ? 'Hasil: #N/A' : `Hasil: ${index + 1}`;
+          note = isError
+            ? `Kode ${code} tidak tersedia dalam A2:A5. Periksa ejaan atau data rujukan.`
+            : `Kode ${code} ditemukan di posisi relatif ${index + 1} pada A2:A5, yaitu baris lembar kerja ${index + 2}.`;
+          if (!isError) markCell(index,'A','h-key');
+        } else if (mode === 'index') {
+          const rowIndex = Number(byId('simRow').value) - 1;
+          const columnIndex = Number(byId('simColumn').value) - 1;
+          const column = ['A','B','C'][columnIndex];
+          const data = [rows[rowIndex].code,rows[rowIndex].name,rows[rowIndex].group][columnIndex];
+          formula = `=INDEX($A$2:$C$5,${rowIndex + 1},${columnIndex + 1})`;
+          heading = `Hasil: ${data}`;
+          note = `Posisi baris ${rowIndex + 1}, kolom ${columnIndex + 1} dalam A2:C5 mengarah ke sel ${column}${rowIndex + 2}.`;
+          markCell(rowIndex,column,'h-value');
+        } else if (mode === 'choose') {
+          const option = Number(byId('simPick').value);
+          const days = ['Rabu','Kamis','Jumat'];
+          formula = `=CHOOSE(${option},"Rabu","Kamis","Jumat")`;
+          heading = `Hasil: ${days[option - 1]}`;
+          note = `CHOOSE mengambil isi pilihan ke-${option} dari daftar yang ditulis dalam rumus. Tidak perlu mencari sel pada tabel.`;
+        } else if (mode === 'combined') {
+          formula = `=INDEX($B$2:$B$5,MATCH("${code}",$A$2:$A$5,0))`;
+          isError = index === -1;
+          heading = isError ? 'Hasil: #N/A' : `Hasil: ${rows[index].name}`;
+          note = isError
+            ? `MATCH gagal menemukan kode ${code} dan menghasilkan #N/A, sehingga INDEX juga tidak memperoleh posisi yang valid.`
+            : `MATCH menemukan posisi ${index + 1}; INDEX kemudian membaca nama pada posisi ke-${index + 1} di B2:B5, yaitu B${index + 2}.`;
+          if (!isError) {markCell(index,'A','h-key');markCell(index,'B','h-value');}
+        } else {
+          formula = `=VLOOKUP("${code}",$A$2:$C$5,2,FALSE)`;
+          isError = index === -1;
+          heading = isError ? 'Hasil: #N/A' : `Hasil: ${rows[index].name}`;
+          note = isError
+            ? `Kode ${code} tidak tersedia pada kolom pertama. FALSE mensyaratkan cocok persis.`
+            : `Cari ${code} di kolom A dan ambil isi kolom ke-2 (B) pada baris yang sama.`;
+          if (!isError) {markCell(index,'A','h-key');markCell(index,'B','h-value');}
+        }
+
+        showResult(byId('simulationResult'),heading,formula,note,isError);
+        steps.simulation = true;
+        updateProgress();
+      });
+
+      // Sembunyikan contoh selama brain dump selama dua menit.
+      let recallTimer = null;
+      let hasAttemptedRecall = false;
+
+      function stopClock() {
+        if (recallTimer !== null) clearInterval(recallTimer);
+        recallTimer = null;
+      }
+
+      byId('startRecall').addEventListener('click',() => {
+        stopClock();
+        hasAttemptedRecall = true;
+        byId('materiBahan').hidden = true;
+        byId('revealRecall').hidden = false;
+        const end = Date.now() + 120000;
+        const tick = () => {
+          const seconds = Math.max(0,Math.ceil((end - Date.now()) / 1000));
+          byId('recallClock').textContent = `${String(Math.floor(seconds / 60)).padStart(2,'0')}:${String(seconds % 60).padStart(2,'0')}`;
+          if (seconds === 0) {
+            stopClock();
+            byId('recallClock').textContent = 'Waktu selesai';
+          }
+        };
+        tick();
+        recallTimer = setInterval(tick,250);
+        byId('brainNotes').focus();
+      });
+
+      function finishRecall() {
+        if (hasAttemptedRecall && !byId('materiBahan').hidden && byId('brainNotes').value.trim()) {
+          steps.recall = true;
+          updateProgress();
+        }
+      }
+
+      byId('revealRecall').addEventListener('click',() => {
+        stopClock();
+        byId('materiBahan').hidden = false;
+        byId('revealRecall').hidden = true;
+        byId('recallClock').textContent = 'Selesai · cek & koreksi';
+        finishRecall();
+      });
+      byId('brainNotes').addEventListener('input',finishRecall);
+
+      // LKPD: fungsi dan hasil dapat diperiksa otomatis. Rumus dan alasan diperiksa melalui contoh pembahasan.
+      const missions = [
+        {func:'match',result:'3',formula:'=MATCH("BIN",$A$2:$A$5,0)',why:'BIN adalah data ketiga di A2:A5. Sel fisiknya A4.'},
+        {func:'index',result:'Ilmu Pengetahuan Sosial',formula:'=INDEX($A$2:$C$5,4,2)',why:'Baris relatif 4 dan kolom 2 adalah sel B5.'},
+        {func:'vlookup',result:'Bahasa Indonesia',formula:'=VLOOKUP("BIN",$A$2:$C$5,2,FALSE)',why:'BIN dicari di kolom A, nama diambil dari kolom B pada baris yang sama.'},
+        {func:'choose',result:'Selasa',formula:'=CHOOSE(2,"Senin","Selasa","Rabu")',why:'Isi pilihan kedua dari daftar hari adalah Selasa.'},
+        {func:'combined',result:'Ilmu Pengetahuan Alam',formula:'=INDEX($B$2:$B$5,MATCH("IPA",$A$2:$A$5,0))',why:'MATCH menemukan posisi IPA = 2, lalu INDEX mengambil nilai kedua dari B2:B5.'}
+      ];
+
+      byId('lkpdForm').addEventListener('submit',event => {
+        event.preventDefault();
+        let missing = null;
+        for (let i=1; i<=5; i++) {
+          for (const id of [`mFunc${i}`,`mResult${i}`,`mFormula${i}`,`mWhy${i}`]) {
+            const element = byId(id);
+            if (!element.value.trim()) {missing = element;break;}
+          }
+          if (missing) break;
+        }
+        const summary = byId('lkpdFeedback');
+        summary.hidden = false;
+        if (missing) {
+          showResult(summary,'Lanjutkan dulu lima misi',null,'Isi pilihan fungsi, prediksi hasil, rumus, serta alasan pada setiap misi sebelum membuka pembahasan.');
+          missing.focus();
+          return;
+        }
+
+        let correct = 0;
+        missions.forEach((mission,index) => {
+          const number = index + 1;
+          const validFunction = byId(`mFunc${number}`).value === mission.func;
+          const validResult = clean(byId(`mResult${number}`).value) === clean(mission.result);
+          const passed = validFunction && validResult;
+          if (passed) correct++;
+          const feedback = byId(`mFeedback${number}`);
+          feedback.hidden = false;
+          feedback.classList.toggle('good',passed);
+          feedback.classList.toggle('bad',!passed);
+          feedback.replaceChildren();
+          const title = document.createElement('strong');
+          title.textContent = passed ? '✓ Pilihan fungsi dan hasil tepat.' : '↻ Periksa lagi pilihan fungsi atau hasil.';
+          const example = document.createElement('p');
+          example.textContent = `Contoh rumus: ${mission.formula}`;
+          const explanation = document.createElement('p');
+          explanation.textContent = mission.why;
+          feedback.append(title,example,explanation);
+        });
+        showResult(summary,`Hasil otomatis: ${correct}/5 misi`,null,'Skor ini memeriksa pasangan fungsi dan hasil. Cocokkan rumus serta alasanmu dengan pembahasan di tiap misi, kemudian perbaiki satu bagian yang kurang tepat.');
+        steps.lkpd = true;
+        updateProgress();
+      });
+
+      byId('resetLkpd').addEventListener('click',() => {
+        byId('lkpdForm').reset();
+        missions.forEach((_,index) => { const el = byId(`mFeedback${index + 1}`);el.hidden = true;el.replaceChildren(); });
+        byId('lkpdFeedback').hidden = true;
+        steps.lkpd = false;
+        updateProgress();
+      });
+
+      // Percobaan mengurutkan ulang tetap menjaga pasangan kode dan nama.
+      let reordered = false;
+      function renderReorder() {
+        const order = reordered ? [3,0,1,2] : [0,1,2,3];
+        byId('reorderRows').innerHTML = order.map((position,index) =>
+          `<tr><td>${index + 2}</td><td class="pos">${index + 1}</td><td>${rows[position].code}</td><td>${rows[position].name}</td></tr>`
+        ).join('');
+        const binAt = order.findIndex(position => rows[position].code === 'BIN');
+        const rowAtThird = rows[order[2]];
+        byId('fixedResult').textContent = rowAtThird.name;
+        byId('fixedNote').textContent = `INDEX mengambil posisi relatif 3 (B4), yaitu nama untuk ${rowAtThird.code}.`;
+        byId('dynamicResult').textContent = rows[2].name;
+        byId('dynamicNote').textContent = `MATCH menemukan BIN pada posisi ${binAt + 1}, lalu INDEX mengambil B${binAt + 2}.`;
+        byId('reorderStatus').textContent = reordered
+          ? 'Urutan baru: IPS → MAT → IPA → BIN. Perhatikan perubahan posisi BIN.'
+          : 'Urutan awal: MAT → IPA → BIN → IPS.';
+      }
+      byId('shuffleRows').addEventListener('click',() => {reordered = true;renderReorder();});
+      byId('restoreRows').addEventListener('click',() => {reordered = false;renderReorder();});
+      const discussionKey = byId('discussionFeedback').innerHTML;
+      byId('discussionCheck').addEventListener('click',() => {
+        const target = byId('discussionFeedback');
+        target.hidden = false;
+        if (!reordered) {
+          target.textContent = 'Coba tombol Ubah urutan data dahulu, lalu bandingkan kedua hasil.';
+          return;
+        }
+        if (!byId('discussionAnswer').value.trim()) {
+          target.textContent = 'Tulis kesimpulan berdasarkan posisi baru BIN dan kedua hasil rumus sebelum melihat pembahasan.';
+          byId('discussionAnswer').focus();
+          return;
+        }
+        target.innerHTML = discussionKey;
+      });
+
+      // Kuis formatif: skor otomatis hanya pilihan, alasan tetap diperiksa bersama guru.
+      const answers = ['a','b','c','a','b'];
+      const explanations = [
+        'BIN adalah elemen ke-3 dalam A2:A5, walaupun berada pada baris lembar kerja 4.',
+        'VLOOKUP mencari IPA pada kolom A dan mengambil nama pada kolom kedua, yaitu Ilmu Pengetahuan Alam.',
+        'Baris relatif 4 dan kolom relatif 2 pada A2:C5 menunjuk B5, berisi Ilmu Pengetahuan Sosial.',
+        'CHOOSE memilih nilai urutan kedua dari daftar Rabu, Kamis, Jumat, yaitu Kamis.',
+        'MATCH dengan cocok persis gagal menemukan SEN dan mengembalikan #N/A yang diteruskan ke INDEX.'
+      ];
+
+      byId('quizForm').addEventListener('submit',event => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const prediction = byId('prediction').value;
+        const summary = byId('quizFeedback');
+        summary.hidden = false;
+        if (prediction === '') {
+          showResult(summary,'Isi prediksi skor dahulu',null,'Pilih perkiraan jumlah jawaban yang benar sebelum memeriksa, lalu cocokkan dengan skor nyata.');
+          byId('prediction').focus();
+          return;
+        }
+        for (let index=0; index<answers.length; index++) {
+          const selected = form.get(`q${index + 1}`);
+          const why = byId(`qWhy${index + 1}`);
+          if (!selected || !why.value.trim()) {
+            showResult(summary,'Selesaikan semua soal dahulu',null,`Nomor ${index + 1} belum memiliki pilihan dan alasan lengkap. Coba jawab tanpa catatan sebelum membuka pembahasan.`);
+            (!selected ? document.querySelector(`input[name="q${index + 1}"]`) : why).focus();
+            return;
+          }
+        }
+        let score = 0;
+        answers.forEach((answer,index) => {
+          const chosen = form.get(`q${index + 1}`);
+          const passed = chosen === answer;
+          if (passed) score++;
+          const feedback = byId(`qFeedback${index + 1}`);
+          feedback.hidden = false;
+          feedback.classList.toggle('good',passed);
+          feedback.classList.toggle('bad',!passed);
+          feedback.textContent = `${passed ? '✓ Jawaban tepat.' : `↻ Jawaban yang tepat: ${answer.toUpperCase()}.`} ${explanations[index]}`;
+        });
+        const difference = score - Number(prediction);
+        const comparison = difference === 0
+          ? 'Perkiraanmu sama dengan hasil pilihan ganda.'
+          : difference > 0
+            ? `Hasilmu ${difference} soal lebih tinggi dari perkiraan.`
+            : `Hasilmu ${Math.abs(difference)} soal lebih rendah dari perkiraan.`;
+        showResult(summary,`Skor pilihan ganda: ${score}/5`,null,`Prediksi: ${prediction}/5. ${comparison} Guru dapat memberi tambahan hingga 5 poin untuk alasan yang tepat, sehingga skor penilaian lengkap maksimal 10 poin.`);
+        steps.quiz = true;
+        updateProgress();
+      });
+
+      byId('resetQuiz').addEventListener('click',() => {
+        byId('quizForm').reset();
+        byId('prediction').value = '';
+        answers.forEach((_,index) => {const el = byId(`qFeedback${index + 1}`);el.hidden = true;el.textContent = '';});
+        byId('quizFeedback').hidden = true;
+        steps.quiz = false;
+        updateProgress();
+      });
+
+      const exitKey = byId('exitFeedback').innerHTML;
+      byId('checkExit').addEventListener('click',() => {
+        const target = byId('exitFeedback');
+        target.hidden = false;
+        const missing = [...document.querySelectorAll('.exit')].find(field => !field.value.trim());
+        if (missing) {
+          target.textContent = 'Jawab dahulu tiga pertanyaan tiket keluar tanpa melihat catatan.';
+          missing.focus();
+          return;
+        }
+        const chosen = document.querySelector('input[name="traffic"]:checked');
+        if (!chosen || !byId('evidence').value.trim()) {
+          target.textContent = 'Pilih hijau, kuning, atau merah dan tulis bukti serta langkah tindak lanjutmu.';
+          (!chosen ? document.querySelector('input[name="traffic"]') : byId('evidence')).focus();
+          return;
+        }
+        target.innerHTML = exitKey;
+        steps.exit = true;
+        updateProgress();
+      });
+
+      byId('printPage').addEventListener('click',() => window.print());
+      renderRows();
+      renderReorder();
+      updateControls();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

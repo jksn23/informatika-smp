@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143f54">
+  <title>Misi Detektif Data | Informatika Kelas VIII · Pertemuan 1</title>
+  <style>
+    :root{--ink:#1c3242;--muted:#526979;--blue:#144557;--teal:#087f79;--gold:#e6a432;--paper:#f2f7f6;--line:#d8e4e4;--shadow:0 15px 40px #193b4720;--mint:#e7f7f0;--rose:#fff0eb}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,textarea,select{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d89516;outline-offset:3px}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+    .hero{background:radial-gradient(circle at 80% 10%,#2ba8a45c,transparent 37%),linear-gradient(115deg,#102d44,#185968);color:white;padding:58px 0 55px;overflow:hidden}
+    .hero-layout{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:40px}
+    .eyebrow{display:inline-block;background:#ffffff1a;border:1px solid #ffffff45;padding:6px 12px;border-radius:100px;font-weight:750;font-size:.83rem;letter-spacing:.06em}
+    h1{font-size:clamp(2.2rem,5.5vw,4.45rem);line-height:1.08;letter-spacing:-.05em;margin:15px 0}
+    h1 span{color:#b7f2cd}
+    .hero p{max-width:680px;color:#d9eeee;font-size:1.08rem}
+    .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+    .chips span{border:1px solid #ffffff4d;border-radius:90px;padding:5px 12px;font-weight:650;font-size:.85rem}
+    .hero-cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 19px;border-radius:12px;background:#b7f2cd;color:#103d43;text-decoration:none;font-size:.94rem;font-weight:850;box-shadow:0 9px 24px #061a2340;transition:transform .2s,background .2s}
+    .hero-cta:hover{background:#e0ffe9;transform:translateY(-2px)}
+    .hero-visual{border:1px solid #ffffff40;background:#ffffff10;border-radius:23px;padding:23px;transform:rotate(2deg);box-shadow:0 13px 35px #00182642;animation:floatSheet 6s ease-in-out infinite}
+    .hero-visual .row{display:grid;grid-template-columns:52px 1fr;gap:9px;margin:9px 0}
+    .hero-visual .row>span{padding:10px;border-radius:8px;background:#ffffffde;color:#174653;font-weight:800;font-size:.87rem}
+    .hero-visual .row>span:first-child{background:#b7f2cd;text-align:center}
+    .hero-visual .row.active>span{box-shadow:0 0 0 3px #fbc268}
+    .hero-visual small{display:block;color:#d4e9e8;margin-top:16px;text-align:center}
+    .nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 20px #173b4710}
+    .nav-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;flex-wrap:wrap}
+    .nav-links{display:flex;gap:5px;flex-wrap:wrap}
+    .nav a{font-size:.82rem;font-weight:800;text-decoration:none;color:var(--blue);padding:7px 9px;border-radius:8px}
+    .nav a:hover{background:#edf7f3}
+    .progress{display:flex;align-items:center;gap:9px;font-size:.83rem;font-weight:750;white-space:nowrap}
+    .track{width:95px;height:8px;border-radius:99px;background:#dce9e5;overflow:hidden}
+    .track>span{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+    main{padding:30px 0 60px}
+    section{scroll-margin-top:110px;margin-bottom:25px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,3vw,32px);position:relative;overflow:hidden}
+    .panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0e716f,#65bdac,#f0c06d)}
+    .step{color:var(--teal);font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;margin:0 0 5px}
+    h2{font-size:clamp(1.55rem,3.2vw,2rem);line-height:1.22;letter-spacing:-.028em;margin:0 0 14px}
+    h3{font-size:1.15rem;margin:20px 0 8px}
+    p{margin:10px 0}
+    .muted{color:var(--muted)}
+    .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .card{background:#f8fbfa;border:1px solid #dfeae8;border-radius:15px;padding:18px}
+    .card strong{color:#075e60}
+    .card .icon{font-size:1.9rem;display:block;margin-bottom:4px}
+    .callout{padding:15px 17px;background:#edf9f2;border-left:5px solid #18a585;border-radius:12px;margin:18px 0}
+    .callout.gold{background:#fff6e6;border-color:var(--gold)}
+    .callout.blue{background:#eaf5ff;border-color:#5196c8}
+    .prompt{padding:14px 0;border-bottom:1px dashed var(--line)}
+    .prompt:last-child{border:0}
+    label{font-weight:700}
+    textarea{display:block;width:100%;min-height:75px;resize:vertical;color:var(--ink);background:#fff;border:1px solid #bfcfce;border-radius:11px;padding:12px;margin:9px 0}
+    select{background:#fff;padding:10px;border-radius:10px;border:1px solid #b4c9c8;color:var(--ink);max-width:100%}
+    .btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:800;min-height:44px;transition:transform .2s,background .2s}
+    .btn:active{transform:translateY(1px)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .btn:hover{background:#216779}
+    .btn.alt{background:#e3f2ef;color:#125955}
+    .btn.alt:hover{background:#cfe7e0}
+    .btn.amber{background:#ad6904}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+    .concept{display:grid;gap:12px;background:linear-gradient(140deg,#f4fbf8,#edf7fb);border-radius:16px;padding:19px;border:1px solid #d5e8e5}
+    .root{text-align:center;justify-self:center;border-radius:12px;background:var(--blue);color:#fff;padding:12px 20px;font-weight:900}
+    .branch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .branch>.card{text-align:center;background:#fff}
+    .branch small{display:block;color:var(--muted)}
+    .arrow{text-align:center;color:#36877f;font-weight:900;font-size:1.25rem}
+    .table-scroll{width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px;margin:11px 0}
+    table{width:100%;border-collapse:collapse;font-size:.94rem}
+    th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+    tr:last-child td{border-bottom:0}
+    th{background:#e7f1ef;color:#154b54;font-size:.86rem}
+    .match{background:#ffe39a!important;color:#573d0d;font-weight:850}
+    .result{background:#c9f2dd!important;color:#0e5e3d;font-weight:850}
+    code{background:#edf5f5;border-radius:5px;padding:2px 5px;color:#12585a}
+    pre{background:#152f40;color:#e6f6f5;padding:15px;overflow:auto;border-radius:12px;font-size:.9rem}
+    pre code{color:inherit;background:none;padding:0}
+    .controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:15px 0}
+    .controls label{display:grid;gap:5px;font-size:.87rem}
+    .readout{padding:15px 17px;background:#eaf8f2;border-radius:13px;border:1px solid #bbdfcd;min-height:70px}
+    .readout.error{background:var(--rose);border-color:#f2c6bc}
+    .readout strong{display:block}
+    .clock{font-variant-numeric:tabular-nums;font-weight:900;font-size:2.2rem;letter-spacing:.05em;color:#115a58}
+    .hidden{display:none!important}
+    .question{margin:0;padding:19px 0;border-bottom:1px dashed var(--line)}
+    .question:last-of-type{border:0}
+    .question legend{font-weight:800;padding:0;margin-bottom:9px}
+    fieldset.question{min-width:0;border-left:0;border-right:0;border-top:0}
+    .option{display:block;padding:10px 12px;border:1px solid #d7e6e3;border-radius:10px;background:#fbfdfc;margin:8px 0;cursor:pointer;font-weight:500}
+    .option:has(input:checked){background:#e6f7f0;border-color:#51b39c}
+    input[type=radio]{accent-color:var(--teal);margin-right:7px}
+    .feedback{background:#f1f5f7;padding:12px;border-radius:10px;margin-top:10px;font-size:.94rem}
+    .feedback.good{background:#e1f8e8;color:#185a3d}
+    .feedback.bad{background:#fff0e8;color:#814328}
+    .traffic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .traffic label{padding:15px;border-radius:14px;border:2px solid #e1e8e8;background:#fff;cursor:pointer;font-size:.9rem}
+    .traffic label:has(input:checked){border-color:#118a83;background:#e8f8f1}
+    .traffic strong{display:block;font-size:1.06rem}
+    details{margin:10px 0;background:#fbfdfc;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+    summary{cursor:pointer;font-weight:800}
+    .foot{color:var(--muted);font-size:.85rem;padding:0 0 35px}
+    .pill{display:inline-block;background:#e8f2ef;color:#235e58;border-radius:90px;font-size:.8rem;font-weight:850;padding:3px 9px;margin-left:5px}
+    .hero .eyebrow{backdrop-filter:blur(6px)}
+    .hero-visual .row.active>span{animation:beacon 3s ease-in-out infinite}
+    .lab{border:1px solid #badcd9;background:linear-gradient(135deg,#f1fcf8,#edf5fa);border-radius:22px;overflow:hidden;margin:18px 0 24px;scroll-margin-top:100px}
+    .lab-head{padding:20px 24px;background:linear-gradient(115deg,#124052,#166b72);color:white}
+    .lab-head h4{margin:5px 0;font-size:1.35rem;line-height:1.25}
+    .lab-head p{color:#d8f3ec;margin:5px 0}
+    .lab-body{padding:clamp(16px,3vw,24px)}
+    .lab-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .lab-settings label{display:grid;gap:6px;font-size:.9rem}
+    .lab-settings select{width:100%}
+    .lab-predict{background:#fff;border:1px dashed #82b6af;padding:15px;border-radius:13px;margin:14px 0}
+    .lab-predict label{display:block}
+    .lab-predict select{margin-top:7px;width:min(100%,480px)}
+    .lab-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+    .lab-controls select{min-height:44px}
+    .lab-controls label{display:flex;gap:8px;align-items:center;font-size:.84rem}
+    .lab-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:14px;align-items:stretch}
+    .lab-screen{background:#fff;border:1px solid #cee0df;border-radius:16px;overflow:hidden;min-width:0}
+    .lab-screen-header{background:#e6f2f0;color:#215a5b;font-size:.8rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;padding:11px 15px;display:flex;justify-content:space-between;gap:8px}
+    .lab-scroll-hint{background:#fff7df;border-bottom:1px solid #e8d4a7;color:#715019;font-size:.8rem;font-weight:750;margin:0;padding:8px 14px}
+    .lab-scroll-hint[hidden]{display:none}
+    .lab-table-area{padding:14px;overflow:auto;min-height:206px;overscroll-behavior-x:contain}
+    .lab-table{width:100%;border-collapse:separate;border-spacing:3px;font-size:.87rem}
+    .lab-table td,.lab-table th{border:1px solid #dce7e6;border-radius:6px;padding:9px 10px;background:#f8fafb;white-space:normal;min-width:50px}
+    .lab-table th{background:#e1f1eb;color:#174c51}
+    .lab-table th[scope="row"]{position:sticky;left:0;z-index:1}
+    .lab-table .scan-current{background:#ffe5aa;border-color:#cf8b20;font-weight:900;animation:scanPulse .55s ease-out}
+    .lab-table .scan-found{background:#bff1d5;border-color:#2b9572;color:#145639;font-weight:900;animation:scanPulse .55s ease-out}
+    .lab-table .scan-skip{background:#f4f1ef;color:#768486;text-decoration:line-through}
+    .lab-table .scan-result{background:#c9f1de;border-color:#33a078;font-weight:900;animation:scanPulse .55s ease-out}
+    .lab-table .empty-cell{color:#82979a;text-align:center;font-style:italic}
+    .lab-table .scan-sending{background:#d2f7eb;border-color:#168c72;box-shadow:inset 0 0 0 2px #168c7255}
+    .lab-table .scan-reject{background:#ffe6dd;border-color:#d27860;color:#85442f}
+    .lab-table .lab-landed{animation:landingPulse .7s ease-out}
+    .lab-motion-caption{min-height:48px;display:flex;gap:9px;align-items:center;padding:9px 14px;background:#edf8f4;border-top:1px solid #d0e7de;font-size:.86rem;font-weight:720;color:#15564f}
+    .lab-motion-caption .motion-icon{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#d1efe0;color:#145d4c;flex-shrink:0}
+    .lab-motion-token{position:fixed;z-index:30;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:255px;background:#fff;border:2px solid #0a8b77;color:#174a4f;border-radius:11px;padding:8px 12px;box-shadow:0 12px 27px #123e5073;font:700 .82rem/1.3 system-ui,sans-serif;will-change:transform,opacity}
+    .lab-motion-token .motion-code{border-radius:6px;padding:5px 7px;background:#dcf8ed;color:#145943;font-weight:900}
+    .lab-motion-token.is-rejected{border-color:#bd755e;background:#fff5f0;color:#874730}
+    .lab-motion-token.is-rejected .motion-code{background:#ffe1d7;color:#874730}
+    .lab-sink{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 2px 0;border:1px dashed #d4ab97;border-radius:9px;padding:8px 10px;background:#fff7f2;color:#854a38;font-size:.81rem;font-weight:750}
+    .lab-sink strong{display:inline-grid;place-items:center;min-width:25px;border-radius:6px;background:#ffdfcf}
+    .lab-scan-pointer{position:fixed;z-index:30;pointer-events:none;width:34px;height:34px;border:2px solid #0f8b82;border-radius:50%;background:#d7faed;box-shadow:0 0 0 7px #34b69b38,0 6px 15px #10444b50;display:grid;place-items:center;font-size:1.05rem;will-change:transform,opacity}
+    .lab-explain{background:#153c4c;color:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:11px}
+    .lab-explain .eyetag{display:inline-block;background:#275e69;color:#cff8e9;border-radius:100px;padding:4px 10px;font-size:.8rem;font-weight:850;align-self:flex-start}
+    .lab-explain p{margin:0;color:#e2eff1}
+    .lab-explain code{background:#2f6170;color:white;display:inline-block;overflow-wrap:anywhere;word-break:break-word}
+    .lab-explain .lab-answer{background:#1d5060;padding:12px;border-radius:10px;color:#e7f5ef;min-height:55px}
+    .lab-note{padding:12px 15px;background:#fff;border:1px solid #c6e0d9;border-radius:12px;margin-top:13px}
+    .lab-note.error{border-color:#ecb5a8;background:#fff3ef}
+    .lab-note[hidden],.lab-settings [hidden]{display:none!important}
+    .lab-timeline{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+    .lab-timeline span{width:31px;height:8px;border-radius:100px;background:#d9e8e6}
+    .lab-timeline span.done{background:#179383}
+    .lab-timeline span.now{background:#efb44e}
+    .challenge{margin:15px 0;padding:18px;border:1px solid #bad8df;background:linear-gradient(120deg,#f4fafc,#edfbf5);border-radius:15px}
+    .challenge label{display:block;margin-bottom:8px}
+    .challenge select{width:min(100%,280px)}
+    .calibration{margin:12px 0;border-radius:13px;padding:14px;background:#eaf7f4;border:1px solid #bfded6}
+    .calibration:empty{display:none}
+    .feedback-list p{margin:6px 0}
+    @keyframes scanPulse{from{transform:scale(.96);box-shadow:0 0 0 0 #d9a54b66}to{transform:scale(1);box-shadow:0 0 0 7px transparent}}
+    @keyframes landingPulse{0%{box-shadow:inset 0 0 0 3px #0eac80;transform:scale(.94)}100%{box-shadow:inset 0 0 0 0 transparent;transform:scale(1)}}
+    @keyframes floatSheet{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-9px)}}
+    @keyframes beacon{0%,100%{box-shadow:0 0 0 3px #fbc268}50%{box-shadow:0 0 0 6px #fbc26866}}
+    @media(max-width:820px){.lab-layout{grid-template-columns:1fr}.lab-settings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:820px){.hero-layout{grid-template-columns:1fr}.hero-visual{display:none}.branch{grid-template-columns:1fr 1fr}.nav-inner{justify-content:center}.nav{position:static}section,.lab{scroll-margin-top:18px}}
+    @media(max-width:610px){.wrap{padding:0 13px}.hero{padding:39px 0}.cols,.three,.branch,.traffic,.lab-settings{grid-template-columns:1fr}.nav-inner{gap:7px}.nav-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;text-align:center}.nav-links a{display:block;padding:7px 3px;font-size:.75rem;white-space:nowrap}.panel{border-radius:17px}.progress{font-size:.76rem}.lab-head{padding:16px}.lab-controls .btn{flex:1 1 130px}.lab-screen-header{font-size:.72rem}}
+    @media print{.hero{background:#fff!important;color:#142c35;padding:10px 0}.hero p{color:#142c35}.hero-visual,.nav,.actions,.controls button,.clock{display:none!important}body{background:white}.panel{box-shadow:none;border-color:#aebdbd}section{break-inside:avoid}.hidden{display:block!important}.eyebrow,.chips span{color:#142c35;border-color:#9fb0b0}details>*{display:block}details summary{margin-bottom:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-layout">
+      <div>
+        <span class="eyebrow">INFORMATIKA · KELAS VIII · PERTEMUAN 1</span>
+        <h1>Misi <span>Detektif Data</span></h1>
+        <p>Temukan informasi tersembunyi di dalam tabel. Kenali kapan memakai <strong>sort</strong>, <strong>filter</strong>, VLOOKUP, dan HLOOKUP melalui eksperimen dan uji ingatan.</p>
+        <div class="chips"><span>Bab I — Analisis Data</span><span>2 JP · 80 menit</span><span>Belajar aktif</span><span>Bisa dibuka offline</span></div>
+        <a class="hero-cta" href="#dataLab">▶ Coba simulasi interaktif <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="row"><span>MAT</span><span>Matematika</span></div>
+        <div class="row active"><span>IPA</span><span>Ilmu Pengetahuan Alam</span></div>
+        <div class="row"><span>BIN</span><span>Bahasa Indonesia</span></div>
+        <div class="row"><span>IPS</span><span>Ilmu Pengetahuan Sosial</span></div>
+        <small>🔎 Satu kode → satu informasi yang tepat</small>
+      </div>
+    </div>
+  </header>
+  <nav class="nav" aria-label="Navigasi pembelajaran">
+    <div class="wrap nav-inner">
+      <div class="nav-links"><a href="#awal">01 Ingat</a><a href="#peta">02 Peta</a><a href="#materi">03 Simulasi</a><a href="#latihan">04 Latihan</a><a href="#refleksi">05 Refleksi</a><a href="#kunci">06 Kunci</a></div>
+      <div class="progress"><span id="progressText" aria-live="polite">0/5 aktivitas</span><span class="track" aria-hidden="true"><span id="progressFill"></span></span></div>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section class="panel" id="awal">
+      <p class="step">Tahap 1 · 8 menit · Retrieval practice</p>
+      <h2>🏁 Kuis pemanasan — apa yang kamu ingat?</h2>
+      <p>Tanpa membuka catatan, jawab tiga pertanyaan dari pengetahuan sebelumnya. Ini latihan mengingat, jadi kesalahan menjadi petunjuk untuk belajar.</p>
+      <div class="prompt"><label for="entrance1">1. Guru ingin melihat hanya data siswa dari kelas 7B. Apa yang harus dilakukan?</label><textarea id="entrance1" class="entrance" placeholder="Tulis tindakan dan alasanmu..."></textarea></div>
+      <div class="prompt"><label for="entrance2">2. Bagaimana cara menampilkan nilai terbesar terlebih dahulu pada lembar kerja?</label><textarea id="entrance2" class="entrance" placeholder="Tuliskan cara mengurutkannya..."></textarea></div>
+      <div class="prompt"><label for="entrance3">3. Mengapa setiap kolom data perlu judul yang jelas?</label><textarea id="entrance3" class="entrance" placeholder="Berikan contoh manfaat judul kolom..."></textarea></div>
+      <div class="actions"><button type="button" class="btn alt" id="checkEntrance">Periksa jawaban pemanasan</button></div>
+      <div id="entranceFeedback" class="feedback hidden" role="status" aria-live="polite"></div>
+      <div class="callout gold">💡 Tandai bagian yang masih ragu. Setelah menjawab, periksa alasanmu dan perbaiki dengan kata-katamu sendiri.</div>
+    </section>
+
+    <section class="panel" id="peta">
+      <p class="step">Tahap 2 · 10 menit · Menghubungkan konsep</p>
+      <h2>🗺️ Peta konsep — pertanyaan menentukan strategi</h2>
+      <div class="concept" role="img" aria-label="Analisis data berawal dari data mentah dengan judul kolom, lalu pertanyaan menentukan sort untuk mengurutkan, filter untuk menyaring, dan lookup untuk mencari pasangan kode. Lookup menggunakan VLOOKUP untuk tabel vertikal dan HLOOKUP untuk tabel horizontal.">
+        <div class="root">DATA MENTAH + JUDUL KOLOM</div>
+        <div class="arrow">↓ Pertanyaan apa yang ingin dijawab?</div>
+        <div class="branch">
+          <div class="card"><span class="icon">↕️</span><strong>SORT</strong><small>“Mana nilai terbesar?”</small><p>Mengubah urutan data.</p></div>
+          <div class="card"><span class="icon">🧹</span><strong>FILTER</strong><small>“Mana saja kelas 7B?”</small><p>Menampilkan data sesuai syarat.</p></div>
+          <div class="card"><span class="icon">🔎</span><strong>LOOKUP</strong><small>“Kode IPA berarti apa?”</small><p>Mencari informasi pasangan.</p></div>
+        </div>
+        <div class="arrow">↓ Jika menggunakan LOOKUP</div>
+        <div class="cols">
+          <div class="card"><strong>VLOOKUP</strong><p>Cari kode pada <b>kolom pertama</b>, lalu ambil nilai dari kolom lain pada baris yang sama.</p></div>
+          <div class="card"><strong>HLOOKUP</strong><p>Cari kode pada <b>baris pertama</b>, lalu ambil nilai dari baris lain pada kolom yang sama.</p></div>
+        </div>
+      </div>
+      <div class="callout blue"><strong>Diskusi berpasangan.</strong> Jika kode yang semula disusun ke bawah dipindah ke baris mendatar, mengapa cara menelusuri tabel perlu berubah?</div>
+    </section>
+
+    <section class="panel" id="materi">
+      <p class="step">Tahap 3 · 30 menit · Eksplorasi + read &amp; recall</p>
+      <h2>🧭 Pelajari, coba, lalu ingat tanpa melihat</h2>
+      <div id="materiPembacaan">
+        <div class="three">
+          <div class="card"><strong>Sort</strong><p>Urutkan nilai 90, 75, 88 dari besar ke kecil menjadi 90, 88, 75.</p></div>
+          <div class="card"><strong>Filter</strong><p>Tampilkan hanya baris dengan kelas = 7B.</p></div>
+          <div class="card"><strong>Lookup</strong><p>Temukan kode <code>IPA</code> lalu baca nama mata pelajaran yang sebaris atau sekolom.</p></div>
+        </div>
+        <h3>A. Tabel vertikal — VLOOKUP</h3>
+        <p>Rentang data <code>A2:C5</code>. Kunci dicari di <strong>kolom A</strong>, lalu nama diambil dari <strong>kolom kedua</strong> pada baris yang sama.</p>
+        <div class="table-scroll"><table><caption class="muted" style="text-align:left;padding:8px">Tabel A2:C5 — daftar mata pelajaran vertikal</caption><thead><tr><th>Baris</th><th>A · Kode</th><th>B · Mata Pelajaran</th><th>C · Kelompok</th></tr></thead><tbody>
+          <tr><td>2</td><td class="v-code" data-code="MAT">MAT</td><td class="v-value" data-code="MAT">Matematika</td><td>Numerasi</td></tr>
+          <tr><td>3</td><td class="v-code" data-code="IPA">IPA</td><td class="v-value" data-code="IPA">Ilmu Pengetahuan Alam</td><td>Sains</td></tr>
+          <tr><td>4</td><td class="v-code" data-code="BIN">BIN</td><td class="v-value" data-code="BIN">Bahasa Indonesia</td><td>Bahasa</td></tr>
+          <tr><td>5</td><td class="v-code" data-code="IPS">IPS</td><td class="v-value" data-code="IPS">Ilmu Pengetahuan Sosial</td><td>Sosial</td></tr>
+        </tbody></table></div>
+        <pre><code>=VLOOKUP("IPA",$A$2:$C$5,2,FALSE)</code></pre>
+        <h3>B. Tabel mendatar — HLOOKUP</h3>
+        <p>Rentang <code>E2:H3</code>. Kunci dicari di <strong>baris 2</strong>, lalu nama dibaca dari <strong>baris kedua rentang</strong> pada kolom yang sama.</p>
+        <div class="table-scroll"><table><caption class="muted" style="text-align:left;padding:8px">Tabel E2:H3 — daftar mata pelajaran mendatar</caption><thead><tr><th>Baris</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody>
+          <tr><th>2 · Kode</th><td class="h-code" data-code="MAT">MAT</td><td class="h-code" data-code="IPA">IPA</td><td class="h-code" data-code="BIN">BIN</td><td class="h-code" data-code="IPS">IPS</td></tr>
+          <tr><th>3 · Nama</th><td class="h-value" data-code="MAT">Matematika</td><td class="h-value" data-code="IPA">Ilmu Pengetahuan Alam</td><td class="h-value" data-code="BIN">Bahasa Indonesia</td><td class="h-value" data-code="IPS">Ilmu Pengetahuan Sosial</td></tr>
+        </tbody></table></div>
+        <pre><code>=HLOOKUP("BIN",$E$2:$H$3,2,FALSE)</code></pre>
+        <p><code>FALSE</code> artinya <strong>cocok persis</strong>. Angka <code>2</code> menunjukkan nomor kolom hasil untuk VLOOKUP atau nomor baris hasil untuk HLOOKUP, dihitung dari awal rentang. Tanda <code>$</code> menjaga alamat rentang saat rumus disalin. Pemisah argumen bisa berupa koma atau titik koma sesuai pengaturan aplikasi.</p>
+        <h3>C. Laboratorium data interaktif</h3>
+        <p>Pilih cara mengolah data, buat prediksi, lalu jalankan. Amati gerakan baris saat mengurutkan atau menyaring dan arah penunjuk saat mencari kode. Gunakan <strong>Langkah berikutnya</strong> untuk menjelajah tanpa terburu-buru.</p>
+        <div class="lab" id="dataLab">
+          <div class="lab-head"><span class="eyebrow">EKSPERIMEN DATA</span><h4>Uji hipotesismu di meja kerja</h4><p>Sort → mengurutkan · Filter → menyaring · Lookup → menemukan pasangan kode.</p></div>
+          <div class="lab-body">
+            <div class="lab-settings">
+              <label for="orientation">Pilih strategi<select id="orientation"><option value="v">VLOOKUP · vertikal</option><option value="h">HLOOKUP · mendatar</option><option value="sort">SORT · urutkan kode</option><option value="filter">FILTER · saring kelompok</option></select></label>
+              <label for="kode" id="codeControl">Kode yang dicari<select id="kode"><option value="IPA">IPA</option><option value="BIN">BIN</option><option value="MAT">MAT</option><option value="IPS">IPS</option><option value="SEN">SEN (tidak tersedia)</option></select></label>
+              <label for="simOrder" id="orderControl" hidden>Urutan kode<select id="simOrder"><option value="asc">A → Z</option><option value="desc">Z → A</option></select></label>
+              <label for="simGroup" id="groupControl" hidden>Kelompok yang ditampilkan<select id="simGroup"><option value="Sains">Sains</option><option value="Bahasa">Bahasa</option><option value="Numerasi">Numerasi</option><option value="Sosial">Sosial</option><option value="code-i">Kode diawali huruf I</option><option value="non-sains">Kelompok selain Sains</option></select></label>
+            </div>
+            <div class="lab-predict">
+              <label for="simPrediction" id="simPredictionLabel">Prediksi dulu — apa hasil pencariannya?</label>
+              <select id="simPrediction"><option value="">Pilih prediksi sebelum menjalankan</option></select>
+              <p class="muted" style="font-size:.85rem;margin:7px 0 0">Prediksi boleh meleset. Jelaskan pada teman mengapa jawabanmu berubah setelah melihat prosesnya.</p>
+            </div>
+            <div class="lab-controls">
+              <button class="btn" type="button" id="runLookup">▶ Jalankan</button>
+              <button class="btn alt" type="button" id="pauseSim">⏸ Jeda</button>
+              <button class="btn alt" type="button" id="stepSim">Langkah berikutnya →</button>
+              <button class="btn alt" type="button" id="replaySim">↺ Ulangi</button>
+              <button class="btn alt" type="button" id="resetSim">Reset</button>
+              <label for="simSpeed">Kecepatan<select id="simSpeed"><option value="1400">Pelan</option><option value="850" selected>Sedang</option><option value="450">Cepat</option></select></label>
+            </div>
+            <div class="lab-timeline" id="simTimeline" aria-hidden="true"></div>
+            <div class="lab-layout">
+              <div class="lab-screen">
+                <div class="lab-screen-header"><span id="simBoardTitle">Tabel referensi</span><span id="simCounter">Siap</span></div>
+                <p class="lab-scroll-hint" id="simScrollHint" hidden>↔ Geser tabel ke samping untuk melihat semua kode dan nama.</p>
+                <div class="lab-table-area" id="simBoard" aria-label="Representasi tabel data"></div>
+                <div class="lab-motion-caption" id="simMotionCaption"><span class="motion-icon" aria-hidden="true">↗</span><span id="simMotionText">Pilih strategi dan amati pergerakan data.</span></div>
+              </div>
+              <div class="lab-explain">
+                <span class="eyetag" id="simState">MENUNGGU PERCOBAAN</span>
+                <p id="simStepText">Perhatikan arah pencarian dan tebak hasilnya sebelum mulai.</p>
+                <div class="lab-answer" id="lookupResult" role="status" aria-live="polite">Hasil akan muncul setelah setiap langkah.</div>
+                <div id="simFormula"></div>
+              </div>
+            </div>
+            <div class="lab-note" role="status" id="simPredictionFeedback" hidden></div>
+          </div>
+        </div>
+        <div class="callout"><strong>Simulasi tanpa komputer.</strong> Buat empat kartu kode dan empat kartu nama pelajaran. Susun ke bawah, cari IPA, lalu ubah menjadi dua baris dan cari BIN. Minta teman memeriksa apakah nama diambil dari posisi pasangan yang sama.</div>
+      </div>
+      <h3>D. Brain dump — dua menit mengingat aktif</h3>
+      <p>Baca ringkasan dan contoh selama dua menit. Setelah siap, sembunyikan materi dan tuliskan apa yang kamu ingat selama dua menit. Kemudian buka kembali untuk memperbaiki bagian yang keliru.</p>
+      <div class="actions"><button type="button" class="btn amber" id="startRecall">🧠 Tutup materi &amp; mulai 2 menit</button><button type="button" class="btn alt hidden" id="showMaterial">Tampilkan materi untuk memeriksa</button></div>
+      <div class="clock" id="recallClock" role="timer" aria-live="off">02:00</div>
+      <label for="brainNotes">Tanpa melihat, tulis beda sort/filter/lookup dan langkah mencari IPA dengan VLOOKUP.</label>
+      <textarea id="brainNotes" placeholder="Saya ingat bahwa..." style="min-height:132px"></textarea>
+      <p class="muted">Perasaan harus berpikir keras itu wajar. Setelah mencoba, periksa segera agar ingatan yang kurang tepat dapat diperbaiki.</p>
+    </section>
+
+    <section class="panel" id="latihan">
+      <p class="step">Tahap 4 · 18 menit · Interleaving + spaced practice</p>
+      <h2>🔀 Tantangan campuran — pilih dan jelaskan</h2>
+      <p>Lima soal bergantian antara analisis, pemilihan strategi, kilas balik, perbaikan kesalahan, dan diagnosis. <strong>Empat soal konsep baru (80%)</strong> dan <strong>satu soal pengulangan Kelas VII (20%)</strong>.</p>
+      <div class="challenge"><label for="prediction">Sebelum menjawab, berapa dari lima soal ini yang kamu prediksi akan benar?</label><select id="prediction"><option value="">Pilih perkiraan</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><p class="muted">Simpan perkiraanmu sebelum memeriksa. Kita akan membandingkannya dengan skor pilihan ganda di bagian refleksi.</p></div>
+      <form id="quizForm">
+        <fieldset class="question"><legend>1. Analisis hasil · baru <span class="pill">VLOOKUP</span><br>Apakah hasil <code>=VLOOKUP("IPA",$A$2:$C$5,2,FALSE)</code>?</legend>
+          <label class="option"><input type="radio" name="q1" value="a"> Sains</label><label class="option"><input type="radio" name="q1" value="b"> Ilmu Pengetahuan Alam</label><label class="option"><input type="radio" name="q1" value="c"> Bahasa Indonesia</label>
+          <label for="why1">Langkah pencarian saya</label><textarea id="why1" placeholder="Kuncinya berada di... kemudian mengambil..."></textarea><div id="f1" class="feedback hidden" role="status"></div>
+        </fieldset>
+        <fieldset class="question"><legend>2. Pilih strategi · baru <span class="pill">HLOOKUP</span><br>Kode ada di baris paling atas tabel mendatar. Nama ada pada baris kedua. Fungsi yang cocok?</legend>
+          <label class="option"><input type="radio" name="q2" value="a"> VLOOKUP, karena kunci berada di kolom kedua</label><label class="option"><input type="radio" name="q2" value="b"> SORT, karena data harus diurutkan dulu</label><label class="option"><input type="radio" name="q2" value="c"> HLOOKUP, karena kode ditelusuri sepanjang baris pertama</label>
+          <label for="why2">Mengapa?</label><textarea id="why2" placeholder="Saya memilih fungsi itu karena..."></textarea><div id="f2" class="feedback hidden" role="status"></div>
+        </fieldset>
+        <fieldset class="question"><legend>3. Kilas balik Kelas VII · pengulangan <span class="pill">20% materi lama</span><br>Guru ingin menampilkan hanya siswa kelas 7B. Pilih tindakan yang paling tepat.</legend>
+          <label class="option"><input type="radio" name="q3" value="a"> Filter dengan syarat Kelas = 7B</label><label class="option"><input type="radio" name="q3" value="b"> Sort berdasarkan nama siswa</label><label class="option"><input type="radio" name="q3" value="c"> HLOOKUP kode mata pelajaran</label>
+          <label for="why3">Alasan saya</label><textarea id="why3" placeholder="Tujuan guru adalah..."></textarea><div id="f3" class="feedback hidden" role="status"></div>
+        </fieldset>
+        <fieldset class="question"><legend>4. Temukan dua kekeliruan · baru <span class="pill">Koreksi konsep</span><br>Raka mengatakan VLOOKUP mencari kunci pada kolom kedua dan <code>FALSE</code> membolehkan kecocokan mendekati. Mana koreksi yang benar?</legend>
+          <label class="option"><input type="radio" name="q4" value="a"> Kunci di kolom terakhir, FALSE berarti cocok mendekati</label><label class="option"><input type="radio" name="q4" value="b"> Kunci di baris pertama, FALSE berarti urutkan data</label><label class="option"><input type="radio" name="q4" value="c"> Kunci di kolom pertama rentang, FALSE berarti cocok persis</label>
+          <label for="why4">Tuliskan dua koreksi dengan kalimatmu sendiri</label><textarea id="why4" placeholder="Koreksi 1... Koreksi 2..."></textarea><div id="f4" class="feedback hidden" role="status"></div>
+        </fieldset>
+        <fieldset class="question"><legend>5. Diagnosis pencarian · baru <span class="pill">#N/A</span><br>Kode tabel hanya MAT, IPA, BIN, dan IPS. Apa yang terjadi saat kode SEN dicari dengan pencocokan persis?</legend>
+          <label class="option"><input type="radio" name="q5" value="a"> Muncul #N/A. Periksa salah ketik dan apakah SEN ada di tabel rujukan.</label><label class="option"><input type="radio" name="q5" value="b"> Otomatis diambil kode terdekat, yaitu IPS.</label><label class="option"><input type="radio" name="q5" value="c"> Selalu ditampilkan nilai kosong tanpa petunjuk apa pun.</label>
+          <label for="why5">Dua langkah pemeriksaan saya</label><textarea id="why5" placeholder="Pertama saya periksa... Lalu..."></textarea><div id="f5" class="feedback hidden" role="status"></div>
+        </fieldset>
+        <div class="actions"><button type="submit" class="btn">Periksa 5 jawaban</button><button type="button" class="btn alt" id="resetQuiz">Ulangi latihan</button></div>
+        <div class="readout hidden" id="quizSummary" role="status" aria-live="polite"></div>
+      </form>
+      <details><summary>🌟 Tantangan terbuka untuk pasangan</summary><p>Buat tabel tiga kode ekstrakurikuler dan nama lengkapnya. Tentukan bentuk vertikal atau mendatar, berikan satu contoh pencarian berhasil serta satu kode yang belum tersedia. Jelaskan mengapa fungsi lookup yang dipilih tepat.</p></details>
+    </section>
+
+    <section class="panel" id="refleksi">
+      <p class="step">Tahap 5 · 7 menit · Kalibrasi pemahaman</p>
+      <h2>🚦 Seberapa baik kamu benar-benar paham?</h2>
+      <p>Pilih warna <strong>sebelum</strong> membuka kunci. Ukur dari kemampuan menjelaskan tanpa melihat catatan.</p>
+      <div class="traffic" role="group" aria-label="Pilih tingkat pemahaman">
+        <label><input type="radio" name="traffic" value="Hijau"><strong>🟢 Hijau</strong>Saya dapat memilih fungsi dan menjelaskan langkah pencarian sendiri.</label>
+        <label><input type="radio" name="traffic" value="Kuning"><strong>🟡 Kuning</strong>Saya mengerti sebagian, tetapi masih perlu menguji beberapa detail.</label>
+        <label><input type="radio" name="traffic" value="Merah"><strong>🔴 Merah</strong>Saya masih sulit menjelaskan arah pencarian atau hasilnya.</label>
+      </div>
+      <label for="doubt">Bagian yang ingin saya perbaiki</label><textarea id="doubt" placeholder="Contoh: membedakan nomor kolom dan nomor baris hasil..."></textarea>
+      <h3>Exit ticket — tutup materi lagi</h3>
+      <div class="prompt"><label for="exit1">1. Apa beda arah pencarian VLOOKUP dan HLOOKUP?</label><textarea id="exit1" placeholder="Jawaban singkat tanpa catatan..."></textarea></div>
+      <div class="prompt"><label for="exit2">2. Mengapa kita menuliskan FALSE saat kode harus sama persis?</label><textarea id="exit2" placeholder="Jawabanmu..."></textarea></div>
+      <div class="prompt"><label for="exit3">3. Jika hasilnya #N/A, apa yang sebaiknya diperiksa pertama kali?</label><textarea id="exit3" placeholder="Jawabanmu..."></textarea></div>
+      <div class="actions"><button class="btn alt" type="button" id="checkExit">Periksa exit ticket</button></div>
+      <div id="exitFeedback" class="feedback hidden" role="status" aria-live="polite"></div>
+      <div class="cols"><div class="card"><strong>Bukti hasil latihan</strong><div id="calibration" class="calibration" role="status" aria-live="polite">Selesaikan kuis lalu bandingkan hasilnya dengan perkiraanmu.</div><p class="muted">Pilih warna refleksi berdasarkan jawaban dan alasan yang benar-benar dapat kamu jelaskan.</p></div><div class="card"><strong>Jadwal mengingat ulang</strong><p>Hari ke-3: jelaskan VLOOKUP vs HLOOKUP.</p><p>Hari ke-7: gambar ulang dua tabel.</p><p>Hari ke-14: pilih sort/filter/lookup untuk tiga kasus.</p></div></div>
+    </section>
+
+    <section class="panel" id="kunci">
+      <p class="step">Tahap 6 · 7 menit · Immediate corrective feedback</p>
+      <h2>🔑 Kunci jawaban dan pembahasan</h2>
+      <p>Periksa <strong>setelah mencoba sendiri</strong>. Perbaiki jawabanmu dan catat alasan yang sebelumnya terlewat.</p>
+      <details><summary>Entrance ticket — pengetahuan awal</summary><p><strong>1.</strong> Gunakan <em>filter</em> dengan kriteria kelas 7B, karena hanya baris yang memenuhi syarat yang ditampilkan.</p><p><strong>2.</strong> Gunakan <em>sort</em> menurun pada kolom nilai agar nilai terbesar berada paling atas.</p><p><strong>3.</strong> Judul kolom menjelaskan arti tiap data. Angka 85 perlu konteks, misalnya nilai tugas atau nilai akhir.</p></details>
+      <details><summary>Latihan 1–2 — hasil dan pilihan fungsi</summary><p><strong>1.</strong> Ilmu Pengetahuan Alam. Kode IPA ditemukan di kolom pertama rentang pada baris 3, kemudian nilai kolom kedua pada baris yang sama diambil. <em>Sains</em> berada pada kolom ketiga.</p><p><strong>2.</strong> HLOOKUP. Kode di baris pertama ditelusuri dari kiri ke kanan, lalu nama diambil pada baris kedua, kolom yang sama.</p></details>
+      <details><summary>Latihan 3–5 — kilas balik dan diagnosis</summary><p><strong>3.</strong> Filter, karena kelas selain 7B perlu disembunyikan dari tampilan. Sort hanya mengubah urutan.</p><p><strong>4.</strong> VLOOKUP mencari pada <strong>kolom pertama rentang</strong>. Parameter <code>FALSE</code> meminta <strong>cocok persis</strong>, sedangkan <code>TRUE</code> dapat memakai kecocokan mendekati dengan persyaratan pengurutan.</p><p><strong>5.</strong> Hasilnya <code>#N/A</code> karena SEN tidak tersedia. Periksa ejaan kode dan ketersediaan SEN dalam tabel rujukan. Tambahkan kode hanya apabila memang termasuk data yang benar.</p></details>
+      <details><summary>Exit ticket — tiga konsep terpenting</summary><p><strong>1.</strong> VLOOKUP mencari pada kolom pertama dari atas ke bawah. HLOOKUP mencari pada baris pertama dari kiri ke kanan.</p><p><strong>2.</strong> FALSE memastikan kode cocok persis sehingga pasangan data yang diambil sesuai.</p><p><strong>3.</strong> Periksa penulisan kode, lalu pastikan kode tersedia pada kolom/baris pencarian.</p></details>
+      <details><summary>Contoh tantangan terbuka</summary><p>Tabel vertikal berisi PRM → Pramuka, PMR → Palang Merah Remaja, FTS → Futsal. Karena kunci berada pada kolom paling kiri, gunakan VLOOKUP. PMR ditemukan, sedangkan MUS menghasilkan #N/A pada pencarian cocok persis. Susunan mendatar dengan HLOOKUP juga benar bila pasangan kode dan nama konsisten.</p></details>
+      <details><summary>Catatan guru — alur 80 menit dan umpan balik</summary><p>8 menit pemanasan, 10 menit peta konsep dan diskusi, 30 menit eksplorasi termasuk brain dump dua menit, 18 menit latihan campuran, 7 menit exit ticket serta refleksi, dan 7 menit pembahasan. Periksa alasan tertulis siswa secara manual. Skor otomatis hanya menghitung pilihan ganda. Pilihan refleksi menjadi bahan tindak lanjut, bukan label kemampuan tetap. Untuk kelas tanpa perangkat, gunakan kartu kode dan nama mata pelajaran seperti instruksi pada modul.</p></details>
+      <div class="callout"><strong>Refleksi akhir.</strong> Jika jawaban yang benar lebih sedikit daripada perkiraanmu, catat konsep mana yang perlu diuji ulang. Pilihan warna dapat berubah setelah kamu melihat bukti hasil latihan.</div>
+      <div class="actions"><button class="btn alt" type="button" id="printPage">🖨️ Cetak / Simpan PDF</button><a class="btn" style="text-decoration:none" href="#awal">Kembali ke awal ↑</a></div>
+    </section>
+    <footer class="foot">Disusun berdasarkan Buku Siswa <em>Informatika untuk SMP/MTs Kelas VIII</em> Edisi Revisi, Bab I hlm. 1–11, khususnya pencarian data dan aktivitas AD-K8-01. Contoh kode, alokasi 80 menit, dan soal merupakan adaptasi untuk pertemuan pembuka. Halaman ini dapat dipakai tanpa internet.</footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const el = id => document.getElementById(id);
+      const rows = [
+        {code:'MAT',name:'Matematika',group:'Numerasi'},
+        {code:'IPA',name:'Ilmu Pengetahuan Alam',group:'Sains'},
+        {code:'BIN',name:'Bahasa Indonesia',group:'Bahasa'},
+        {code:'IPS',name:'Ilmu Pengetahuan Sosial',group:'Sosial'}
+      ];
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let usedSimulator = false;
+      let gradedQuiz = false;
+      let lastScore = null;
+      let recallTimer = null;
+      let simTimer = null;
+      let simIndex = -1;
+      let simSteps = [];
+      let activeAnimations = [];
+      let motionNodes = [];
+
+      function updateProgress() {
+        const entered = Array.from(document.querySelectorAll('.entrance')).every(item => item.value.trim());
+        const recall = Boolean(el('brainNotes').value.trim());
+        const exited = ['exit1','exit2','exit3'].every(id => el(id).value.trim());
+        const total = Number(entered)+Number(usedSimulator)+Number(recall)+Number(gradedQuiz)+Number(exited);
+        el('progressText').textContent = total+'/5 aktivitas';
+        el('progressFill').style.width = total*20+'%';
+      }
+      document.querySelectorAll('.entrance,#brainNotes,#exit1,#exit2,#exit3').forEach(item => {
+        item.addEventListener('input',updateProgress);
+      });
+      el('checkEntrance').addEventListener('click',() => {
+        const box = el('entranceFeedback');
+        box.classList.remove('hidden');
+        const done = Array.from(document.querySelectorAll('.entrance')).every(item => item.value.trim());
+        if (!done) {
+          box.textContent = 'Isi ketiga jawaban dari ingatanmu sebelum membuka pembahasan.';
+          return;
+        }
+        box.innerHTML = '<strong>Bandingkan jawabanmu</strong><p>1. FILTER menampilkan hanya data kelas 7B.</p><p>2. SORT menurun menempatkan nilai terbesar di atas.</p><p>3. Judul kolom menjelaskan arti kode atau angka. Perbaiki alasan yang belum sesuai.</p>';
+      });
+
+      function mode() { return el('orientation').value; }
+      function lookup() { return mode() === 'v' || mode() === 'h'; }
+      function sorted() {
+        const direction = el('simOrder').value === 'asc' ? 1 : -1;
+        return rows.slice().sort((a,b) => direction*a.code.localeCompare(b.code));
+      }
+      function passes(row) {
+        const test = el('simGroup').value;
+        if (test === 'code-i') return row.code.startsWith('I');
+        if (test === 'non-sains') return row.group !== 'Sains';
+        return row.group === test;
+      }
+      function outcome() {
+        if (lookup()) return (rows.find(row => row.code === el('kode').value) || {}).name || '#N/A';
+        if (mode() === 'sort') return sorted()[0].code;
+        return String(rows.filter(passes).length);
+      }
+      function stopSimulation(pauseMotion = true) {
+        if (simTimer !== null) clearInterval(simTimer);
+        simTimer = null;
+        el('pauseSim').disabled = true;
+        if (pauseMotion) activeAnimations.forEach(animation => animation.pause());
+      }
+      function clearMotion() {
+        activeAnimations.forEach(animation => animation.cancel());
+        activeAnimations = [];
+        motionNodes.forEach(node => node.remove());
+        motionNodes = [];
+      }
+      function animateMotion(node, frames, duration, landing) {
+        if (reducedMotion || typeof node.animate !== 'function') return;
+        document.body.appendChild(node);
+        motionNodes.push(node);
+        const animation = node.animate(frames,{duration,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});
+        activeAnimations.push(animation);
+        animation.onfinish = () => {
+          node.remove();
+          motionNodes = motionNodes.filter(item => item !== node);
+          activeAnimations = activeAnimations.filter(item => item !== animation);
+          if (landing && landing.isConnected) landing.classList.add('lab-landed');
+        };
+      }
+      function motionDuration() {
+        return Math.min(800,Math.max(280,Number(el('simSpeed').value)*.65));
+      }
+      function centerOf(element) {
+        const rect = element.getBoundingClientRect();
+        return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+      }
+      function animateSimulationStep(step, final, previousScan) {
+        if (!step || reducedMotion) return;
+        const board = el('simBoard');
+        const current = rows[step.cursor];
+        if (lookup()) {
+          if (final && outcome() === '#N/A') return;
+          const destination = final
+            ? board.querySelector('[data-result-code="'+el('kode').value+'"]')
+            : board.querySelector('[data-search-code="'+current.code+'"]');
+          if (!destination) return;
+          const to = centerOf(destination);
+          const from = previousScan
+            ? {x:previousScan.left+previousScan.width/2,y:previousScan.top+previousScan.height/2}
+            : {x:to.x-62,y:to.y};
+          const pointer = document.createElement('span');
+          pointer.className = 'lab-scan-pointer';
+          pointer.textContent = final ? '✓' : '⌕';
+          pointer.setAttribute('aria-hidden','true');
+          pointer.style.left = from.x-17+'px';
+          pointer.style.top = from.y-17+'px';
+          const dx = to.x-from.x;
+          const dy = to.y-from.y;
+          animateMotion(pointer,[
+            {transform:'translate3d(0,0,0) scale(.8)',opacity:.6},
+            {transform:'translate3d('+dx+'px,'+dy+'px,0) scale(1.2)',opacity:1,offset:.7},
+            {transform:'translate3d('+dx+'px,'+dy+'px,0) scale(.86)',opacity:0}
+          ],motionDuration(),destination);
+          return;
+        }
+        if (final) return;
+        const moving = mode() === 'sort' ? sorted()[step.cursor] : current;
+        const source = board.querySelector('[data-source-code="'+moving.code+'"]');
+        const accepted = mode() === 'sort' || passes(moving);
+        const destination = accepted
+          ? board.querySelector('[data-target-code="'+moving.code+'"]')
+          : board.querySelector('#simDiscardZone');
+        if (!source || !destination) return;
+        const from = centerOf(source);
+        const to = centerOf(destination);
+        const token = document.createElement('span');
+        token.className = 'lab-motion-token'+(accepted ? '' : ' is-rejected');
+        token.setAttribute('aria-hidden','true');
+        const code = document.createElement('span');
+        code.className = 'motion-code';
+        code.textContent = moving.code;
+        const detail = document.createElement('span');
+        detail.textContent = mode() === 'sort' ? moving.name : moving.group;
+        token.append(code,detail);
+        token.style.left = from.x+'px';
+        token.style.top = from.y+'px';
+        const dx = to.x-from.x;
+        const dy = to.y-from.y;
+        animateMotion(token,[
+          {transform:'translate(-50%,-50%) translate3d(0,0,0) scale(.9)',opacity:.65},
+          {transform:'translate(-50%,-50%) translate3d('+dx*.6+'px,'+dy*.6+'px,0) scale(1.05)',opacity:1,offset:.55},
+          {transform:'translate(-50%,-50%) translate3d('+dx+'px,'+dy+'px,0) scale(.92)',opacity:0}
+        ],motionDuration(),accepted ? destination.querySelector('td') : destination);
+      }
+      function setMotionCaption(step, final) {
+        const icon = el('simMotionCaption').querySelector('.motion-icon');
+        const label = el('simMotionText');
+        if (!step) {
+          icon.textContent = '↗';
+          label.textContent = 'Pilih prediksi, lalu jalankan untuk melihat alur data.';
+        } else if (lookup()) {
+          icon.textContent = final ? '✓' : '⌕';
+          label.textContent = final
+            ? (outcome() === '#N/A' ? 'Semua kode diperiksa. Tidak ditemukan pasangan yang cocok.' : 'Kode cocok → penunjuk bergerak ke nama pasangannya.')
+            : 'Penunjuk memeriksa kode '+rows[step.cursor].code+' '+(mode() === 'v' ? 'dari atas ke bawah.' : 'dari kiri ke kanan.');
+        } else if (mode() === 'sort') {
+          icon.textContent = '↗';
+          label.textContent = final ? 'Selesai: semua baris sudah tersusun bersama nama pasangannya.' : 'Baris '+sorted()[step.cursor].code+' bergerak menuju urutan ke-'+(step.cursor+1)+'.';
+        } else {
+          const row = rows[step.cursor];
+          icon.textContent = final ? '✓' : passes(row) ? '✓' : '×';
+          label.textContent = final ? 'Selesai: hasil hanya berisi baris yang memenuhi syarat.'
+            : row.code+(passes(row) ? ' memenuhi syarat → bergerak ke hasil.' : ' tidak memenuhi syarat → disembunyikan.');
+        }
+      }
+      function makeSteps() {
+        let count = rows.length;
+        if (lookup()) {
+          const found = rows.findIndex(row => row.code === el('kode').value);
+          if (found >= 0) count = found+1;
+        }
+        const steps = Array.from({length:count},(_,index) => ({cursor:index,final:false}));
+        steps.push({cursor:count-1,final:true});
+        return steps;
+      }
+      function predictions() {
+        const select = el('simPrediction');
+        let choices;
+        if (lookup()) {
+          choices = rows.map(row => [row.name,row.name]);
+          choices.push(['#N/A','#N/A (tidak ditemukan)']);
+          el('simPredictionLabel').textContent = 'Prediksi dulu, nama apa yang akan ditemukan?';
+        } else if (mode() === 'sort') {
+          choices = rows.map(row => [row.code,row.code]);
+          el('simPredictionLabel').textContent = 'Kode apa yang akan berada paling atas setelah SORT?';
+        } else {
+          choices = [0,1,2,3,4].map(number => [String(number),number+' baris']);
+          el('simPredictionLabel').textContent = 'Berapa baris yang memenuhi syarat FILTER?';
+        }
+        select.replaceChildren(new Option('Pilih prediksi sebelum menjalankan',''));
+        choices.forEach(pair => select.add(new Option(pair[1],pair[0])));
+      }
+      function resetSimulation() {
+        stopSimulation(false);
+        clearMotion();
+        simIndex = -1;
+        simSteps = makeSteps();
+        el('simPrediction').disabled = false;
+        el('simPredictionFeedback').hidden = true;
+        el('simPredictionFeedback').className = 'lab-note';
+        renderSimulation();
+      }
+      function setMode() {
+        el('codeControl').hidden = !lookup();
+        el('orderControl').hidden = mode() !== 'sort';
+        el('groupControl').hidden = mode() !== 'filter';
+        el('simScrollHint').hidden = mode() !== 'h';
+        predictions();
+        resetSimulation();
+        el('simBoard').scrollLeft = 0;
+      }
+      function cellStyle(position,current,found,final,isValue) {
+        if (final && position === found) return isValue ? 'scan-result' : 'scan-found';
+        if (simIndex >= 0 && !final && position === current && !isValue) return 'scan-current';
+        if (simIndex >= 0 && (final || position < current) && position !== found && !isValue) return 'scan-skip';
+        return '';
+      }
+      function drawLookup(step,final) {
+        const code = el('kode').value;
+        const found = rows.findIndex(row => row.code === code);
+        const current = step ? step.cursor : -1;
+        let content;
+        if (mode() === 'v') {
+          const body = rows.map((row,index) => '<tr><th scope="row">'+(index+2)+'</th><td data-search-code="'+row.code+'" class="'+cellStyle(index,current,found,final,false)+'">'+row.code+'</td><td data-result-code="'+row.code+'" class="'+cellStyle(index,current,found,final,true)+'">'+row.name+'</td><td>'+row.group+'</td></tr>').join('');
+          content = '<table class="lab-table"><thead><tr><th>Baris</th><th>A · Kode</th><th>B · Nama</th><th>C · Kelompok</th></tr></thead><tbody>'+body+'</tbody></table>';
+        } else {
+          const codeCells = rows.map((row,index) => '<td data-search-code="'+row.code+'" class="'+cellStyle(index,current,found,final,false)+'">'+row.code+'</td>').join('');
+          const nameCells = rows.map((row,index) => '<td data-result-code="'+row.code+'" class="'+cellStyle(index,current,found,final,true)+'">'+row.name+'</td>').join('');
+          content = '<table class="lab-table"><tbody><tr><th scope="row">Kode</th>'+codeCells+'</tr><tr><th scope="row">Nama</th>'+nameCells+'</tr></tbody></table>';
+        }
+        el('simBoard').innerHTML = content;
+        if (simIndex < 0) return ['Amati posisi kunci pada tabel dan tentukan arah pencarian.','Siap mencari'];
+        if (final && found < 0) return ['Setiap kode telah diperiksa. '+code+' tidak tersedia. FALSE berarti pencocokan harus persis.',code+' → #N/A'];
+        if (final) return ['Kode '+code+' ditemukan. Ambil nama di '+(mode() === 'v' ? 'kolom kedua pada baris yang sama.' : 'baris kedua pada kolom yang sama.'),code+' → '+outcome()];
+        return [(mode() === 'v' ? 'Dari atas ke bawah' : 'Dari kiri ke kanan')+', periksa kode '+rows[current].code+'.',rows[current].code === code ? 'Kode cocok. Lanjutkan untuk membaca pasangannya.' : 'Kode berbeda. Periksa posisi berikutnya.'];
+      }
+      function twinTables(original,result) {
+        return '<div class="cols" style="gap:8px"><div><strong>Data awal</strong><table class="lab-table"><tbody>'+original+'</tbody></table></div><div><strong>Hasil</strong><table class="lab-table"><tbody>'+result+'</tbody></table></div></div>';
+      }
+      function drawSort(step,final) {
+        const ordered = sorted();
+        const count = simIndex < 0 ? 0 : final ? rows.length : step.cursor+1;
+        const initial = rows.map(row => '<tr data-source-code="'+row.code+'"><td>'+row.code+'</td><td>'+row.name+'</td></tr>').join('');
+        const output = ordered.map((row,index) => index >= count
+          ? '<tr><td colspan="2" class="empty-cell">Menunggu...</td></tr>'
+          : '<tr data-target-code="'+row.code+'"><td class="'+(index === count-1 && !final ? 'scan-result' : '')+'">'+row.code+'</td><td>'+row.name+'</td></tr>').join('');
+        el('simBoard').innerHTML = twinTables(initial,output);
+        if (simIndex < 0) return ['Amati urutan awal MAT, IPA, BIN, IPS.','Hasil belum disusun'];
+        if (final) return ['Kode telah diurutkan '+(el('simOrder').value === 'asc' ? 'A ke Z.' : 'Z ke A.')+' Setiap nama tetap mengikuti kodenya.','Urutan: '+ordered.map(row => row.code).join(' → ')];
+        return ['Tempat ke-'+count+' diisi kode '+ordered[count-1].code+' sesuai urutan.','Terisi '+count+' dari '+rows.length+' baris'];
+      }
+      function drawFilter(step,final) {
+        const count = simIndex < 0 ? 0 : final ? rows.length : step.cursor+1;
+        const initial = rows.map((row,index) => {
+          const cls = index === count-1 && !final ? 'scan-current' : index < count ? (passes(row) ? 'scan-found' : 'scan-skip') : '';
+          return '<tr data-source-code="'+row.code+'"><td class="'+cls+'">'+row.code+'</td><td>'+row.group+'</td></tr>';
+        }).join('');
+        const kept = rows.slice(0,count).filter(passes);
+        const output = kept.length ? kept.map(row => '<tr data-target-code="'+row.code+'"><td class="scan-result">'+row.code+'</td><td>'+row.group+'</td></tr>').join('')
+          : '<tr><td class="empty-cell" colspan="2">Belum ada baris</td></tr>';
+        const rejected = rows.slice(0,count).filter(row => !passes(row)).length;
+        el('simBoard').innerHTML = twinTables(initial,output)+'<div class="lab-sink" id="simDiscardZone"><span>× Baris yang disembunyikan</span><strong>'+rejected+'</strong></div>';
+        if (simIndex < 0) return ['Periksa setiap baris terhadap syarat filter.','Belum disaring'];
+        if (final) return ['Hanya data yang memenuhi syarat yang ditampilkan. Baris lain disembunyikan.',kept.length+' baris: '+(kept.map(row => row.code).join(', ') || 'tidak ada')];
+        const row = rows[step.cursor];
+        return ['Periksa '+row.code+' ('+row.group+'). '+(passes(row) ? 'Sesuai syarat, tampilkan.' : 'Tidak sesuai, sembunyikan.'),'Diperiksa '+count+' dari '+rows.length+' baris'];
+      }
+      function renderSimulation(previousScan = null) {
+        const step = simSteps[simIndex];
+        const final = Boolean(step && step.final);
+        const titles = {v:'Tabel vertikal · A2:C5',h:'Tabel mendatar · E2:H3',sort:'Urutan sebelum dan sesudah',filter:'Baris yang sesuai syarat'};
+        el('simBoardTitle').textContent = titles[mode()];
+        const explanation = lookup() ? drawLookup(step,final) : mode() === 'sort' ? drawSort(step,final) : drawFilter(step,final);
+        if (mode() === 'h') {
+          const board = el('simBoard');
+          const active = board.querySelector('.scan-current,.scan-found,.scan-result');
+          if (active) {
+            const left = active.offsetLeft;
+            const right = left + active.offsetWidth;
+            if (left < board.scrollLeft) board.scrollLeft = left;
+            else if (right > board.scrollLeft + board.clientWidth) board.scrollLeft = right - board.clientWidth + 14;
+          }
+        }
+        el('simStepText').textContent = explanation[0];
+        el('lookupResult').textContent = explanation[1];
+        setMotionCaption(step,final);
+        animateSimulationStep(step,final,previousScan);
+        el('simCounter').textContent = simIndex < 0 ? 'Siap' : 'Langkah '+(simIndex+1)+' dari '+simSteps.length;
+        el('simState').textContent = final ? 'SELESAI' : simIndex < 0 ? 'MENUNGGU PERCOBAAN' : 'SEDANG MEMERIKSA';
+        el('simFormula').textContent = lookup()
+          ? '='+ (mode() === 'v' ? 'VLOOKUP' : 'HLOOKUP')+'("'+el('kode').value+'",'+(mode() === 'v' ? '$A$2:$C$5' : '$E$2:$H$3')+',2,FALSE)'
+          : mode() === 'sort' ? 'SORT mengubah urutan baris.' : 'FILTER menyisakan baris sesuai syarat.';
+        el('simTimeline').innerHTML = simSteps.map((item,index) => '<span class="'+(index < simIndex ? 'done' : index === simIndex ? 'now' : '')+'"></span>').join('');
+        el('stepSim').disabled = final;
+        el('pauseSim').disabled = simTimer === null;
+        if (final) {
+          stopSimulation(false);
+          usedSimulator = true;
+          updateProgress();
+          const predicted = el('simPrediction').value;
+          const expected = outcome();
+          const box = el('simPredictionFeedback');
+          box.hidden = false;
+          box.classList.toggle('error',Boolean(predicted) && predicted !== expected);
+          box.textContent = !predicted
+            ? 'Hasil '+expected+'. Pada percobaan berikutnya pilih prediksi sebelum mulai.'
+            : predicted === expected
+              ? 'Prediksimu tepat ('+predicted+'). Jelaskan mengapa prosesnya menghasilkan itu.'
+              : 'Prediksimu '+predicted+', hasilnya '+expected+'. Bandingkan dengan tabel dan jelaskan perbedaannya.';
+        }
+      }
+      function nextStep() {
+        if (simIndex >= simSteps.length-1) return;
+        const currentCell = lookup() ? el('simBoard').querySelector('[data-search-code].scan-current') : null;
+        const previousScan = currentCell ? currentCell.getBoundingClientRect() : null;
+        clearMotion();
+        el('simPrediction').disabled = true;
+        simIndex++;
+        renderSimulation(previousScan);
+      }
+      function play(advance = true) {
+        if (simIndex === simSteps.length-1) resetSimulation();
+        stopSimulation();
+        activeAnimations.forEach(animation => animation.play());
+        if (reducedMotion) {
+          simIndex = simSteps.length-1;
+          el('simPrediction').disabled = true;
+          renderSimulation();
+          return;
+        }
+        if (advance) nextStep();
+        if (simIndex >= simSteps.length-1) return;
+        simTimer = setInterval(nextStep,Number(el('simSpeed').value));
+        el('pauseSim').disabled = false;
+      }
+      el('runLookup').addEventListener('click',() => play());
+      el('pauseSim').addEventListener('click',stopSimulation);
+      el('stepSim').addEventListener('click',() => {stopSimulation();nextStep();});
+      el('replaySim').addEventListener('click',() => {resetSimulation();play();});
+      el('resetSim').addEventListener('click',resetSimulation);
+      el('orientation').addEventListener('change',setMode);
+      ['kode','simOrder','simGroup'].forEach(id => el(id).addEventListener('change',() => {
+        predictions();
+        resetSimulation();
+      }));
+      el('simSpeed').addEventListener('change',() => {if (simTimer !== null) play(false);});
+      setMode();
+
+      function endRecallTimer() {
+        if (recallTimer !== null) clearInterval(recallTimer);
+        recallTimer = null;
+      }
+      el('startRecall').addEventListener('click',() => {
+        endRecallTimer();
+        stopSimulation();
+        el('materiPembacaan').classList.add('hidden');
+        el('showMaterial').classList.remove('hidden');
+        const endTime = Date.now()+120000;
+        const tick = () => {
+          const seconds = Math.max(0,Math.ceil((endTime-Date.now())/1000));
+          el('recallClock').textContent = String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+          if (seconds === 0) {
+            endRecallTimer();
+            el('recallClock').textContent = 'Waktu selesai — periksa catatanmu';
+          }
+        };
+        tick();
+        recallTimer = setInterval(tick,250);
+        el('brainNotes').focus();
+      });
+      el('showMaterial').addEventListener('click',() => {
+        endRecallTimer();
+        el('materiPembacaan').classList.remove('hidden');
+        el('showMaterial').classList.add('hidden');
+        el('recallClock').textContent = '02:00';
+      });
+
+      const correct = ['b','c','a','c','a'];
+      const reasons = [
+        'IPA berada pada kolom pertama dan nama dari kolom kedua adalah Ilmu Pengetahuan Alam. Sains berada di kolom ketiga.',
+        'HLOOKUP menelusuri baris pertama lalu mengambil nilai baris kedua pada kolom yang sama.',
+        'FILTER menampilkan hanya kelas 7B, sedangkan SORT hanya mengubah urutan baris.',
+        'VLOOKUP mencari kunci pada kolom pertama rentang, dan FALSE meminta cocok persis.',
+        'Kode SEN tidak tersedia sehingga muncul #N/A. Periksa ejaan dan isi tabel rujukan.'
+      ];
+      function updateCalibration() {
+        const box = el('calibration');
+        const checked = document.querySelector('input[name="traffic"]:checked');
+        if (!gradedQuiz || lastScore === null) {
+          box.textContent = 'Selesaikan lima soal untuk membandingkan prediksi dan hasil.';
+          return;
+        }
+        const predicted = Number(el('prediction').value);
+        const difference = lastScore-predicted;
+        let action = 'Pilih warna refleksi dan tulis hal yang ingin kamu perbaiki.';
+        if (checked && checked.value === 'Merah') action = 'Pelajari kembali contoh lookup perlahan.';
+        if (checked && checked.value === 'Kuning') action = 'Ulangi soal yang keliru tanpa catatan.';
+        if (checked && checked.value === 'Hijau') action = 'Uji ulang pada hari ke-3 dengan contoh berbeda.';
+        box.textContent = 'Prediksi '+predicted+'/5. Hasil '+lastScore+'/5. Selisih '+(difference>0?'+':'')+difference+'. '+action;
+      }
+      el('quizForm').addEventListener('submit',event => {
+        event.preventDefault();
+        const summary = el('quizSummary');
+        summary.classList.remove('hidden','error');
+        if (el('prediction').value === '') {
+          summary.classList.add('error');
+          summary.textContent = 'Pilih perkiraan skor sebelum memeriksa jawaban.';
+          el('prediction').focus();
+          return;
+        }
+        const form = new FormData(event.currentTarget);
+        let answered = 0;
+        let score = 0;
+        correct.forEach((answer,index) => {
+          const chosen = form.get('q'+(index+1));
+          const feedback = el('f'+(index+1));
+          if (chosen) answered++;
+          if (chosen === answer) score++;
+          feedback.className = 'feedback '+(chosen === answer ? 'good' : 'bad');
+          feedback.textContent = !chosen ? 'Belum dijawab. Coba pilih jawaban sebelum melihat pembahasan.' : (chosen === answer ? '✓ Tepat. ' : '↺ Perlu diperbaiki. ')+reasons[index];
+        });
+        gradedQuiz = answered === 5;
+        lastScore = gradedQuiz ? score : null;
+        el('prediction').disabled = gradedQuiz;
+        if (!gradedQuiz) summary.classList.add('error');
+        summary.innerHTML = '<strong>'+score+'/5 jawaban pilihan ganda benar</strong> — '+(gradedQuiz ? 'Semua soal sudah dicoba.' : (5-answered)+' soal belum dijawab.')+'<br>Bandingkan alasan tertulis dengan pembahasan. Alasan dinilai sendiri, tidak dihitung otomatis.';
+        updateCalibration();
+        updateProgress();
+      });
+      el('quizForm').addEventListener('change',event => {
+        if (!event.target.matches('input[type=radio]') || !gradedQuiz) return;
+        gradedQuiz = false;
+        lastScore = null;
+        el('prediction').disabled = false;
+        el('quizSummary').className = 'readout hidden';
+        document.querySelectorAll('.question .feedback').forEach(item => item.className = 'feedback hidden');
+        updateCalibration();
+        updateProgress();
+      });
+      el('resetQuiz').addEventListener('click',() => {
+        el('quizForm').reset();
+        el('prediction').disabled = false;
+        el('prediction').value = '';
+        document.querySelectorAll('.question .feedback').forEach(item => {
+          item.className = 'feedback hidden';
+          item.textContent = '';
+        });
+        el('quizSummary').className = 'readout hidden';
+        gradedQuiz = false;
+        lastScore = null;
+        updateCalibration();
+        updateProgress();
+      });
+      document.querySelectorAll('input[name="traffic"]').forEach(item => item.addEventListener('change',updateCalibration));
+      el('checkExit').addEventListener('click',() => {
+        const box = el('exitFeedback');
+        box.classList.remove('hidden');
+        if (!['exit1','exit2','exit3'].every(id => el(id).value.trim())) {
+          box.textContent = 'Jawab ketiga pertanyaan dari ingatanmu, kemudian cocokkan dengan penjelasan.';
+          return;
+        }
+        box.innerHTML = '<strong>Periksa jawaban exit ticket</strong><p>1. VLOOKUP memeriksa kolom paling kiri dari atas ke bawah. HLOOKUP memeriksa baris paling atas dari kiri ke kanan.</p><p>2. FALSE meminta kecocokan persis agar hasil pasangan benar.</p><p>3. Periksa ejaan kode serta ketersediaannya di tabel. Perbaiki bagian yang masih keliru.</p>';
+      });
+      el('printPage').addEventListener('click',() => window.print());
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

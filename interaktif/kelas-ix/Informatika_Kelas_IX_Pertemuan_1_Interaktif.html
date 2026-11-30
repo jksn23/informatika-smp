@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Menjelajah Pohon Data | Informatika Kelas IX — Pertemuan 1</title>
+  <style>
+    :root {
+      --ink: #20263a;
+      --secondary: #5c6578;
+      --violet: #6555ce;
+      --indigo: #2f376b;
+      --teal: #087d78;
+      --lime: #e3f4b8;
+      --warm: #fff7e8;
+      --paper: #f5f5fb;
+      --border: #dcdfee;
+      --shadow: 0 12px 32px rgba(31, 35, 82, .075);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.58 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    button, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #e7aa28; outline-offset: 3px; }
+    .wrap { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
+    .hero { color: #fff; background: radial-gradient(circle at 80% 10%, #7b6de9 0, transparent 34%), linear-gradient(120deg, #23284d, #3c367d); overflow: hidden; }
+    .hero-body { display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; padding: 54px 0 50px; align-items: center; }
+    .eyetag { display: inline-block; padding: 6px 12px; border-radius: 30px; background: #ffffff20; border: 1px solid #ffffff45; font-size: .82rem; letter-spacing: .05em; font-weight: 750; }
+    .hero h1 { font-size: clamp(2.3rem, 5.6vw, 4.5rem); line-height: 1.06; letter-spacing: -.055em; margin: 15px 0 14px; }
+    .hero h1 span { color: #def79d; }
+    .hero p { color: #e3e3f8; font-size: 1.08rem; max-width: 610px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 21px; }
+    .chips span { border: 1px solid #ffffff40; padding: 5px 11px; border-radius: 99px; font-weight: 650; font-size: .85rem; }
+    .hero-art { position: relative; background: #ffffff0e; border: 1px solid #ffffff36; border-radius: 26px; padding: 30px 22px; transform: rotate(2deg); text-align: center; }
+    .hero-art .roots { background: #f6f4ff; color: var(--ink); border-radius: 13px; padding: 9px 12px; width: max-content; max-width: 100%; margin: auto; font-weight: 850; }
+    .hero-art .stem { width: 3px; height: 24px; background: #dff2a7; margin: 0 auto; }
+    .hero-art .children { display: flex; justify-content: center; gap: 12px; }
+    .hero-art .children div { background: #def79d; color: #263238; padding: 9px 13px; border-radius: 12px; font-weight: 850; }
+    .hero-art small { display: block; color: #d9daf1; margin-top: 18px; }
+    .nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 3px 15px #1d25410b; }
+    .nav-row { display: flex; gap: 15px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 11px 0; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 5px; }
+    .nav-links a { text-decoration: none; padding: 6px 10px; color: var(--ink); border-radius: 8px; font-size: .8rem; font-weight: 800; }
+    .nav-links a:hover { background: #efedff; color: #4b3eac; }
+    .progress { display: flex; align-items: center; gap: 9px; white-space: nowrap; font-size: .8rem; font-weight: 800; }
+    .progress-bar { height: 8px; background: #e8e7f3; width: 100px; border-radius: 99px; overflow: hidden; }
+    .progress-bar > span { display: block; width: 0; height: 100%; background: var(--teal); transition: width .25s; }
+    main { padding: 28px 0 58px; }
+    section { margin: 24px 0; scroll-margin-top: 100px; }
+    .panel { background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 23px; padding: clamp(18px, 3.5vw, 32px); }
+    .label { text-transform: uppercase; letter-spacing: .16em; color: var(--violet); font-size: .75rem; font-weight: 900; margin: 0 0 5px; }
+    h2 { font-size: clamp(1.45rem, 3.1vw, 2rem); line-height: 1.22; letter-spacing: -.025em; margin: 0 0 12px; }
+    h3 { font-size: 1.08rem; margin: 8px 0; }
+    p { margin: 10px 0; }
+    .muted { color: var(--secondary); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .tile { background: #fafaff; border: 1px solid #e4e5f2; border-radius: 16px; padding: 17px; }
+    .tile p { font-size: .93rem; color: var(--secondary); }
+    .tile .emoji { font-size: 1.8rem; }
+    .callout { border-radius: 15px; background: #edf8ef; border-left: 5px solid #3ba579; padding: 15px 18px; margin: 17px 0; }
+    .callout.gold { background: var(--warm); border-color: #e7aa28; }
+    .callout.purple { background: #f1edff; border-color: #8072e7; }
+    .btn { border: none; background: var(--indigo); color: #fff; border-radius: 12px; padding: 10px 15px; font-weight: 800; }
+    .btn:hover { background: #454ea2; }
+    .btn.secondary { background: #eae9f8; color: var(--indigo); }
+    .btn.secondary:hover { background: #deddff; }
+    .btn.teal { background: var(--teal); }
+    .btn.teal:hover { background: #096561; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .response { padding: 13px 15px; background: #f0f4fb; border-radius: 12px; margin-top: 12px; font-weight: 650; min-height: 50px; }
+    .response.good { background: #e4f8e7; color: #155d42; }
+    .response.bad { background: #ffefec; color: #9c3530; }
+    label { font-weight: 700; }
+    textarea { resize: vertical; width: 100%; min-height: 88px; border-radius: 12px; border: 1px solid #cdd2e5; padding: 13px; background: #fff; color: var(--ink); margin: 7px 0 13px; }
+    select { max-width: 100%; padding: 9px; border: 1px solid #bbc2d7; border-radius: 9px; background: #fff; color: var(--ink); }
+    .tree-map { overflow-x: auto; border: 1px solid #daddef; background: linear-gradient(155deg, #faf9ff, #f1fbf8); border-radius: 19px; padding: 22px 19px; margin-top: 15px; }
+    .tree-map ul { list-style: none; margin: 0; padding-left: 23px; border-left: 2px solid #c7c6e3; }
+    .tree-map > ul { padding-left: 0; border: none; }
+    .tree-map li { position: relative; margin: 8px 0; }
+    .tree-map li:not(.root-item)::before { content: ''; position: absolute; top: 17px; left: -23px; width: 22px; border-top: 2px solid #c7c6e3; }
+    .node { border: 1px solid #c7c9e7; border-radius: 9px; background: #fff; color: var(--ink); font-weight: 760; text-align: left; padding: 7px 11px; transition: background .1s; }
+    .node:hover, .node[aria-pressed="true"] { background: #e3defd; border-color: #7b66d8; }
+    .root-node { background: var(--indigo); color: #fff; }
+    .root-node:hover, .root-node[aria-pressed="true"] { background: #454ea2; color: #fff; }
+    .node .hint { font-size: .72rem; margin-left: 6px; font-weight: 650; opacity: .7; }
+    .build-row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; border-bottom: 1px dashed #dcdfee; padding: 12px 0; }
+    .build-row:last-child { border: 0; }
+    .build-row select { width: 100%; }
+    .question { border-bottom: 1px dashed #d6d9e9; padding: 16px 0; }
+    .question:last-of-type { border: none; }
+    .option { display: block; padding: 10px 12px; border: 1px solid #dce0ec; border-radius: 11px; margin: 7px 0; background: #fbfcff; font-weight: 500; cursor: pointer; }
+    .option:has(input:checked) { background: #efecff; border-color: #9281eb; }
+    .option input { accent-color: var(--violet); margin-right: 7px; }
+    .explanation { margin-top: 11px; border-radius: 10px; padding: 11px; background: #f3f5fc; font-size: .92rem; }
+    .explanation.good { background: #e4f8e7; }
+    .explanation.bad { background: #fff0ed; }
+    .hidden { display: none !important; }
+    .traffic { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 15px; }
+    .traffic label { border: 2px solid #e1e3ee; padding: 15px; border-radius: 14px; cursor: pointer; background: #fff; font-size: .9rem; }
+    .traffic label:has(input:checked) { border-color: var(--violet); background: #f0edff; }
+    .traffic input { margin-right: 5px; }
+    .traffic strong { display: block; font-size: 1.02rem; margin-bottom: 5px; }
+    details { border: 1px solid #e1e4ed; margin-top: 10px; border-radius: 12px; background: #fafbff; padding: 11px 15px; }
+    summary { cursor: pointer; font-weight: 850; }
+    footer { font-size: .86rem; color: #5f6474; padding: 14px 0 30px; }
+    @media (max-width: 790px) { .hero-body { grid-template-columns: 1fr; } .hero-art { display: none; } .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav-row { justify-content: center; } }
+    @media (max-width: 560px) { .wrap { width: min(100% - 22px, 1080px); } .grid2, .traffic, .build-row { grid-template-columns: 1fr; } .nav-links a { padding: 6px; font-size: .75rem; } .hero-body { padding: 36px 0; } .tree-map { padding: 15px; } }
+    @media print { .nav, .actions, .hero-art, #timerControls { display: none !important; } body { background: white; } .hero { background: white; color: var(--ink); } .hero p { color: var(--ink); } .panel { box-shadow: none; break-inside: avoid; } details { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-body">
+      <div>
+        <span class="eyetag">INFORMATIKA · KELAS IX · PERTEMUAN 1</span>
+        <h1>Menjelajah<br><span>Pohon Data.</span></h1>
+        <p>Kenapa folder komputer bertingkat? Temukan cara menyusun informasi, menelusuri hubungan, dan membuat keputusan melalui struktur data <em>tree</em>.</p>
+        <div class="chips"><span>⏰ 2 JP / 80 menit</span><span>🧩 Berpikir komputasional</span><span>🌿 Tree & hierarki</span><span>🧠 Uji ingatan</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="roots">🌳 SEKOLAH</div><div class="stem"></div>
+        <div class="children"><div>📂 AKADEMIK</div><div>📂 KEGIATAN</div></div>
+        <small>Satu akar, banyak cabang informasi.</small>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Navigasi pembelajaran">
+    <div class="wrap nav-row">
+      <div class="nav-links">
+        <a href="#awal">Uji ingatan</a><a href="#peta">Peta konsep</a><a href="#materi">Eksplorasi</a><a href="#latihan">Latihan</a><a href="#refleksi">Refleksi</a><a href="#kunci">Pembahasan</a>
+      </div>
+      <div class="progress"><span id="progressText">0/3 aktivitas selesai</span><div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div></div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="awal" class="panel">
+      <p class="label">01 · Retrieval practice</p>
+      <h2>⏱️ Entrance Ticket — uji ingatan awal</h2>
+      <p class="muted">Waktu 8 menit. Tutup buku dan catatan. Ini latihan diagnostik dari konsep Kelas VIII, karena hari ini merupakan pertemuan pertama Kelas IX.</p>
+      <label for="entrance1">1. Sebutkan dua unsur berpikir komputasional beserta contohnya.</label>
+      <textarea id="entrance1" placeholder="Ingat dari kelas sebelumnya…"></textarea>
+      <label for="entrance2">2. Tumpukan buku A (bawah), B (atas). Jika hanya boleh mengambil dari atas, buku apa yang diambil lebih dulu? Mengapa?</label>
+      <textarea id="entrance2" placeholder="Bayangkan aturan stack…"></textarea>
+      <label for="entrance3">3. Mengapa nama siswa dan nilai perlu ditempatkan di baris/kolom tabel yang sesuai?</label>
+      <textarea id="entrance3" placeholder="Jelaskan dengan alasan sederhana…"></textarea>
+      <div class="callout purple">Saat mengingat terasa sedikit sulit, beri diri waktu untuk mencoba. Setelah itu barulah periksa jawabannya di bagian <a href="#kunci">pembahasan</a>.</div>
+    </section>
+
+    <section id="peta" class="panel">
+      <p class="label">02 · Higher-order learning</p>
+      <h2>🎯 Peta konsep & tujuan belajar</h2>
+      <p>Di kelas sebelumnya kamu mengenal cara berpikir sistematis. Kini kita memakai cara berpikir itu untuk <strong>menyusun data yang memiliki hubungan bertingkat</strong>.</p>
+      <div class="grid2">
+        <div class="tile">
+          <h3>🔎 Peta hubungan</h3>
+          <p><strong>Berpikir komputasional</strong> → mengorganisasi data → memilih <strong>struktur tree</strong> untuk informasi hierarkis → menelusuri cabang menuju informasi yang dicari.</p>
+          <p>Bab ini berlanjut pada <strong>graph</strong> untuk jaringan hubungan dan <strong>visualisasi data</strong> untuk membantu analisis.</p>
+        </div>
+        <div class="tile">
+          <h3>🎯 Setelah belajar, kamu bisa…</h3>
+          <p>Menjelaskan arti tree dengan bahasa sendiri, mengenali <em>root, parent, child, leaf</em>, mencari jalur berkas, serta membuat tree sederhana dari kegiatan sekolah.</p>
+        </div>
+      </div>
+      <h3>Empat strategi dari kelas sebelumnya</h3>
+      <div class="grid4">
+        <div class="tile"><div class="emoji">🧩</div><strong>Dekomposisi</strong><p>Membagi masalah besar menjadi bagian kecil.</p></div>
+        <div class="tile"><div class="emoji">🔍</div><strong>Abstraksi</strong><p>Memilih informasi yang penting.</p></div>
+        <div class="tile"><div class="emoji">🔁</div><strong>Pola</strong><p>Melihat hubungan atau kesamaan.</p></div>
+        <div class="tile"><div class="emoji">🧭</div><strong>Algoritma</strong><p>Menyusun langkah penyelesaian.</p></div>
+      </div>
+      <div class="callout gold"><strong>💬 Pertanyaan pemantik.</strong> Mengapa lebih mudah menemukan tugas sekolah jika setiap berkas diletakkan dalam folder kelas dan mata pelajaran yang sesuai?</div>
+    </section>
+
+    <section id="materi" class="panel">
+      <p class="label">03 · Explore, read & recall</p>
+      <h2>🌳 Apa itu struktur data tree?</h2>
+      <p>Pernah melihat rak piring, gelas, dan sendok yang disusun berdasarkan jenisnya? Susunan seperti itu membantu kita menemukan benda dengan cepat. <strong>Struktur data</strong> juga mengatur informasi menggunakan aturan tertentu. Ketika informasinya memiliki hubungan <strong>bertingkat</strong>, kita dapat menggambarkannya dengan <em>tree</em> atau struktur pohon.</p>
+      <p>Dalam struktur <em>tree</em>, setiap item disebut <strong>simpul (node)</strong>. Simpul paling atas adalah <strong>root (akar)</strong>. Suatu simpul dapat menjadi <strong>parent (induk)</strong> bagi simpul lain yang menjadi <strong>child (anak)</strong>. Simpul tanpa anak disebut <strong>leaf (daun)</strong>. Setiap simpul selain root dalam tree berakar memiliki satu parent.</p>
+      <div class="callout"><strong>Contoh nyata</strong> — Folder di komputer, silsilah keluarga, serta struktur organisasi sekolah cocok memakai tree karena hubungan setiap bagiannya dapat ditelusuri dari tingkat atas ke bawah.</div>
+
+      <div class="grid2">
+        <div>
+          <h3>🔎 Klik simpul di peta folder</h3>
+          <p class="muted">Amati bagaimana satu simpul dapat menjadi anak sekaligus induk. Klik nama simpul untuk melihat perannya.</p>
+          <div class="tree-map" aria-label="Pohon folder Sekolah">
+            <ul>
+              <li class="root-item"><button class="node root-node" type="button" data-node="SEKOLAH" aria-pressed="false">🏫 SEKOLAH</button>
+                <ul>
+                  <li><button class="node" type="button" data-node="AKADEMIK" aria-pressed="false">📁 AKADEMIK</button>
+                    <ul>
+                      <li><button class="node" type="button" data-node="KELAS VIII" aria-pressed="false">📁 KELAS VIII</button></li>
+                      <li><button class="node" type="button" data-node="KELAS IX" aria-pressed="false">📁 KELAS IX</button>
+                        <ul>
+                          <li><button class="node" type="button" data-node="Jadwal-IX.pdf" aria-pressed="false">📄 Jadwal-IX.pdf</button></li>
+                          <li><button class="node" type="button" data-node="Nilai-IX.csv" aria-pressed="false">📊 Nilai-IX.csv</button></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                  <li><button class="node" type="button" data-node="KEGIATAN" aria-pressed="false">📁 KEGIATAN</button>
+                    <ul><li><button class="node" type="button" data-node="OSIS" aria-pressed="false">📄 OSIS</button></li></ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="tile" style="margin-top:35px">
+            <h3>🗂️ Informasi simpul terpilih</h3>
+            <div class="response" id="nodeInfo" role="status" aria-live="polite">Pilih salah satu simpul pada peta.</div>
+          </div>
+          <div class="tile" style="margin-top:15px">
+            <h3>👀 Penelusuran berkas</h3>
+            <p>Bagaimana mencapai <strong>Nilai-IX.csv</strong> dari root?</p>
+            <button type="button" class="btn secondary" id="showPath">Tampilkan jalur</button>
+            <p id="pathText" class="response hidden" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px">🧩 Misi interaktif — tentukan induknya</h3>
+      <p>Sekarang kamu menjadi pengelola folder. Pilih <strong>parent langsung</strong> yang tepat bagi tiap simpul berdasarkan peta di atas.</p>
+      <div class="tile">
+        <div class="build-row"><label for="parentAkademik">Induk dari AKADEMIK</label><select id="parentAkademik"><option value="">Pilih parent</option><option>SEKOLAH</option><option>KELAS IX</option><option>KEGIATAN</option></select></div>
+        <div class="build-row"><label for="parentKegiatan">Induk dari KEGIATAN</label><select id="parentKegiatan"><option value="">Pilih parent</option><option>AKADEMIK</option><option>SEKOLAH</option><option>OSIS</option></select></div>
+        <div class="build-row"><label for="parentKelas">Induk dari KELAS IX</label><select id="parentKelas"><option value="">Pilih parent</option><option>SEKOLAH</option><option>AKADEMIK</option><option>KEGIATAN</option></select></div>
+        <div class="build-row"><label for="parentNilai">Induk dari Nilai-IX.csv</label><select id="parentNilai"><option value="">Pilih parent</option><option>AKADEMIK</option><option>KELAS IX</option><option>SEKOLAH</option></select></div>
+        <div class="actions"><button class="btn teal" id="checkParents" type="button">Periksa hubungan</button><button class="btn secondary" id="resetParents" type="button">Ulangi</button></div>
+        <p class="response" id="parentFeedback" role="status" aria-live="polite">Empat hubungan parent–child harus tepat agar jalur pencarian bisa diikuti.</p>
+      </div>
+
+      <h3 style="margin-top:24px">🧠 Brain Dump — tutup materi, ingat kembali</h3>
+      <p>Baca penjelasan dan peta selama 2 menit. Setelah itu <strong>tutup materi atau alihkan pandangan</strong>. Gunakan pengatur waktu untuk menuliskan tiga ciri tree dan jalur menuju <em>Nilai-IX.csv</em> dari ingatan.</p>
+      <div class="callout gold">
+        <strong id="timerDisplay" aria-live="polite">02:00</strong> <span class="muted">— waktu menulis tanpa melihat materi</span>
+        <div class="actions" id="timerControls"><button class="btn" type="button" id="timerStart">Mulai 2 menit</button><button class="btn secondary" type="button" id="timerReset">Atur ulang</button></div>
+      </div>
+      <label for="brainDump">Tiga ide penting yang kuingat dan jalur berkas</label>
+      <textarea id="brainDump" placeholder="1. …&#10;2. …&#10;3. …&#10;Jalur: …"></textarea>
+      <details><summary>Periksa poin yang seharusnya muncul</summary><p>Tree digunakan untuk hubungan hierarkis. Root tidak memiliki parent. Leaf tidak memiliki child. Simpul lain dapat menjadi parent sekaligus child. Jalur berkas ialah SEKOLAH → AKADEMIK → KELAS IX → Nilai-IX.csv.</p></details>
+    </section>
+
+    <section id="latihan" class="panel">
+      <p class="label">04 · Interleaving & spaced practice</p>
+      <h2>🔀 Tantangan campuran — pilih strategi yang tepat</h2>
+      <p>Jawab 5 soal campuran. <strong>4 soal konsep tree (80%)</strong> dan <strong>1 soal kilas balik stack Kelas VIII (20%)</strong>. Setelah memilih jawaban, tekan <strong>Periksa</strong> untuk mendapatkan pembahasan per soal.</p>
+      <div id="quizList"></div>
+      <div class="actions"><button class="btn teal" id="checkQuiz" type="button">Periksa 5 jawaban</button><button class="btn secondary" id="resetQuiz" type="button">Coba lagi</button></div>
+      <p class="response" id="quizFeedback" role="status" aria-live="polite">Nilai membantu memeriksa pemahaman, bukan untuk menghukum kesalahan.</p>
+      <div class="callout purple"><strong>✍️ Soal terbuka tambahan.</strong> Buat tree baru untuk berkas sekolah dengan root <em>SEKOLAH</em>, minimal dua subfolder dan tiga berkas. Jelaskan mengapa berkas tersebut ditempatkan pada cabangnya.</div>
+      <label for="designAnswer">Gambarkan dengan teks atau jelaskan rancanganmu</label>
+      <textarea id="designAnswer" placeholder="SEKOLAH&#10;├── AKADEMIK&#10;│   └── ...&#10;└── KEGIATAN&#10;    └── ..."></textarea>
+    </section>
+
+    <section id="refleksi" class="panel">
+      <p class="label">05 · Metacognitive calibration</p>
+      <h2>🚦 Seberapa mampu kamu menjelaskan tanpa melihat catatan?</h2>
+      <p>Pilih satu warna <strong>sebelum melihat kunci jawaban</strong>. Nilai pemahaman berdasarkan kemampuan menjelaskan dan hasil latihan, bukan sekadar merasa familier.</p>
+      <div class="traffic" role="radiogroup" aria-label="Warna pemahaman">
+        <label><strong>🟢 Hijau</strong><input type="radio" name="light" value="hijau"> Saya dapat menjelaskan, menelusuri, dan membuat tree sendiri.</label>
+        <label><strong>🟡 Kuning</strong><input type="radio" name="light" value="kuning"> Saya memahami sebagian tetapi masih ragu pada beberapa hubungan.</label>
+        <label><strong>🔴 Merah</strong><input type="radio" name="light" value="merah"> Saya belum bisa menjelaskan tree tanpa bantuan.</label>
+      </div>
+      <label for="reflection">Bagian mana yang masih sulit? Apa yang akan kamu lakukan?</label>
+      <textarea id="reflection" placeholder="Aku masih bingung membedakan ... Besok aku akan ..."></textarea>
+      <div class="actions"><button class="btn teal" id="checkReflection" type="button">Simpan penilaian diri sesi ini</button><button class="btn secondary" id="printPage" type="button">Cetak / simpan PDF</button></div>
+      <p id="reflectionFeedback" class="response" role="status" aria-live="polite">Penilaian diri membantu menentukan latihan berikutnya. Jawabanmu tetap di halaman ini.</p>
+      <h3 style="margin-top:20px">🎫 Exit Ticket — tanpa catatan</h3>
+      <div class="grid2">
+        <div class="tile"><strong>1.</strong> Apa beda root dengan leaf?<br><strong>2.</strong> Bagaimana jalur ke Nilai-IX.csv?</div>
+        <div class="tile"><strong>3.</strong> Kapan sebuah masalah cocok digambarkan sebagai tree?<br><span class="muted">Jawab secara lisan atau dalam buku catatan.</span></div>
+      </div>
+      <div class="callout"><strong>📆 Jadwal pengulangan</strong> — Hari ke-3: tandai root dan leaf pada contoh baru. Hari ke-7: gambar ulang tree sekolah tanpa catatan. Hari ke-14: bedakan penerapan stack dan tree menggunakan kasus nyata. Sesuaikan hari dengan tanggal belajar.</div>
+    </section>
+
+    <section id="kunci" class="panel">
+      <p class="label">06 · Immediate feedback</p>
+      <h2>💡 Kunci jawaban & alasan</h2>
+      <p>Gunakan bagian ini <strong>setelah mencoba</strong> agar kamu dapat membandingkan alasan jawaban dan memperbaiki kesalahan.</p>
+      <details><summary>🔑 Kunci Entrance Ticket (konsep sebelumnya)</summary>
+        <p><strong>1.</strong> Dua contoh dari dekomposisi (memecah masalah), abstraksi (memilih informasi relevan), pengenalan pola (mencari kesamaan), dan algoritma (menyusun langkah) dengan contoh sesuai.</p>
+        <p><strong>2.</strong> Buku B. Stack dengan akses hanya dari atas mengikuti aturan LIFO, yaitu yang terakhir diletakkan menjadi yang pertama diambil.</p>
+        <p><strong>3.</strong> Posisi yang benar menjaga hubungan antara nama, mata pelajaran, dan nilai. Jika baris atau kolom salah, data bisa tertukar.</p>
+      </details>
+      <details><summary>🌳 Kunci misi parent–child</summary><p>AKADEMIK → parent SEKOLAH. KEGIATAN → parent SEKOLAH. KELAS IX → parent AKADEMIK. Nilai-IX.csv → parent KELAS IX. Pastikan yang dipilih adalah parent <em>langsung</em>, bukan sekadar leluhur.</p></details>
+      <details><summary>🧠 Panduan pembahasan kuis campuran</summary><p>Setelah menekan tombol <strong>Periksa 5 jawaban</strong>, pembahasan muncul tepat di bawah tiap pertanyaan. Jika ada kesalahan, jelaskan kembali peran root, parent, child, dan leaf sambil menelusuri peta. Soal stack menguji aturan LIFO dari materi sebelumnya.</p></details>
+      <details><summary>✍️ Contoh jawaban rancangan tree</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">SEKOLAH
+├── AKADEMIK
+│   ├── jadwal.pdf
+│   └── materi.txt
+└── EKSTRAKURIKULER
+    └── daftar-anggota.csv</pre><p>Root adalah SEKOLAH. AKADEMIK dan EKSTRAKURIKULER menjadi parent. Berkas-berkas menjadi leaf. Rancangan lain dapat benar selama hubungan dan alasan penempatannya masuk akal.</p></details>
+      <details><summary>🎫 Kunci Exit Ticket</summary><p><strong>1.</strong> Root tidak memiliki parent, sedangkan leaf tidak memiliki child. <strong>2.</strong> SEKOLAH → AKADEMIK → KELAS IX → Nilai-IX.csv. <strong>3.</strong> Tree cocok untuk informasi dengan hierarki, seperti struktur folder, silsilah, atau organisasi.</p></details>
+      <div class="callout gold">Sebelum menutup halaman, coba jelaskan kepada teman: <strong>“Mengapa KELAS IX bisa menjadi child dan parent sekaligus?”</strong> Jika kamu dapat menjelaskan tanpa melihat peta, tandanya kamu sudah bisa memakai konsep tersebut.</div>
+    </section>
+
+    <footer>
+      <p><strong>Sumber:</strong> <em>Informatika untuk SMP/MTs Kelas IX</em> (Edisi Revisi, 2025), Bab I hlm. 1–9; <em>Panduan Guru Informatika Kelas IX</em> (Edisi Revisi, 2025), Bab I hlm. 44–59. Diagram folder, kuis, dan simulasi dikembangkan untuk pembelajaran aktif pertemuan pertama.</p>
+      <p><strong>Catatan pengajar:</strong> Buku Guru menyarankan total 16 JP untuk Bab I. Fokus pertemuan pertama pada pengantar tree dan alokasi 2 JP merupakan rancangan yang dapat disesuaikan. Halaman bekerja tanpa jaringan internet atau akun. Jawaban hanya berada pada halaman selama dibuka.</p>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const finished = { tree: false, quiz: false, reflection: false };
+      const get = id => document.getElementById(id);
+
+      function progress() {
+        const count = Object.values(finished).filter(Boolean).length;
+        get('progressText').textContent = `${count}/3 aktivitas selesai`;
+        get('progressFill').style.width = `${count / 3 * 100}%`;
+      }
+
+      function showStatus(id, message, kind = '') {
+        const element = get(id);
+        element.className = `response${kind ? ` ${kind}` : ''}`;
+        element.textContent = message;
+      }
+
+      const nodeDescriptions = {
+        'SEKOLAH': 'ROOT (akar) — simpul paling atas. Tidak memiliki parent. Menjadi induk AKADEMIK dan KEGIATAN.',
+        'AKADEMIK': 'CHILD dari SEKOLAH sekaligus PARENT dari KELAS VIII dan KELAS IX.',
+        'KELAS VIII': 'LEAF (daun) pada peta ini. Parent langsungnya AKADEMIK.',
+        'KELAS IX': 'CHILD dari AKADEMIK sekaligus PARENT bagi dua berkas. Ini menunjukkan satu simpul dapat memiliki dua peran.',
+        'Jadwal-IX.pdf': 'LEAF — berkas tanpa child, parent langsungnya KELAS IX.',
+        'Nilai-IX.csv': 'LEAF — berkas tanpa child, parent langsungnya KELAS IX.',
+        'KEGIATAN': 'CHILD dari SEKOLAH sekaligus PARENT dari OSIS.',
+        'OSIS': 'LEAF — simpul tanpa anak pada contoh ini, parent langsungnya KEGIATAN.'
+      };
+
+      document.querySelectorAll('[data-node]').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('[data-node]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+          showStatus('nodeInfo', nodeDescriptions[button.dataset.node]);
+        });
+      });
+
+      get('showPath').addEventListener('click', () => {
+        const text = get('pathText');
+        text.classList.remove('hidden');
+        text.textContent = 'SEKOLAH → AKADEMIK → KELAS IX → Nilai-IX.csv';
+      });
+
+      const parentAnswers = {
+        parentAkademik: 'SEKOLAH', parentKegiatan: 'SEKOLAH',
+        parentKelas: 'AKADEMIK', parentNilai: 'KELAS IX'
+      };
+
+      get('checkParents').addEventListener('click', () => {
+        const ids = Object.keys(parentAnswers);
+        if (ids.some(id => !get(id).value)) {
+          showStatus('parentFeedback', 'Pilih parent untuk keempat simpul terlebih dahulu.', 'bad');
+          return;
+        }
+        const correct = ids.filter(id => get(id).value === parentAnswers[id]).length;
+        finished.tree = correct === 4;
+        progress();
+        if (correct === 4) {
+          showStatus('parentFeedback', '4/4 tepat. Kamu sudah mengenali parent langsung pada setiap cabang tree!', 'good');
+        } else {
+          showStatus('parentFeedback', `${correct}/4 tepat. Telusuri tiap simpul satu langkah ke atas untuk menemukan parent langsungnya, lalu coba lagi.`, 'bad');
+        }
+      });
+
+      get('resetParents').addEventListener('click', () => {
+        Object.keys(parentAnswers).forEach(id => { get(id).value = ''; });
+        finished.tree = false;
+        progress();
+        showStatus('parentFeedback', 'Pilih kembali parent langsung tiap simpul.');
+      });
+
+      const quiz = [
+        {
+          question: 'Mana yang merupakan root dalam peta folder SEKOLAH?',
+          options: ['KELAS IX', 'SEKOLAH', 'AKADEMIK'], correct: 1,
+          why: 'SEKOLAH adalah simpul paling atas dan tidak memiliki parent.'
+        },
+        {
+          question: 'Kamu ingin membuka Jadwal-IX.pdf. Jalur mana yang tepat?',
+          options: ['SEKOLAH → AKADEMIK → KELAS IX → Jadwal-IX.pdf', 'SEKOLAH → KEGIATAN → Jadwal-IX.pdf', 'SEKOLAH → AKADEMIK → KELAS VIII → Jadwal-IX.pdf'], correct: 0,
+          why: 'Setiap langkah harus mengikuti hubungan parent–child sampai simpul berkas yang dituju.'
+        },
+        {
+          question: 'Kilas balik Kelas VIII: map A, B, C ditumpuk dari bawah ke atas. Jika hanya boleh mengambil map teratas, bagaimana urutan mengambilnya?',
+          options: ['A → B → C', 'B → C → A', 'C → B → A'], correct: 2,
+          why: 'Stack mengikuti LIFO: item C terakhir ditaruh dan diambil paling awal. Tree menggunakan relasi bertingkat.'
+        },
+        {
+          question: 'Santi berkata “Nilai-IX.csv adalah root karena berada di paling bawah”. Apa perbaikannya?',
+          options: ['Benar, semua simpul bawah adalah root', 'Nilai-IX.csv adalah leaf karena tidak memiliki child', 'Nilai-IX.csv harus memiliki dua parent'], correct: 1,
+          why: 'Leaf ialah simpul tanpa child. Root hanya simpul utama tanpa parent, yaitu SEKOLAH.'
+        },
+        {
+          question: 'Struktur manakah yang paling sesuai untuk menunjukkan hubungan ketua, sekretaris, dan seksi-seksi dalam organisasi sekolah?',
+          options: ['Satu daftar acak tanpa hubungan', 'Angka tunggal untuk semua anggota', 'Tree yang menunjukkan hubungan induk dan anak'], correct: 2,
+          why: 'Struktur organisasi memiliki hierarki, sehingga tree memperlihatkan hubungan tanggung jawab yang bertingkat.'
+        }
+      ];
+
+      const quizList = get('quizList');
+      quiz.forEach((item, index) => {
+        const question = document.createElement('div');
+        question.className = 'question';
+        const title = document.createElement('h3');
+        title.textContent = `${index + 1}. ${item.question}`;
+        question.appendChild(title);
+        item.options.forEach((option, choice) => {
+          const label = document.createElement('label');
+          label.className = 'option';
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `quiz${index}`;
+          radio.value = String(choice);
+          label.append(radio, document.createTextNode(option));
+          question.appendChild(label);
+        });
+        const explanation = document.createElement('div');
+        explanation.id = `explanation${index}`;
+        explanation.className = 'explanation hidden';
+        question.appendChild(explanation);
+        quizList.appendChild(question);
+      });
+
+      let latestScore = null;
+      get('checkQuiz').addEventListener('click', () => {
+        const selected = quiz.map((_, index) => document.querySelector(`input[name="quiz${index}"]:checked`));
+        if (selected.some(item => item === null)) {
+          showStatus('quizFeedback', 'Jawab seluruh lima soal terlebih dahulu agar hasilnya bisa diperiksa.', 'bad');
+          return;
+        }
+        latestScore = 0;
+        quiz.forEach((item, index) => {
+          const passed = Number(selected[index].value) === item.correct;
+          if (passed) latestScore++;
+          const explanation = get(`explanation${index}`);
+          explanation.className = `explanation ${passed ? 'good' : 'bad'}`;
+          explanation.textContent = `${passed ? '✓ Tepat.' : '↻ Perlu diperbaiki.'} ${item.why}`;
+        });
+        finished.quiz = true;
+        progress();
+        showStatus('quizFeedback', `Hasil latihan: ${latestScore}/5 tepat. ${latestScore === 5 ? 'Cobalah jelaskan semua alasanmu tanpa catatan.' : 'Pelajari alasan pada soal yang keliru, lalu coba kembali.'}`, latestScore === 5 ? 'good' : '');
+      });
+
+      get('resetQuiz').addEventListener('click', () => {
+        document.querySelectorAll('#quizList input[type="radio"]').forEach(input => { input.checked = false; });
+        quiz.forEach((_, index) => { get(`explanation${index}`).className = 'explanation hidden'; });
+        latestScore = null;
+        finished.quiz = false;
+        progress();
+        showStatus('quizFeedback', 'Kuis diatur ulang. Cobalah menyelesaikannya dengan cara lain.');
+      });
+
+      let seconds = 120;
+      let timer = null;
+      function drawTimer() {
+        get('timerDisplay').textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+      }
+      get('timerStart').addEventListener('click', () => {
+        if (timer !== null || seconds === 0) return;
+        get('timerStart').textContent = 'Sedang menghitung…';
+        timer = window.setInterval(() => {
+          seconds--;
+          drawTimer();
+          if (seconds === 0) {
+            window.clearInterval(timer);
+            timer = null;
+            get('timerStart').textContent = 'Selesai';
+            get('timerStart').disabled = true;
+          }
+        }, 1000);
+      });
+      get('timerReset').addEventListener('click', () => {
+        if (timer !== null) window.clearInterval(timer);
+        timer = null;
+        seconds = 120;
+        drawTimer();
+        get('timerStart').textContent = 'Mulai 2 menit';
+        get('timerStart').disabled = false;
+      });
+
+      get('checkReflection').addEventListener('click', () => {
+        const selected = document.querySelector('input[name="light"]:checked');
+        if (!selected) {
+          showStatus('reflectionFeedback', 'Pilih salah satu warna pemahaman terlebih dahulu.', 'bad');
+          return;
+        }
+        finished.reflection = true;
+        progress();
+        const scoreText = latestScore === null ? 'Periksa kuismu untuk membandingkan perkiraan dan jawaban.' : `Skor kuismu ${latestScore}/5. Bandingkan skor dengan kemampuanmu menjelaskan alasan jawaban.`;
+        showStatus('reflectionFeedback', `Pilihanmu: ${selected.value}. ${scoreText} Bagian yang belum dikuasai dapat dilatih lagi pada hari ke-3, 7, dan 14.`, 'good');
+      });
+      get('printPage').addEventListener('click', () => window.print());
+
+      drawTimer();
+      progress();
+    })();
+  </script>
+</body>
+</html>

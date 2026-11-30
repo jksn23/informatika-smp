@@ -1,0 +1,18 @@
+{
+  "changed_books": [
+    "informatika_vii_siswa",
+    "informatika_vii_guru",
+    "informatika_viii_siswa",
+    "informatika_ix_siswa",
+    "informatika_ix_guru",
+    "panduan_informatika_fase_d_f"
+  ],
+  "semantic_refresh_needed": [
+    "informatika_vii_siswa",
+    "informatika_vii_guru",
+    "informatika_viii_siswa",
+    "informatika_ix_siswa",
+    "informatika_ix_guru",
+    "panduan_informatika_fase_d_f"
+  ]
+}

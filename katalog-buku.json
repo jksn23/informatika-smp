@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-23T10:13:15.535296+00:00",
+  "printed_page_policy": "Unverified printed folios are null; cite pdf_page. PDF label is separate metadata.",
+  "books": [
+    {
+      "id": "informatika_vii_siswa",
+      "title": "Informatika Kelas VII — Buku Siswa",
+      "grade": "VII",
+      "role": "buku_siswa",
+      "path": "referensi/buku/kelas-vii/buku-siswa/BS_INFORMATIKA_VII.pdf",
+      "sha256": "c87e17bd57e94574f99960b3bb3aa47a2bf42cdf8727ce418648f66fb4ae5bfd",
+      "extractor": "pymupdf-sort-v1",
+      "page_count": 280,
+      "word_count": 45138,
+      "low_text_pages": [],
+      "text_pages": "sumber-teks/informatika_vii_siswa/pages.json",
+      "chunks": [
+        "sumber-teks/informatika_vii_siswa/p0001-0024.md",
+        "sumber-teks/informatika_vii_siswa/p0025-0048.md",
+        "sumber-teks/informatika_vii_siswa/p0049-0072.md",
+        "sumber-teks/informatika_vii_siswa/p0073-0096.md",
+        "sumber-teks/informatika_vii_siswa/p0097-0120.md",
+        "sumber-teks/informatika_vii_siswa/p0121-0144.md",
+        "sumber-teks/informatika_vii_siswa/p0145-0168.md",
+        "sumber-teks/informatika_vii_siswa/p0169-0192.md",
+        "sumber-teks/informatika_vii_siswa/p0193-0216.md",
+        "sumber-teks/informatika_vii_siswa/p0217-0240.md",
+        "sumber-teks/informatika_vii_siswa/p0241-0264.md",
+        "sumber-teks/informatika_vii_siswa/p0265-0280.md"
+      ]
+    },
+    {
+      "id": "informatika_vii_guru",
+      "title": "Informatika Kelas VII — Panduan Guru",
+      "grade": "VII",
+      "role": "panduan_guru",
+      "path": "referensi/buku/kelas-vii/panduan-guru/Panduan BG_INFORMATIKA_VII.pdf",
+      "sha256": "3cb4cd6540c37d7dcb76b2fdd007d2883f53d5ea0629e1f2c3141f5f24077f6b",
+      "extractor": "pymupdf-sort-v1",
+      "page_count": 280,
+      "word_count": 57592,
+      "low_text_pages": [],
+      "text_pages": "sumber-teks/informatika_vii_guru/pages.json",
+      "chunks": [
+        "sumber-teks/informatika_vii_guru/p0001-0024.md",
+        "sumber-teks/informatika_vii_guru/p0025-0048.md",
+        "sumber-teks/informatika_vii_guru/p0049-0072.md",
+        "sumber-teks/informatika_vii_guru/p0073-0096.md",
+        "sumber-teks/informatika_vii_guru/p0097-0120.md",
+        "sumber-teks/informatika_vii_guru/p0121-0144.md",
+        "sumber-teks/informatika_vii_guru/p0145-0168.md",
+        "sumber-teks/informatika_vii_guru/p0169-0192.md",
+        "sumber-teks/informatika_vii_guru/p0193-0216.md",
+        "sumber-teks/informatika_vii_guru/p0217-0240.md",
+        "sumber-teks/informatika_vii_guru/p0241-0264.md",
+        "sumber-teks/informatika_vii_guru/p0265-0280.md"
+      ]
+    },
+    {
+      "id": "informatika_viii_siswa",
+      "title": "Informatika Kelas VIII — Buku Siswa",
+      "grade": "VIII",
+      "role": "buku_siswa",
+      "path": "referensi/buku/kelas-viii/buku-siswa/Informatika_BS_KLS_VIII_Rev.pdf",
+      "sha256": "40c053ba4f020eedf9b1a38719b7bac85a1d413a72c2c1585a039ca69e43bc07",
+      "extractor": "pymupdf-sort-v1",
+      "page_count": 280,
+      "word_count": 47258,
+      "low_text_pages": [
+        29
+      ],
+      "text_pages": "sumber-teks/informatika_viii_siswa/pages.json",
+      "chunks": [
+        "sumber-teks/informatika_viii_siswa/p0001-0024.md",
+        "sumber-teks/informatika_viii_siswa/p0025-0048.md",
+        "sumber-teks/informatika_viii_siswa/p0049-0072.md",
+        "sumber-teks/informatika_viii_siswa/p0073-0096.md",
+        "sumber-teks/informatika_viii_siswa/p0097-0120.md",
+        "sumber-teks/informatika_viii_siswa/p0121-0144.md",
+        "sumber-teks/informatika_viii_siswa/p0145-0168.md",
+        "sumber-teks/informatika_viii_siswa/p0169-0192.md",
+        "sumber-teks/informatika_viii_siswa/p0193-0216.md",
+        "sumber-teks/informatika_viii_siswa/p0217-0240.md",
+        "sumber-teks/informatika_viii_siswa/p0241-0264.md",
+        "sumber-teks/informatika_viii_siswa/p0265-0280.md"
+      ]
+    },
+    {
+      "id": "informatika_ix_siswa",
+      "title": "Informatika Kelas IX — Buku Siswa",
+      "grade": "IX",
+      "role": "buku_siswa",
+      "path": "referensi/buku/kelas-ix/buku-siswa/Informatika_BS_KLS_IX_Rev.pdf",
+      "sha256": "1f90855ca1b2b3c5831b2556c979607965f47f1761394c52091651463aa4a566",
+      "extractor": "pymupdf-sort-v1",
+      "page_count": 280,
+      "word_count": 52985,
+      "low_text_pages": [],
+      "text_pages": "sumber-teks/informatika_ix_siswa/pages.json",
+      "chunks": [
+        "sumber-teks/informatika_ix_siswa/p0001-0024.md",
+        "sumber-teks/informatika_ix_siswa/p0025-0048.md",
+        "sumber-teks/informatika_ix_siswa/p0049-0072.md",
+        "sumber-teks/informatika_ix_siswa/p0073-0096.md",
+        "sumber-teks/informatika_ix_siswa/p0097-0120.md",
+        "sumber-teks/informatika_ix_siswa/p0121-0144.md",
+        "sumber-teks/informatika_ix_siswa/p0145-0168.md",
+        "sumber-teks/informatika_ix_siswa/p0169-0192.md",
+        "sumber-teks/informatika_ix_siswa/p0193-0216.md",
+        "sumber-teks/informatika_ix_siswa/p0217-0240.md",
+        "sumber-teks/informatika_ix_siswa/p0241-0264.md",
+        "sumber-teks/informatika_ix_siswa/p0265-0280.md"
+      ]
+    },
+    {
+      "id": "informatika_ix_guru",
+      "title": "Informatika Kelas IX — Panduan Guru",
+      "grade": "IX",
+      "role": "panduan_guru",
+      "path": "referensi/buku/kelas-ix/panduan-guru/Panduan Guru Informatika_BG_KLS_IX_Rev.pdf",
+      "sha256": "6622e21feb5370a97c84b5203610564742e8b237335dfef8ce1dcd14911580e6",
+      "extractor": "pymupdf-sort-v1",
+      "page_count": 232,
+      "word_count": 50555,
+      "low_text_pages": [],
+      "text_pages": "sumber-teks/informatika_ix_guru/pages.json",
+      "chunks": [
+        "sumber-teks/informatika_ix_guru/p0001-0024.md",
+        "sumber-teks/informatika_ix_guru/p0025-0048.md",
+        "sumber-teks/informatika_ix_guru/p0049-0072.md",
+        "sumber-teks/informatika_ix_guru/p0073-0096.md",
+        "sumber-teks/informatika_ix_guru/p0097-0120.md",
+        "sumber-teks/informatika_ix_guru/p0121-0144.md",
+        "sumber-teks/informatika_ix_guru/p0145-0168.md",
+        "sumber-teks/informatika_ix_guru/p0169-0192.md",
+        "sumber-teks/informatika_ix_guru/p0193-0216.md",
+        "sumber-teks/informatika_ix_guru/p0217-0232.md"
+      ]
+    },
+    {
+      "id": "panduan_informatika_fase_d_f",
+      "title": "Panduan Mata Pelajaran Informatika Fase D–F",
+      "grade": "D–F",
+      "role": "panduan_kurikulum",
+      "path": "referensi/kurikulum/Panduan Mata Pelajaran Informatika Fase D-F.pdf",
+      "sha256": "d143cf009d7ed606e9b61255bbf000f7a378c54e8d29e0a015caf357ebc04e9a",
+      "extractor": "pymupdf-sort-v1",
+      "page_count": 146,
+      "word_count": 33875,
+      "low_text_pages": [],
+      "text_pages": "sumber-teks/panduan_informatika_fase_d_f/pages.json",
+      "chunks": [
+        "sumber-teks/panduan_informatika_fase_d_f/p0001-0024.md",
+        "sumber-teks/panduan_informatika_fase_d_f/p0025-0048.md",
+        "sumber-teks/panduan_informatika_fase_d_f/p0049-0072.md",
+        "sumber-teks/panduan_informatika_fase_d_f/p0073-0096.md",
+        "sumber-teks/panduan_informatika_fase_d_f/p0097-0120.md",
+        "sumber-teks/panduan_informatika_fase_d_f/p0121-0144.md",
+        "sumber-teks/panduan_informatika_fase_d_f/p0145-0146.md"
+      ]
+    }
+  ],
+  "excluded_pdfs": [
+    {
+      "path": "referensi/buku/kelas-ix/arsip-terbagi/Informatika_BS_KLS_IX_Rev_arsip-terbagi/Informatika_BS_KLS_IX_Rev-001-004.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-ix/arsip-terbagi/Informatika_BS_KLS_IX_Rev_arsip-terbagi/Informatika_BS_KLS_IX_Rev-005-054.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-ix/arsip-terbagi/Informatika_BS_KLS_IX_Rev_arsip-terbagi/Informatika_BS_KLS_IX_Rev-055-130.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-ix/arsip-terbagi/Informatika_BS_KLS_IX_Rev_arsip-terbagi/Informatika_BS_KLS_IX_Rev-131-196.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-ix/arsip-terbagi/Informatika_BS_KLS_IX_Rev_arsip-terbagi/Informatika_BS_KLS_IX_Rev-197-271.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-ix/arsip-terbagi/Informatika_BS_KLS_IX_Rev_arsip-terbagi/Informatika_BS_KLS_IX_Rev-272-280.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-ix/salinan-tidak-digunakan/Panduan Guru Informatika_BG_KLS_IX_Rev.pdf",
+      "reason": "identical_copy",
+      "identical_to": "informatika_ix_guru"
+    },
+    {
+      "path": "referensi/buku/kelas-vii/arsip-terbagi/BS_INFORMATIKA_VII_arsip-terbagi/BS_INFORMATIKA_VII-001-004.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-vii/arsip-terbagi/BS_INFORMATIKA_VII_arsip-terbagi/BS_INFORMATIKA_VII-005-016.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-vii/arsip-terbagi/BS_INFORMATIKA_VII_arsip-terbagi/BS_INFORMATIKA_VII-017-052.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-vii/arsip-terbagi/BS_INFORMATIKA_VII_arsip-terbagi/BS_INFORMATIKA_VII-053-108.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-vii/arsip-terbagi/BS_INFORMATIKA_VII_arsip-terbagi/BS_INFORMATIKA_VII-109-152.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-vii/arsip-terbagi/BS_INFORMATIKA_VII_arsip-terbagi/BS_INFORMATIKA_VII-153-182.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-vii/arsip-terbagi/BS_INFORMATIKA_VII_arsip-terbagi/BS_INFORMATIKA_VII-183-255.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-vii/arsip-terbagi/BS_INFORMATIKA_VII_arsip-terbagi/BS_INFORMATIKA_VII-256-280.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-viii/arsip-terbagi/Informatika_BS_KLS_VIII_Rev_arsip-terbagi/Informatika_BS_KLS_VIII_Rev-001-004.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-viii/arsip-terbagi/Informatika_BS_KLS_VIII_Rev_arsip-terbagi/Informatika_BS_KLS_VIII_Rev-005-072.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-viii/arsip-terbagi/Informatika_BS_KLS_VIII_Rev_arsip-terbagi/Informatika_BS_KLS_VIII_Rev-073-108.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-viii/arsip-terbagi/Informatika_BS_KLS_VIII_Rev_arsip-terbagi/Informatika_BS_KLS_VIII_Rev-109-172.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-viii/arsip-terbagi/Informatika_BS_KLS_VIII_Rev_arsip-terbagi/Informatika_BS_KLS_VIII_Rev-173-202.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    },
+    {
+      "path": "referensi/buku/kelas-viii/arsip-terbagi/Informatika_BS_KLS_VIII_Rev_arsip-terbagi/Informatika_BS_KLS_VIII_Rev-203-280.pdf",
+      "reason": "not_selected_as_canonical",
+      "identical_to": null
+    }
+  ]
+}

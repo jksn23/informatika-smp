@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Misi Mandiri Tree | Informatika IX Pertemuan 1–3</title>
+  <style>
+    :root{--ink:#14283c;--muted:#526579;--navy:#102b45;--green:#147d70;--pale:#edf8f5;--gold:#ecb94b;--line:#dce6eb;--bg:#f5f8f7;--white:#fff;--error:#9b3d3a}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{opacity:.48;cursor:not-allowed}
+    :focus-visible{outline:3px solid #d78b22;outline-offset:3px}
+    a{color:inherit}
+    .wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+    .top{background:var(--navy);color:white}
+    .top-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0}
+    .brand{font-weight:850;letter-spacing:.02em;display:flex;gap:11px;align-items:center}
+    .brand-mark{display:grid;place-items:center;width:37px;height:37px;border:2px solid #81dccc;border-radius:12px;color:#a9f3e0;font-size:21px}
+    .top a{color:#c6e9e2;font-size:.9rem;text-decoration:none}
+    .hero{color:white;background:radial-gradient(circle at 84% 15%,#2b746f 0,transparent 36%),linear-gradient(120deg,#102b45,#1d4b61)}
+    .hero-inner{padding:55px 0 44px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.7fr);gap:36px;align-items:center}
+    .eyebrow{font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#b5f3de;font-size:.8rem}
+    h1{font-size:clamp(2.2rem,5vw,4.45rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0 19px;max-width:760px}
+    h1 span{color:#a2f1d4}
+    .hero p{max-width:650px;font-size:1.07rem;color:#d7e9ee}
+    .hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+    .hero-chips span{background:#ffffff17;border:1px solid #ffffff30;border-radius:50px;padding:7px 12px;font-size:.88rem}
+    .hero-art{border:1px solid #ffffff30;background:#ffffff13;padding:24px;border-radius:25px;min-height:260px;display:flex;flex-direction:column;justify-content:center}
+    .art-nodes{display:grid;gap:16px;justify-items:center}
+    .art-branch{display:flex;gap:28px;align-items:center}
+    .art-node{min-width:84px;text-align:center;background:#f5fffc;color:#17413f;border-radius:13px;padding:11px;font-weight:800;box-shadow:0 8px 0 #0d243e40}
+    .art-node.small{background:#c7f0c9;min-width:65px}
+    .art-lines{height:22px;width:65%;border-left:2px solid #b3dfd2;border-right:2px solid #b3dfd2;border-top:2px solid #b3dfd2;transform:rotate(180deg)}
+    .art-caption{text-align:center;font-size:.82rem!important;margin-bottom:0;color:#e0f6ef!important}
+    .layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:26px;align-items:start;padding:35px 0 80px}
+    .rail{position:sticky;top:20px;background:white;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 7px 25px #122c4010}
+    .rail h2{margin:0 0 10px;font-size:1rem}
+    .progress-track{height:9px;background:#e6eff0;border-radius:9px;overflow:hidden;margin:12px 0}
+    #progress-fill{height:100%;width:0;background:var(--green);transition:width .2s}
+    .rail ol{list-style:none;padding:0;margin:20px 0 14px}
+    .rail li{border-top:1px solid #ecf0f0}
+    .rail a{display:block;padding:12px 0;text-decoration:none;font-size:.88rem;color:#314961}
+    .rail a:hover{text-decoration:underline;color:#086e65}
+    .save-status{font-size:.79rem;color:var(--muted)}
+    .flow{min-width:0;display:grid;gap:24px}
+    .panel{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:0 8px 30px #102b450a;scroll-margin-top:20px}
+    .stage{font-size:.79rem;color:var(--green);font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+    h2{font-size:clamp(1.48rem,2.6vw,1.95rem);line-height:1.21;letter-spacing:-.025em;margin:8px 0 13px}
+    h3{font-size:1.1rem;margin:0 0 8px}
+    p{margin:10px 0}
+    .muted{color:var(--muted)}
+    .small{font-size:.86rem}
+    .callout{background:var(--pale);border-left:4px solid #36a68e;border-radius:10px;padding:14px 17px;margin:18px 0}
+    .steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 23px}
+    .steps span{font-size:.82rem;background:#eef4f7;border-radius:9px;padding:6px 10px;color:#375068}
+    .field{margin:14px 0}
+    label{display:block;font-weight:720;margin-bottom:7px}
+    textarea,input[type=text],input[type=number],select{width:100%;border:1.5px solid #bfcfd5;border-radius:12px;background:#fff;padding:11px 13px;color:var(--ink)}
+    textarea{min-height:87px;resize:vertical}
+    .input-short{max-width:360px}
+    .buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+    .btn{border:1px solid #b4c9ce;border-radius:12px;background:#fff;color:#15364c;padding:10px 16px;font-weight:750;min-height:44px}
+    .btn:hover:not(:disabled){border-color:#188372;background:#f0f9f6}
+    .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+    .btn.primary:hover:not(:disabled){background:#0d6258}
+    .btn.danger{color:#913d39;border-color:#e1b4ae}
+    .feedback{border-radius:13px;background:#eef5f8;color:#24445b;padding:14px 16px;margin:14px 0;white-space:pre-line}
+    .feedback.good{background:#e4f5ea;color:#165c43}
+    .feedback.warn{background:#fff5df;color:#695019}
+    .feedback.error{background:#faebea;color:#853630}
+    [hidden]{display:none!important}
+    .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:21px}
+    .subcard{border:1px solid var(--line);background:#fbfdfd;border-radius:18px;padding:19px;min-width:0}
+    .tree-canvas{overflow:auto;background:linear-gradient(#f6faf9,#eef6f1);border-radius:14px;min-height:270px;max-height:500px;padding:18px 14px;border:1px dashed #c2d8d2}
+    .tree-canvas ul{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid #b8cfd0}
+    .tree-canvas>ul{padding-left:0;border:0}
+    .tree-canvas li{margin:9px 0;position:relative}
+    .tree-canvas li::before{content:"";position:absolute;border-top:2px solid #b8cfd0;width:20px;top:20px;left:-22px}
+    .tree-canvas>ul>li::before{display:none}
+    .node-btn{max-width:100%;text-align:left;background:white;border:2px solid #bfd2d2;color:#23404e;border-radius:11px;padding:8px 10px;font-weight:720;overflow-wrap:anywhere}
+    .node-btn[aria-pressed=true]{background:#d2eee3;border-color:#13917f;color:#0d584f}
+    .selected-card{border-radius:14px;background:#eaf3f6;padding:13px;margin-top:12px;font-size:.9rem;overflow-wrap:anywhere}
+    .criterion{display:inline-block;margin:4px 8px 4px 0;padding:5px 9px;font-size:.83rem;border-radius:30px;background:#e9eff1}
+    .criterion.ok{background:#dbf2e4;color:#1f6846}
+    .lab-diagram{border-radius:18px;border:1px solid #d4e2e6;background:radial-gradient(circle at 50% 30%,#effdfa,#eaf2f8);padding:12px;margin:18px 0}
+    .lab-diagram svg{width:100%;height:auto;display:block}
+    .lab-diagram .edge{stroke:#a8bdc6;stroke-width:4;fill:none;stroke-linecap:round}
+    .room{cursor:pointer}
+    .room circle{fill:white;stroke:#6d93a6;stroke-width:3;transition:fill .15s}
+    .room text{font-size:22px;fill:#193d50;font-weight:850;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+    .room.visited circle{fill:#ccf5e3;stroke:#138773}
+    .room.current circle{fill:#f4d078;stroke:#ba7f1f;stroke-width:5}
+    .room:focus-visible{outline:none}
+    .room:focus-visible circle{stroke:#e59c31;stroke-width:6}
+    .inline-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .trace{list-style:none;margin:9px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+    .trace li{padding:7px 11px;border-radius:9px;background:#dfefe9;font-weight:750}
+    .decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+    .decision-grid label{font-size:.91rem}
+    .question-box{border-radius:17px;border:2px solid #b8d9d0;background:#e9f8f1;padding:20px;margin:20px 0}
+    .question-box strong{font-size:1.12rem}
+    .quiz-item{padding:17px 0;border-bottom:1px solid var(--line)}
+    .quiz-item:last-child{border:0}
+    .quiz-item fieldset{padding:0;border:0;margin:0}
+    .quiz-item legend{font-weight:750;margin-bottom:10px}
+    .quiz-option{display:flex;align-items:flex-start;gap:9px;background:#f5f9f9;border:1px solid #e1e9eb;border-radius:11px;padding:9px 12px;margin:7px 0;cursor:pointer}
+    .quiz-option input{margin-top:6px;accent-color:#147d70}
+    .quiz-feedback{font-size:.9rem;margin-top:9px}
+    .traffic{display:flex;flex-wrap:wrap;gap:9px}
+    .traffic button[aria-pressed=true]{border:2px solid #115c58;background:#e3f5eb}
+    .footer-tools{background:#102b45;color:white;border-radius:17px;padding:19px;margin-top:15px}
+    .footer-tools p{color:#d1e6e7}
+    .print-report{display:none}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-art{display:none}.layout{grid-template-columns:1fr}.rail{position:static}.rail ol{display:flex;flex-wrap:wrap;gap:8px}.rail li{border:0}.rail a{background:#f0f7f6;padding:6px 10px;border-radius:8px}}
+    @media(max-width:640px){.wrap{width:min(100% - 22px,1180px)}.hero-inner{padding:38px 0}.panel{border-radius:18px}.columns,.decision-grid,.inline-fields{grid-template-columns:1fr}.tree-canvas{padding:14px 9px}.tree-canvas ul{padding-left:17px}.tree-canvas li::before{left:-17px;width:15px}.btn{width:100%}.buttons .btn{flex:1 1 160px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+    @media print{body>*:not(.print-report){display:none!important}.print-report{display:block!important;white-space:pre-wrap;font:11pt/1.5 Consolas,monospace;overflow-wrap:anywhere;color:#111;margin:20mm}body{background:white}}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">⑂</span> LAB INFORMATIKA <span class="small">/ IX</span></div>
+      <a href="#hasil">Unduh hasil tugas ↓</a>
+    </div>
+  </div>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Proyek mini mandiri · Pertemuan 1–3</div>
+        <h1>Rancang pohon data.<br><span>Buktikan jalurnya.</span></h1>
+        <p>Buat struktur folder milikmu sendiri, telusuri cabang dengan tepat, lalu pecahkan masalah menggunakan aturan keputusan.</p>
+        <div class="hero-chips"><span>Informatika Kelas IX</span><span>± 70–80 menit</span><span>Individu</span><span>Bisa tanpa internet</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-nodes"><div class="art-node">TUGAS</div><div class="art-lines"></div><div class="art-branch"><div class="art-node">IPA</div><div class="art-node">BAHASA</div></div><div class="art-lines"></div><div class="art-branch"><div class="art-node small">📄</div><div class="art-node small">📄</div><div class="art-node small">📄</div></div></div>
+        <p class="art-caption">Satu akar · beberapa cabang · jalur yang dapat dibuktikan</p>
+      </div>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <aside class="rail" aria-label="Navigasi tugas">
+      <h2>Perjalanan belajarmu</h2>
+      <strong id="progress-text">0 dari 6 tahap</strong>
+      <div class="progress-track" role="progressbar" aria-label="Tahap yang terpenuhi" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar"><div id="progress-fill"></div></div>
+      <ol>
+        <li><a href="#ingat">01 · Ingat kembali</a></li>
+        <li><a href="#rancang">02 · Rancang tree</a></li>
+        <li><a href="#labirin">03 · Telusuri labirin</a></li>
+        <li><a href="#keputusan">04 · Uji aturan keputusan</a></li>
+        <li><a href="#kuis">05 · Kuis campuran</a></li>
+        <li><a href="#hasil">06 · Refleksi & kirim</a></li>
+      </ol>
+      <p class="save-status" id="save-status" role="status">Mempersiapkan lembar kerja…</p>
+    </aside>
+    <main class="flow" id="main">
+      <section class="panel" aria-labelledby="petunjuk-title">
+        <span class="stage">Sebelum mulai</span>
+        <h2 id="petunjuk-title">Ini adalah tugas buatanmu sendiri.</h2>
+        <p>Kerjakan secara mandiri. Semua tombol dan jawaban berada di halaman ini. Kamu boleh menggunakan materi pertemuan 1–3 setelah lebih dulu mencoba mengingat atau menyelesaikan tantangan.</p>
+        <div class="field input-short"><label for="student-code">Kode siswa / nama panggilan (opsional)</label><input id="student-code" data-save type="text" maxlength="35" placeholder="Contoh: IX-A-07" autocomplete="off"></div>
+        <div class="callout"><strong>Yang perlu dikumpulkan</strong><br>Berkas <strong>.txt</strong> yang diunduh di bagian akhir. Isinya mencatat struktur folder, jalur yang kamu telusuri, keputusan, kuis, dan refleksi. Jika perangkat bersama, unduh sebelum berganti pengguna.</div>
+      </section>
+
+      <section class="panel" id="ingat" aria-labelledby="ingat-title">
+        <span class="stage">Tahap 01 · 7 menit · Latihan mengingat</span>
+        <h2 id="ingat-title">Apa yang masih kamu ingat?</h2>
+        <p>Tutup catatan selama dua menit. Jawab tiga pertanyaan berikut dengan kalimatmu sendiri sebelum memeriksa pembahasan.</p>
+        <div class="field"><label for="recall-root">1. Apa perbedaan simpul akar (root) dan simpul daun (leaf)?</label><textarea id="recall-root" data-save placeholder="Tulis dari ingatan…"></textarea></div>
+        <div class="field"><label for="recall-parent">2. Apa yang dimaksud hubungan parent–child langsung?</label><textarea id="recall-parent" data-save placeholder="Berikan satu contoh…"></textarea></div>
+        <div class="field"><label for="recall-path">3. Mengapa jalur pencarian tidak boleh melompati simpul yang tidak terhubung?</label><textarea id="recall-path" data-save placeholder="Jelaskan alasannya…"></textarea></div>
+        <div class="buttons"><button class="btn primary" id="recall-check" type="button">Cek ingatan saya</button></div>
+        <div class="feedback" id="recall-feedback" role="status" hidden></div>
+      </section>
+
+      <section class="panel" id="rancang" aria-labelledby="rancang-title">
+        <span class="stage">Tahap 02 · 22 menit · Pertemuan 1 & 2</span>
+        <h2 id="rancang-title">Bangun pohon foldermu sendiri</h2>
+        <p>Buat pohon yang masuk akal untuk menyimpan tugas sekolah. Pilih suatu <strong>folder induk</strong>, masukkan nama, lalu tambahkan anak. Kamu bebas menentukan nama kategori dan berkas.</p>
+        <div class="steps"><span>Minimal 2 kategori di bawah akar</span><span>Minimal 3 berkas</span><span>Minimal 3 tingkat</span><span>Semua berkas dalam kategori</span></div>
+        <div class="columns">
+          <div class="subcard">
+            <h3>🌳 Pohon buatanmu</h3>
+            <p class="small muted">Klik simpul untuk melihat peran dan memilih tempat menambah anak.</p>
+            <div id="tree-canvas" class="tree-canvas" aria-label="Diagram pohon folder yang bisa dipilih"></div>
+            <div class="selected-card" id="selected-info" aria-live="polite"></div>
+          </div>
+          <div class="subcard">
+            <h3>✍️ Alat pembuat pohon</h3>
+            <p class="muted small" id="parent-description">Induk terpilih: TUGAS SEKOLAH</p>
+            <div class="field"><label for="node-type">Jenis anak baru</label><select id="node-type"><option value="folder">📁 Folder / kategori</option><option value="file">📄 Berkas / dokumen</option></select></div>
+            <div class="field"><label for="node-name">Nama anak baru</label><input id="node-name" maxlength="35" type="text" placeholder="Contoh: IPA atau Laporan Energi.pdf"></div>
+            <div class="buttons"><button class="btn primary" id="add-node" type="button">+ Tambah ke induk terpilih</button></div>
+            <hr style="border:0;border-top:1px solid #dbe6e8;margin:23px 0">
+            <label for="rename-node">Ubah nama simpul terpilih</label>
+            <input id="rename-node" type="text" maxlength="35">
+            <div class="buttons"><button class="btn" id="rename-button" type="button">Simpan nama</button><button class="btn danger" id="delete-node" type="button">Hapus cabang</button></div>
+            <p class="small muted">Menghapus folder juga menghapus semua anak di dalamnya.</p>
+            <div class="feedback" role="status" id="builder-message">Mulai dari akar, lalu buat kategori pertama.</div>
+          </div>
+        </div>
+        <div class="field"><label for="tree-reason">Mengapa kamu memilih pembagian folder seperti itu?</label><textarea id="tree-reason" data-save placeholder="Contoh alasan: Folder dipisah menurut mata pelajaran agar…"></textarea></div>
+        <div class="buttons"><button class="btn primary" type="button" id="builder-check">Periksa struktur saya</button></div>
+        <div id="builder-feedback" class="feedback" role="status">Kriteriamu akan diperiksa setelah pohon selesai dibuat.</div>
+        <div class="subcard" style="margin-top:20px">
+          <h3>🔎 Tantangan jalur menuju berkas</h3>
+          <p class="small muted">Pilih salah satu berkas dari pohonmu. Tanpa melihat diagram, ketik setiap simpul yang harus dilewati dari akar. Pisahkan dengan tanda <strong>→</strong> atau <strong>&gt;</strong>.</p>
+          <div class="field"><label for="target-file">Berkas tujuan</label><select id="target-file"><option value="">Buat berkas terlebih dahulu</option></select></div>
+          <div class="field"><label for="route-input">Jalur dari akar ke berkas tujuan</label><input id="route-input" data-save type="text" placeholder="Akar → Kategori → Berkas"></div>
+          <div class="buttons"><button id="route-check" type="button" class="btn primary">Periksa jalur saya</button></div>
+          <div class="feedback" role="status" id="route-feedback">Jalur harus mengikuti hubungan parent–child yang benar.</div>
+        </div>
+      </section>
+
+      <section class="panel" id="labirin" aria-labelledby="labirin-title">
+        <span class="stage">Tahap 03 · 14 menit · Pertemuan 3</span>
+        <h2 id="labirin-title">Misi labirin air</h2>
+        <p>Ruang <strong>A</strong> penuh pada jam ke-0. Setiap ruang anak penuh <strong>1 jam setelah induknya penuh</strong>. Air dapat mengisi cabang berbeda secara bersamaan. Temukan jalur dan waktunya.</p>
+        <div class="inline-fields">
+          <div class="field"><label for="lab-target">Ruang yang dicari</label><select id="lab-target"><option value="I">Ruang I</option><option value="F">Ruang F</option></select></div>
+          <div class="field"><label for="lab-prediction">Prediksi waktu penuh (jam ke-)</label><input id="lab-prediction" type="number" min="0" max="8" placeholder="Tulis prediksimu"></div>
+        </div>
+        <div class="lab-diagram">
+          <svg viewBox="0 0 680 426" role="group" aria-label="Diagram hubungan A ke B C D; B ke E F; C ke G; D ke H; H ke I">
+            <path class="edge" d="M340 54 130 155 M340 54 340 155 M340 54 550 155 M130 155 60 266 M130 155 195 266 M340 155 340 266 M550 155 550 266 M550 266 550 373"/>
+            <g class="room" data-room="A" role="button" tabindex="0" aria-label="Pilih ruang A" transform="translate(340 54)"><circle r="29"/><text>A</text></g>
+            <g class="room" data-room="B" role="button" tabindex="0" aria-label="Pilih ruang B" transform="translate(130 155)"><circle r="29"/><text>B</text></g>
+            <g class="room" data-room="C" role="button" tabindex="0" aria-label="Pilih ruang C" transform="translate(340 155)"><circle r="29"/><text>C</text></g>
+            <g class="room" data-room="D" role="button" tabindex="0" aria-label="Pilih ruang D" transform="translate(550 155)"><circle r="29"/><text>D</text></g>
+            <g class="room" data-room="E" role="button" tabindex="0" aria-label="Pilih ruang E" transform="translate(60 266)"><circle r="29"/><text>E</text></g>
+            <g class="room" data-room="F" role="button" tabindex="0" aria-label="Pilih ruang F" transform="translate(195 266)"><circle r="29"/><text>F</text></g>
+            <g class="room" data-room="G" role="button" tabindex="0" aria-label="Pilih ruang G" transform="translate(340 266)"><circle r="29"/><text>G</text></g>
+            <g class="room" data-room="H" role="button" tabindex="0" aria-label="Pilih ruang H" transform="translate(550 266)"><circle r="29"/><text>H</text></g>
+            <g class="room" data-room="I" role="button" tabindex="0" aria-label="Pilih ruang I" transform="translate(550 373)"><circle r="29"/><text>I</text></g>
+          </svg>
+        </div>
+        <p><strong>Jejak yang kamu pilih</strong></p>
+        <ol class="trace" id="lab-trace" aria-label="Jejak ruang"></ol>
+        <div id="lab-status" class="feedback" role="status">Isi prediksi, klik A, lalu pilih anak yang terhubung sampai ke tujuan.</div>
+        <div class="buttons"><button class="btn" id="lab-reset" type="button">Ulang jalur ini</button><button class="btn primary" id="lab-verify" type="button">Periksa jalur & prediksi</button></div>
+        <div id="lab-summary" class="feedback" role="status">Selesaikan kedua target, ruang I dan ruang F.</div>
+        <div class="field"><label for="lab-hours">Ruang apa saja yang penuh pada jam ke-1 dan ke-2?</label><textarea id="lab-hours" data-save placeholder="Jam 1: …&#10;Jam 2: …"></textarea></div>
+        <div class="field"><label for="lab-reason">Mengapa semua ruang bisa penuh sebelum 8 jam berlalu?</label><textarea id="lab-reason" data-save placeholder="Jelaskan berdasarkan cabang yang terisi bersamaan…"></textarea></div>
+      </section>
+
+      <section class="panel" id="keputusan" aria-labelledby="keputusan-title">
+        <span class="stage">Tahap 04 · 13 menit · Pertemuan 3</span>
+        <h2 id="keputusan-title">Buat dan uji kasus keputusanmu</h2>
+        <p>Rancang data seorang siswa yang ingin bermain. Untuk setiap pertanyaan, isi <strong>ya</strong>, <strong>tidak</strong>, atau <strong>belum diketahui</strong>. Lalu telusuri jawaban sesuai data yang kamu buat.</p>
+        <div class="callout small"><strong>Aturan model</strong> — Jika hari libur, cek cuaca. Jika bukan hari libur, cek waktu istirahat dahulu. Jika cuaca cerah, cek PR. Jika PR selesai, cek izin orang tua. Jawaban “tidak” pada waktu istirahat, cuaca, PR, atau izin menghentikan penelusuran dengan keputusan “tidak boleh”. Jawaban yang belum diketahui berarti perlu mencari informasi.</div>
+        <div class="decision-grid">
+          <div class="field"><label for="fact-holiday">Apakah hari libur?</label><select class="fact" id="fact-holiday"><option value="ya">Ya</option><option value="tidak">Tidak</option><option value="unknown">Belum diketahui</option></select></div>
+          <div class="field"><label for="fact-break">Apakah sedang waktu istirahat?</label><select class="fact" id="fact-break"><option value="ya">Ya</option><option value="tidak">Tidak</option><option value="unknown">Belum diketahui</option></select></div>
+          <div class="field"><label for="fact-sunny">Apakah cuaca cerah?</label><select class="fact" id="fact-sunny"><option value="ya">Ya</option><option value="tidak">Tidak</option><option value="unknown">Belum diketahui</option></select></div>
+          <div class="field"><label for="fact-homework">Apakah PR sudah selesai?</label><select class="fact" id="fact-homework"><option value="ya">Ya</option><option value="tidak">Tidak</option><option value="unknown">Belum diketahui</option></select></div>
+          <div class="field"><label for="fact-permission">Apakah sudah mendapat izin?</label><select class="fact" id="fact-permission"><option value="ya">Ya</option><option value="tidak">Tidak</option><option value="unknown">Belum diketahui</option></select></div>
+        </div>
+        <div class="buttons"><button id="decision-start" type="button" class="btn primary">Mulai telusuri kasus</button></div>
+        <div class="question-box">
+          <strong id="decision-question">Mulai dengan mengisi fakta kasusmu.</strong>
+          <div class="buttons"><button id="answer-yes" type="button" class="btn" disabled>Ikuti cabang Ya</button><button id="answer-no" type="button" class="btn" disabled>Ikuti cabang Tidak</button></div>
+          <div class="small muted">Pilih cabang yang sesuai dengan fakta pada formulir.</div>
+        </div>
+        <p><strong>Jejak keputusan</strong></p>
+        <ol class="trace" id="decision-trace"></ol>
+        <div class="feedback" id="decision-message" role="status">Buat satu kasus dengan data lengkap dan satu kasus yang masih membutuhkan informasi.</div>
+        <p class="small muted" id="decision-count">Kasus selesai: 0. Kamu perlu menguji dua jenis hasil.</p>
+        <div class="field"><label for="decision-reason">Apa yang harus dilakukan ketika fakta untuk cabang berikutnya belum diketahui? Mengapa?</label><textarea id="decision-reason" data-save placeholder="Jelaskan mengapa kita tidak boleh menebak keputusan…"></textarea></div>
+      </section>
+
+      <section class="panel" id="kuis" aria-labelledby="kuis-title">
+        <span class="stage">Tahap 05 · 10 menit · Latihan campuran</span>
+        <h2 id="kuis-title">Uji pemahaman tanpa catatan</h2>
+        <p>Delapan soal dicampur. Dua soal mengingat konsep pertemuan 1–2, enam soal menguji penerapan penelusuran. Pembahasan baru muncul setelah semua jawaban dicoba.</p>
+        <div class="field input-short"><label for="quiz-estimate">Prediksi jumlah jawaban benar (0–8)</label><input id="quiz-estimate" data-save type="number" min="0" max="8" placeholder="Tulis sebelum cek"></div>
+        <div id="quiz-list"></div>
+        <div class="buttons"><button id="quiz-check" type="button" class="btn primary">Periksa 8 jawaban</button></div>
+        <div id="quiz-summary" class="feedback" role="status">Jawab semuanya terlebih dahulu.</div>
+      </section>
+
+      <section class="panel" id="hasil" aria-labelledby="hasil-title">
+        <span class="stage">Tahap 06 · 10 menit · Refleksi & hasil</span>
+        <h2 id="hasil-title">Tunjukkan bukti, lalu kumpulkan</h2>
+        <p>Pilih status yang paling sesuai dengan kemampuanmu <strong>setelah melihat hasil usaha</strong>.</p>
+        <div class="traffic" role="group" aria-label="Pilih refleksi">
+          <button type="button" class="btn" data-color="Hijau" aria-pressed="false">🟢 Hijau · Bisa menjelaskan</button>
+          <button type="button" class="btn" data-color="Kuning" aria-pressed="false">🟡 Kuning · Perlu latihan</button>
+          <button type="button" class="btn" data-color="Merah" aria-pressed="false">🔴 Merah · Perlu bantuan</button>
+        </div>
+        <div class="field"><label for="reflection-evidence">Bukti dari pekerjaanmu yang mendukung pilihan warna</label><textarea id="reflection-evidence" data-save placeholder="Contoh: Saya bisa membuat dua cabang, tetapi masih salah menentukan waktu ruang I…"></textarea></div>
+        <div class="field"><label for="next-step">Satu tindakan belajar yang akan kamu lakukan berikutnya</label><textarea id="next-step" data-save placeholder="Contoh: Besok saya akan mengulang penelusuran jalur A → D → H → I tanpa melihat gambar…"></textarea></div>
+        <h3>🚪 Tiket keluar</h3>
+        <div class="field"><label for="exit-1">1. Bagaimana kamu mengetahui sebuah simpul adalah leaf?</label><input type="text" id="exit-1" data-save></div>
+        <div class="field"><label for="exit-2">2. Bagaimana menghitung waktu menuju ruang tertentu dalam labirin air?</label><input type="text" id="exit-2" data-save></div>
+        <div class="field"><label for="exit-3">3. Bagaimana sikap yang tepat bila fakta pada pohon keputusan belum lengkap?</label><input type="text" id="exit-3" data-save></div>
+        <div class="footer-tools">
+          <h3>📦 Simpan hasil kerjamu</h3>
+          <p>Semua jawaban diproses di perangkat ini. Unduh berkas teks untuk dikumpulkan kepada guru melalui cara yang ditentukan sekolah.</p>
+          <div class="buttons"><button class="btn primary" id="download-work" type="button">⬇ Unduh jawaban .txt</button><button class="btn" type="button" id="print-work">Cetak laporan</button><button class="btn danger" type="button" id="reset-all">Mulai dari awal</button></div>
+          <p class="small" id="export-status" role="status">Simpan hasil sebelum menutup halaman, terutama jika menggunakan perangkat bersama.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <pre id="print-report" class="print-report" aria-hidden="true"></pre>
+  <script>
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const KEY = "spekat_ix_tugas_tree_p1_p3_v1";
+    const childMap = {A:["B","C","D"],B:["E","F"],C:["G"],D:["H"],H:["I"],E:[],F:[],G:[],I:[]};
+    const questions = [
+      {q:"Simpul A adalah akar dan B anaknya. Apa hubungan langsung A terhadap B?",choices:["Daun","Induk (parent)","Saudara"],correct:1,why:"Parent adalah induk yang terhubung langsung dengan child."},
+      {q:"Sebuah folder masih kosong dan tidak memiliki anak. Perannya adalah…",choices:["Leaf (daun)","Root (akar) pada semua tree","Tidak dapat disebut simpul"],correct:0,why:"Leaf ditentukan oleh ketiadaan anak, termasuk folder kosong."},
+      {q:"Pada diagram labirin, jalur yang sah dari A menuju I adalah…",choices:["A → B → H → I","A → D → H → I","A → C → I"],correct:1,why:"H adalah anak D dan I adalah anak H. Semua perpindahan mengikuti ruas."},
+      {q:"Jika A sudah penuh pada jam 0, ruang F penuh pada jam…",choices:["1","2","5"],correct:1,why:"Jalur A → B → F terdiri dari dua hubungan, sehingga F penuh pada jam ke-2."},
+      {q:"Ruang yang terisi bersamaan pada jam ke-1 adalah…",choices:["B, C, D","E, F, G, H","B saja"],correct:0,why:"B, C, dan D sama-sama anak A, jadi ketiganya penuh pada jam ke-1."},
+      {q:"Jika bukan hari libur dan bukan waktu istirahat, keputusan sesuai aturan adalah…",choices:["Langsung boleh bermain","Tidak boleh bermain","Tetap harus memeriksa PR"],correct:1,why:"Cabang bukan hari libur diteruskan ke waktu istirahat. Jika tidak, berhenti dengan keputusan tidak boleh."},
+      {q:"Hari libur, cuaca cerah, PR selesai, tetapi izin orang tua tidak ada. Hasilnya…",choices:["Boleh bermain","Belum tentu","Tidak boleh bermain"],correct:2,why:"Setiap kondisi yang relevan harus terpenuhi. Izin tidak menghasilkan keputusan tidak boleh."},
+      {q:"Semua kondisi relevan terpenuhi, tetapi izin orang tua belum diketahui. Yang tepat adalah…",choices:["Anggap sudah izin","Cari informasi izin dahulu","Putuskan tidak boleh tanpa melihat fakta"],correct:1,why:"Belum diketahui berbeda dari tidak. Keputusan ditunda sampai informasi izin tersedia."}
+    ];
+    const defaults = () => ({
+      nodes:[{id:1,parent:null,type:"folder",name:"TUGAS SEKOLAH"}],
+      nextId:2,selected:1,routeTarget:"",routeSolved:false,
+      labTarget:"I",labTrail:[],labRecords:{},labPrediction:"",
+      decisionCurrent:null,decisionTrail:[],decisionRecords:[],
+      quizAnswers:{},quizChecked:false,reflection:"",fields:{}
+    });
+    let state = defaults();
+    let canStore = true;
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (saved && Array.isArray(saved.nodes) && saved.nodes.some(n => n.id === 1 && n.parent === null)) {
+        state = Object.assign(defaults(),saved);
+      }
+    } catch (error) { canStore = false; }
+    const htmlFields = [...document.querySelectorAll("[data-save]")];
+    for (const field of htmlFields) {
+      if (Object.prototype.hasOwnProperty.call(state.fields,field.id)) field.value = state.fields[field.id];
+      field.addEventListener("input", save);
+    }
+    function save() {
+      for (const field of htmlFields) state.fields[field.id] = field.value;
+      try {
+        localStorage.setItem(KEY,JSON.stringify(state));
+        $("save-status").textContent = "● Jawaban otomatis tersimpan di peramban ini.";
+      } catch (error) {
+        canStore = false;
+        $("save-status").textContent = "Penyimpanan otomatis tidak tersedia. Unduh hasil sebelum menutup.";
+      }
+      refreshProgress();
+    }
+    function feedback(id,message,kind="") {
+      const target = $(id);
+      target.textContent = message;
+      target.className = "feedback" + (kind ? " " + kind : "");
+      target.hidden = false;
+    }
+    function pathNodes(node) {
+      const path=[],visited=new Set();
+      while (node && !visited.has(node.id)) {
+        visited.add(node.id);path.unshift(node);node=state.nodes.find(n => n.id === node.parent);
+      }
+      return path;
+    }
+    function descendants(id) {
+      const direct = state.nodes.filter(n => n.parent === id);
+      return direct.flatMap(n => [n,...descendants(n.id)]);
+    }
+    function selectedNode() {
+      return state.nodes.find(n => n.id === state.selected) || state.nodes[0];
+    }
+    function treeStats() {
+      const categories = state.nodes.filter(n => n.parent === 1 && n.type === "folder").length;
+      const files = state.nodes.filter(n => n.type === "file");
+      const deepest = Math.max(...state.nodes.map(n => pathNodes(n).length));
+      const placed = files.every(n => n.parent !== 1 && state.nodes.find(p => p.id === n.parent)?.type === "folder");
+      return {categories,files:files.length,deepest,placed,complete:categories >= 2 && files.length >= 3 && deepest >= 3 && placed};
+    }
+    function createTreeItem(node) {
+      const li = document.createElement("li"),b=document.createElement("button");
+      b.type="button";b.className="node-btn";b.setAttribute("aria-pressed",String(node.id===state.selected));
+      b.textContent=(node.type==="folder"?"📁 ":"📄 ")+node.name;
+      b.addEventListener("click",()=>{state.selected=node.id;renderTree();save();});
+      li.appendChild(b);
+      const children=state.nodes.filter(n => n.parent===node.id);
+      if (children.length) {
+        const ul=document.createElement("ul");
+        children.forEach(child=>ul.appendChild(createTreeItem(child)));
+        li.appendChild(ul);
+      }
+      return li;
+    }
+    function renderTree() {
+      if (!state.nodes.some(n => n.id===state.selected)) state.selected=1;
+      const root=state.nodes.find(n => n.id===1);
+      $("tree-canvas").replaceChildren();
+      const ul=document.createElement("ul");ul.appendChild(createTreeItem(root));$("tree-canvas").appendChild(ul);
+      const node=selectedNode(),path=pathNodes(node),children=state.nodes.filter(n => n.parent===node.id);
+      const role=node.parent===null?"Akar / root":children.length?"Parent sekaligus child":"Leaf / daun";
+      $("selected-info").textContent="Terpilih: "+node.name+" | Peran: "+role+" | Jalur: "+path.map(n=>n.name).join(" → ");
+      $("parent-description").textContent=node.type==="file"?"Berkas tidak dapat mempunyai anak. Pilih folder lain.":"Anak baru akan diletakkan di dalam: "+node.name;
+      $("add-node").disabled=node.type==="file"||state.nodes.length>=30;
+      $("delete-node").disabled=node.id===1;
+      $("rename-node").value=node.name;
+      const current=state.routeTarget;
+      const files=state.nodes.filter(n=>n.type==="file");
+      const select=$("target-file");select.replaceChildren();
+      const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent=files.length?"Pilih berkas":"Buat berkas terlebih dahulu";select.appendChild(placeholder);
+      for (const file of files) {
+        const option=document.createElement("option");option.value=String(file.id);
+        option.textContent=pathNodes(file).map(n=>n.name).join(" → ");
+        select.appendChild(option);
+      }
+      if (files.some(n=>String(n.id)===String(current))) select.value=String(current);
+      else {state.routeTarget="";state.routeSolved=false;}
+      refreshProgress();
+    }
+    function invalidateTreeProof() {
+      state.routeSolved=false;
+      feedback("route-feedback","Pohon berubah. Pilih berkas dan uji lagi jalurnya.");
+      feedback("builder-feedback","Struktur telah berubah. Tekan Periksa struktur saya setelah selesai.");
+    }
+    $("add-node").addEventListener("click",()=>{
+      const parent=selectedNode(),name=$("node-name").value.trim().replace(/\s+/g," ");
+      const type=$("node-type").value;
+      if (parent.type!=="folder") return feedback("builder-message","Pilih sebuah folder terlebih dahulu.","error");
+      if (!name) return feedback("builder-message","Masukkan nama folder atau berkas.","error");
+      if (state.nodes.length>=30) return feedback("builder-message","Batas 30 simpul tercapai. Rapikan pohon sebelum menambah.","warn");
+      if (state.nodes.some(n=>n.parent===parent.id && n.name.toLocaleLowerCase("id")===name.toLocaleLowerCase("id"))) return feedback("builder-message","Nama ini sudah ada di dalam folder terpilih. Gunakan nama yang berbeda.","error");
+      const id=state.nextId++;
+      state.nodes.push({id,parent:parent.id,type,name});
+      state.selected=id;$("node-name").value="";
+      invalidateTreeProof();renderTree();save();
+      feedback("builder-message",name+" ditambahkan. Pilih folder untuk membuat cabang berikutnya.","good");
+      $("node-name").focus();
+    });
+    $("rename-button").addEventListener("click",()=>{
+      const node=selectedNode(),name=$("rename-node").value.trim().replace(/\s+/g," ");
+      if (!name) return feedback("builder-message","Nama simpul tidak boleh kosong.","error");
+      if (state.nodes.some(n=>n.id!==node.id && n.parent===node.parent && n.name.toLocaleLowerCase("id")===name.toLocaleLowerCase("id"))) return feedback("builder-message","Ada simpul lain dengan nama sama pada induk ini.","error");
+      node.name=name;invalidateTreeProof();renderTree();save();
+      feedback("builder-message","Nama berhasil diubah.","good");
+    });
+    $("delete-node").addEventListener("click",()=>{
+      const node=selectedNode();
+      if (node.id===1) return;
+      const ids=[node.id,...descendants(node.id).map(n=>n.id)];
+      if (!window.confirm("Hapus "+node.name+" beserta "+(ids.length-1)+" anak turunannya?")) return;
+      state.nodes=state.nodes.filter(n=>!ids.includes(n.id));state.selected=node.parent;
+      invalidateTreeProof();renderTree();save();
+      feedback("builder-message","Cabang dihapus. Kamu bisa membuat ulang.","good");
+    });
+    $("builder-check").addEventListener("click",()=>{
+      const t=treeStats(),checks=[
+        [t.categories>=2,"Kategori di bawah akar: "+t.categories+" / 2"],
+        [t.files>=3,"Berkas dibuat: "+t.files+" / 3"],
+        [t.deepest>=3,"Kedalaman tingkat: "+t.deepest+" / 3"],
+        [t.placed,"Semua berkas berada di bawah kategori"]
+      ];
+      const reason=$("tree-reason").value.trim();
+      feedback("builder-feedback",checks.map(c=>(c[0]?"✓ ":"○ ")+c[1]).join("\n")+"\n"+(reason?"Alasan pengelompokan sudah ditulis dan akan dinilai guru.":"Tambahkan alasan pengelompokan dengan kalimatmu sendiri."),t.complete&&reason?"good":"warn");
+      save();
+    });
+    $("target-file").addEventListener("change",()=>{
+      state.routeTarget=$("target-file").value;state.routeSolved=false;
+      $("route-input").value="";feedback("route-feedback","Tulis jalur dari ingatan, lalu periksa.");
+      save();
+    });
+    function normalizePath(value) {
+      return value.split(/\s*(?:→|>|->|⇒)\s*/).map(s=>s.trim().replace(/\s+/g," ").toLocaleLowerCase("id")).filter(Boolean);
+    }
+    $("route-check").addEventListener("click",()=>{
+      const node=state.nodes.find(n=>String(n.id)===String(state.routeTarget));
+      if (!node) return feedback("route-feedback","Pilih berkas tujuan terlebih dahulu.","error");
+      const actual=pathNodes(node).map(n=>n.name),guess=normalizePath($("route-input").value);
+      if (!guess.length) return feedback("route-feedback","Tulis dahulu perkiraan jalurmu.","warn");
+      state.routeSolved=guess.length===actual.length&&guess.every((part,i)=>part===actual[i].toLocaleLowerCase("id"));
+      feedback("route-feedback",(state.routeSolved?"✓ Tepat. ":"Perlu diperbaiki. ")+"Jalur sesuai hubungan parent–child adalah: "+actual.join(" → ")+". "+(state.routeSolved?"Kamu berhasil membuktikan lokasi berkas.":"Periksa apakah ada simpul yang terlewat atau nama yang belum sama."),state.routeSolved?"good":"warn");
+      save();
+    });
+
+    $("recall-check").addEventListener("click",()=>{
+      if (["recall-root","recall-parent","recall-path"].some(id=>!$(id).value.trim())) return feedback("recall-feedback","Isi ketiga jawaban dari ingatan terlebih dahulu.","warn");
+      feedback("recall-feedback","Pembahasan untuk cek diri:\n1. Root tidak memiliki parent. Leaf tidak memiliki child; sebuah root tunggal juga bisa menjadi leaf.\n2. Parent dan child dihubungkan oleh satu ruas langsung, misalnya IPA → Laporan Energi.pdf.\n3. Jalur harus mengikuti ruas yang ada. Simpul yang tampak berdekatan belum tentu terhubung.\nBandingkan dengan jawabanmu dan perbaiki bila perlu.","good");
+      save();
+    });
+
+    function renderLab() {
+      $("lab-target").value=state.labTarget;
+      $("lab-prediction").value=state.labPrediction;
+      $("lab-trace").replaceChildren();
+      for (const room of state.labTrail) {
+        const li=document.createElement("li");li.textContent=room;$("lab-trace").appendChild(li);
+      }
+      document.querySelectorAll(".room").forEach(el=>{
+        const room=el.dataset.room;
+        el.classList.toggle("visited",state.labTrail.includes(room));
+        el.classList.toggle("current",room===state.labTrail[state.labTrail.length-1]);
+      });
+      $("lab-verify").disabled=state.labTrail.at(-1)!==state.labTarget;
+      const records=Object.keys(state.labRecords);
+      feedback("lab-summary","Target yang sudah terbukti: "+(records.length?records.join(", "):"belum ada")+". "+(records.length===2?"Keduanya berhasil diperiksa.":"Selesaikan target I dan F agar terlihat perbedaan waktu."),records.length===2?"good":"");
+    }
+    function resetLab() {
+      state.labTrail=[];state.labPrediction="";
+      feedback("lab-status","Mulai lagi dari A. Perhatikan jalur menuju "+state.labTarget+".");
+      renderLab();save();
+    }
+    $("lab-target").addEventListener("change",()=>{state.labTarget=$("lab-target").value;resetLab();});
+    $("lab-reset").addEventListener("click",resetLab);
+    $("lab-prediction").addEventListener("input",()=>{state.labPrediction=$("lab-prediction").value;save();});
+    function chooseRoom(room) {
+      if (state.labTrail.at(-1)===state.labTarget) return feedback("lab-status","Kamu sudah mencapai tujuan. Tekan Periksa jalur & prediksi, atau Ulang jalur ini.","warn");
+      if (state.labPrediction===""||!Number.isInteger(Number(state.labPrediction))) return feedback("lab-status","Isi dulu prediksi waktunya sebelum memilih simpul.","warn");
+      const previous=state.labTrail.at(-1);
+      if ((!previous && room!=="A") || (previous && !childMap[previous].includes(room))) return feedback("lab-status","Langkah belum sah. Mulai dari A dan bergerak hanya ke anak yang dihubungkan oleh ruas.","error");
+      state.labTrail.push(room);
+      feedback("lab-status",room===state.labTarget?"Tujuan "+room+" tercapai. Sekarang periksa prediksi waktumu.":"Kamu sampai di "+room+". Pilih salah satu anaknya yang menuju tujuan.","good");
+      renderLab();save();
+    }
+    document.querySelectorAll(".room").forEach(el=>{
+      el.addEventListener("click",()=>chooseRoom(el.dataset.room));
+      el.addEventListener("keydown",event=>{
+        if (event.key==="Enter"||event.key===" ") {event.preventDefault();chooseRoom(el.dataset.room);}
+      });
+    });
+    $("lab-verify").addEventListener("click",()=>{
+      const target=state.labTarget;
+      if (state.labTrail.at(-1)!==target) return feedback("lab-status","Telusuri sampai simpul tujuan dahulu.","warn");
+      const hours=state.labTrail.length-1;
+      if (Number(state.labPrediction)!==hours) {
+        return feedback("lab-status","Jalur "+state.labTrail.join(" → ")+" sudah benar. Hitung jumlah ruasnya. Dari A pada jam ke-0, setiap ruas menambah satu jam. Perbaiki prediksi dan tekan Periksa lagi.","warn");
+      }
+      state.labRecords[target]={path:[...state.labTrail],hours,prediction:Number(state.labPrediction)};
+      feedback("lab-status","✓ Tepat. "+state.labTrail.join(" → ")+" mempunyai "+hours+" ruas, jadi "+target+" penuh pada jam ke-"+hours+". Cabang lain dapat terisi bersamaan.","good");
+      renderLab();save();
+    });
+
+    const decisionSpec={
+      holiday:{label:"Apakah hari libur?",yes:"sunny",no:"break"},
+      break:{label:"Apakah sekarang waktu istirahat?",yes:"sunny",no:"deny"},
+      sunny:{label:"Apakah cuaca cerah?",yes:"homework",no:"deny"},
+      homework:{label:"Apakah PR sudah selesai?",yes:"permission",no:"deny"},
+      permission:{label:"Apakah sudah mendapat izin orang tua?",yes:"allow",no:"deny"}
+    };
+    function facts() {
+      return Object.fromEntries(Object.keys(decisionSpec).map(key=>[key,$("fact-"+key).value]));
+    }
+    function renderDecisionTrail() {
+      $("decision-trace").replaceChildren();
+      state.decisionTrail.forEach(step=>{
+        const li=document.createElement("li");li.textContent=step;$("decision-trace").appendChild(li);
+      });
+      const done=state.decisionRecords;
+      const unknown=done.some(r=>r.outcome==="unknown"),complete=done.some(r=>r.outcome==="allow"||r.outcome==="deny");
+      $("decision-count").textContent="Percobaan tersimpan: "+done.length+". "+(unknown?"✓ Kasus perlu informasi.":"○ Coba satu kasus dengan fakta belum diketahui.")+" "+(complete?"✓ Kasus berkeputusan.":"○ Coba satu kasus yang menghasilkan keputusan.");
+      $("answer-yes").disabled=!state.decisionCurrent;
+      $("answer-no").disabled=!state.decisionCurrent;
+      $("decision-question").textContent=state.decisionCurrent?decisionSpec[state.decisionCurrent].label:"Atur fakta dan tekan Mulai telusuri kasus.";
+    }
+    function finishDecision(outcome,missing="") {
+      const explanation=outcome==="unknown"?"Informasi "+missing+" belum diketahui. Tanya atau cari datanya sebelum membuat kesimpulan.":outcome==="allow"?"Semua kondisi yang dilalui memenuhi syarat. Hasil: boleh bermain.":"Ada kondisi pada jalur yang tidak terpenuhi. Hasil: tidak boleh bermain.";
+      state.decisionRecords.push({facts:facts(),trail:[...state.decisionTrail],outcome,missing});
+      if (state.decisionRecords.length>12) state.decisionRecords.shift();
+      state.decisionCurrent=null;
+      renderDecisionTrail();
+      feedback("decision-message",explanation+" Ubah satu fakta, lalu jalankan kasus berbeda.",outcome==="unknown"?"warn":"good");
+      save();
+    }
+    function displayDecisionQuestion() {
+      if (!state.decisionCurrent) return;
+      const key=state.decisionCurrent;
+      if (facts()[key]==="unknown") {
+        state.decisionTrail.push(decisionSpec[key].label+" → belum diketahui");
+        return finishDecision("unknown",decisionSpec[key].label);
+      }
+      renderDecisionTrail();
+      feedback("decision-message","Baca fakta pada formulir, lalu pilih cabang ya atau tidak untuk pertanyaan ini.");
+      save();
+    }
+    $("decision-start").addEventListener("click",()=>{
+      state.decisionTrail=[];state.decisionCurrent="holiday";
+      displayDecisionQuestion();
+    });
+    for (const value of ["yes","no"]) {
+      $("answer-"+value).addEventListener("click",()=>{
+        const key=state.decisionCurrent;
+        if (!key) return;
+        const expected=value==="yes"?"ya":"tidak";
+        if (facts()[key]!==expected) return feedback("decision-message","Periksa formulirmu. Faktanya "+facts()[key]+", jadi pilih cabang yang sesuai.","error");
+        state.decisionTrail.push(decisionSpec[key].label+" → "+expected);
+        const next=decisionSpec[key][value];
+        if (next==="allow"||next==="deny") return finishDecision(next);
+        state.decisionCurrent=next;displayDecisionQuestion();
+      });
+    }
+    document.querySelectorAll(".fact").forEach(el=>el.addEventListener("change",()=>{
+      state.decisionCurrent=null;state.decisionTrail=[];
+      renderDecisionTrail();
+      feedback("decision-message","Fakta telah diubah. Tekan Mulai telusuri kasus untuk menguji aturan baru.");
+      save();
+    }));
+
+    function renderQuiz() {
+      $("quiz-list").replaceChildren();
+      questions.forEach((item,i)=>{
+        const div=document.createElement("div");div.className="quiz-item";
+        const fieldset=document.createElement("fieldset"),legend=document.createElement("legend");
+        legend.textContent=(i+1)+". "+item.q;fieldset.appendChild(legend);
+        item.choices.forEach((choice,j)=>{
+          const label=document.createElement("label");label.className="quiz-option";
+          const input=document.createElement("input");input.type="radio";input.name="quiz-"+i;input.value=String(j);
+          input.checked=state.quizAnswers[i]===j;
+          const span=document.createElement("span");span.textContent=choice;
+          input.addEventListener("change",()=>{state.quizAnswers[i]=j;state.quizChecked=false;renderQuizFeedback();save();});
+          label.append(input,span);fieldset.appendChild(label);
+        });
+        const result=document.createElement("div");result.id="quiz-feedback-"+i;result.className="quiz-feedback";result.setAttribute("role","status");
+        fieldset.appendChild(result);div.appendChild(fieldset);$("quiz-list").appendChild(div);
+      });
+      renderQuizFeedback();
+    }
+    function quizScore() {return questions.filter((q,i)=>state.quizAnswers[i]===q.correct).length;}
+    function renderQuizFeedback() {
+      questions.forEach((item,i)=>{
+        const target=$("quiz-feedback-"+i);
+        if (!target) return;
+        if (!state.quizChecked) {target.textContent="";return;}
+        const right=state.quizAnswers[i]===item.correct;
+        target.textContent=(right?"✓ Tepat. ":"↻ Periksa lagi. ")+item.why;
+        target.style.color=right?"#166447":"#a05d23";
+      });
+      if (state.quizChecked) {
+        const estimate=$("quiz-estimate").value;
+        feedback("quiz-summary","Skor latihan: "+quizScore()+" / 8. "+(estimate===""?"Kamu belum menulis prediksi skor.":"Prediksimu "+estimate+" benar, hasil sebenarnya "+quizScore()+".")+" Gunakan pembahasan untuk memperbaiki jawaban yang masih keliru.",quizScore()>=6?"good":"warn");
+      } else feedback("quiz-summary","Lengkapi kedelapan soal, lalu tekan Periksa 8 jawaban.");
+    }
+    $("quiz-check").addEventListener("click",()=>{
+      if (questions.some((q,i)=>!Number.isInteger(state.quizAnswers[i]))) return feedback("quiz-summary","Masih ada soal yang kosong. Lengkapi seluruh 8 jawaban dahulu.","warn");
+      if ($("quiz-estimate").value==="") return feedback("quiz-summary","Tulis prediksi jumlah jawaban benar sebelum memeriksa.","warn");
+      state.quizChecked=true;renderQuizFeedback();save();
+    });
+    document.querySelectorAll("[data-color]").forEach(button=>button.addEventListener("click",()=>{
+      state.reflection=button.dataset.color;
+      renderReflection();save();
+    }));
+    function renderReflection() {
+      document.querySelectorAll("[data-color]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.color===state.reflection)));
+    }
+    function refreshProgress() {
+      const filled=id=>Boolean($(id).value.trim());
+      const hasDecisionUnknown=state.decisionRecords.some(r=>r.outcome==="unknown");
+      const hasDecisionEnd=state.decisionRecords.some(r=>r.outcome==="allow"||r.outcome==="deny");
+      const completed=[
+        ["recall-root","recall-parent","recall-path"].every(filled),
+        treeStats().complete&&filled("tree-reason")&&state.routeSolved,
+        Boolean(state.labRecords.I&&state.labRecords.F&&filled("lab-hours")&&filled("lab-reason")),
+        hasDecisionUnknown&&hasDecisionEnd&&filled("decision-reason"),
+        state.quizChecked,
+        Boolean(state.reflection&&filled("reflection-evidence")&&filled("next-step")&&filled("exit-1")&&filled("exit-2")&&filled("exit-3"))
+      ].filter(Boolean).length;
+      $("progress-text").textContent=completed+" dari 6 tahap";
+      $("progress-fill").style.width=(completed/6*100)+"%";
+      $("progress-bar").setAttribute("aria-valuenow",String(completed));
+    }
+    function treeAsText() {
+      const lines=[];
+      function walk(node,depth) {
+        lines.push("  ".repeat(depth)+(node.type==="folder"?"[Folder] ":"[Berkas] ")+node.name);
+        state.nodes.filter(n=>n.parent===node.id).forEach(child=>walk(child,depth+1));
+      }
+      walk(state.nodes.find(n=>n.id===1),0);
+      return lines.join("\n");
+    }
+    function workReport() {
+      const get=id=>$(id).value.trim()||"(belum diisi)";
+      const file=state.nodes.find(n=>String(n.id)===String(state.routeTarget));
+      const labData=Object.entries(state.labRecords).map(([target,r])=>"Ruang "+target+" | "+r.path.join(" → ")+" | jam ke-"+r.hours).join("\n")||"(belum lengkap)";
+      const decisions=state.decisionRecords.map((r,i)=>{
+        const factNames=Object.keys(decisionSpec).map(k=>decisionSpec[k].label+" "+r.facts[k]).join("; ");
+        const outcome=r.outcome==="unknown"?"Perlu informasi":r.outcome==="allow"?"Boleh bermain":"Tidak boleh bermain";
+        return (i+1)+". "+factNames+"\n   Jalur: "+r.trail.join(" | ")+"\n   Hasil: "+outcome+(r.missing?" ("+r.missing+")":"");
+      }).join("\n")||"(belum diuji)";
+      const quizAnswers=questions.map((q,i)=>(i+1)+". "+q.q+"\n   Jawaban: "+(Number.isInteger(state.quizAnswers[i])?q.choices[state.quizAnswers[i]]:"(kosong)")).join("\n");
+      return [
+        "TUGAS MANDIRI INFORMATIKA KELAS IX · PERTEMUAN 1–3",
+        "Kode siswa: "+get("student-code"),
+        "Tanggal unduh: "+new Date().toLocaleDateString("id-ID"),
+        "",
+        "1. INGAT KEMBALI",
+        "Akar dan daun: "+get("recall-root"),
+        "Parent dan child: "+get("recall-parent"),
+        "Alasan mengikuti ruas: "+get("recall-path"),
+        "",
+        "2. POHON FOLDER BUATAN SENDIRI",
+        treeAsText(),
+        "Alasan pengelompokan: "+get("tree-reason"),
+        "Berkas yang ditelusuri: "+(file?file.name:"(belum dipilih)"),
+        "Jalur yang ditulis: "+get("route-input"),
+        "Jalur sudah cocok: "+(state.routeSolved?"Ya":"Belum"),
+        "",
+        "3. LABIRIN AIR",
+        labData,
+        "Ruang pada jam ke-1 dan ke-2: "+get("lab-hours"),
+        "Alasan cabang bersamaan: "+get("lab-reason"),
+        "",
+        "4. POHON KEPUTUSAN · KASUS BUATAN SISWA",
+        decisions,
+        "Alasan menangani fakta tidak lengkap: "+get("decision-reason"),
+        "",
+        "5. KUIS CAMPURAN",
+        quizAnswers,
+        "Prediksi skor: "+get("quiz-estimate"),
+        "Skor latihan setelah dicek: "+(state.quizChecked?quizScore()+"/8":"Belum diperiksa"),
+        "",
+        "6. REFLEKSI DAN TIKET KELUAR",
+        "Warna: "+(state.reflection||"(belum dipilih)"),
+        "Bukti: "+get("reflection-evidence"),
+        "Tindak lanjut: "+get("next-step"),
+        "Ciri leaf: "+get("exit-1"),
+        "Cara menghitung waktu: "+get("exit-2"),
+        "Saat fakta tidak lengkap: "+get("exit-3"),
+        "",
+        "Dihasilkan dari tugas interaktif offline. Penilaian uraian dan produk diperiksa guru."
+      ].join("\n");
+    }
+    $("download-work").addEventListener("click",()=>{
+      const code=$("student-code").value.trim().replace(/[^a-zA-Z0-9_-]/g,"_").slice(0,30)||"siswa";
+      const blob=new Blob(["\ufeff"+workReport()],{type:"text/plain;charset=utf-8"});
+      const url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download="Tugas_Tree_IX_P1-3_"+code+".txt";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      $("export-status").textContent="Berkas jawaban dibuat. Periksa folder Unduhan pada perangkatmu.";
+    });
+    $("print-work").addEventListener("click",()=>{
+      $("print-report").textContent=workReport();window.print();
+    });
+    $("reset-all").addEventListener("click",()=>{
+      if (!window.confirm("Hapus semua pekerjaan pada halaman ini dan mulai dari awal? Pastikan hasilmu sudah diunduh.")) return;
+      try {localStorage.removeItem(KEY);} catch (error) { /* Penyimpanan mungkin diblokir. */ }
+      window.location.reload();
+    });
+    // Pemulihan keadaan setelah halaman dimuat ulang.
+    if (!state.nodes.every(n=>Number.isInteger(n.id)&&typeof n.name==="string")||state.nodes.length>30) state=defaults();
+    renderTree();
+    $("lab-target").value=state.labTarget==="F"?"F":"I";
+    state.labTarget=$("lab-target").value;
+    renderLab();
+    if (state.decisionCurrent) {
+      state.decisionCurrent=null;
+      state.decisionTrail=[];
+    }
+    renderDecisionTrail();
+    renderQuiz();
+    renderReflection();
+    if (state.quizChecked) renderQuizFeedback();
+    save();
+  </script>
+</body>
+</html>

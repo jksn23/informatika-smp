@@ -1,0 +1,12 @@
+# Local textbook tools for this project; existing global MCP servers are preserved.
+[mcp_servers.spekat-graphify]
+command = 'C:\Users\McCrazy\AppData\Roaming\uv\tools\graphifyy\Scripts\python.exe'
+args = ['-m', 'graphify.serve', 'C:\Users\McCrazy\Documents\Materi\spekat\graphify-out\graph.json']
+startup_timeout_sec = 30
+tool_timeout_sec = 60
+
+[mcp_servers.spekat-buku]
+command = 'C:\Users\McCrazy\AppData\Roaming\uv\tools\graphifyy\Scripts\python.exe'
+args = ['C:\Users\McCrazy\Documents\Materi\spekat\scripts\mcp_buku.py']
+startup_timeout_sec = 30
+tool_timeout_sec = 60

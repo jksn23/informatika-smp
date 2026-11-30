@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "chunk_pages": 24,
+  "books": [
+    {
+      "id": "informatika_vii_siswa",
+      "title": "Informatika Kelas VII — Buku Siswa",
+      "grade": "VII",
+      "role": "buku_siswa",
+      "path": "referensi/buku/kelas-vii/buku-siswa/BS_INFORMATIKA_VII.pdf"
+    },
+    {
+      "id": "informatika_vii_guru",
+      "title": "Informatika Kelas VII — Panduan Guru",
+      "grade": "VII",
+      "role": "panduan_guru",
+      "path": "referensi/buku/kelas-vii/panduan-guru/Panduan BG_INFORMATIKA_VII.pdf"
+    },
+    {
+      "id": "informatika_viii_siswa",
+      "title": "Informatika Kelas VIII — Buku Siswa",
+      "grade": "VIII",
+      "role": "buku_siswa",
+      "path": "referensi/buku/kelas-viii/buku-siswa/Informatika_BS_KLS_VIII_Rev.pdf"
+    },
+    {
+      "id": "informatika_ix_siswa",
+      "title": "Informatika Kelas IX — Buku Siswa",
+      "grade": "IX",
+      "role": "buku_siswa",
+      "path": "referensi/buku/kelas-ix/buku-siswa/Informatika_BS_KLS_IX_Rev.pdf"
+    },
+    {
+      "id": "informatika_ix_guru",
+      "title": "Informatika Kelas IX — Panduan Guru",
+      "grade": "IX",
+      "role": "panduan_guru",
+      "path": "referensi/buku/kelas-ix/panduan-guru/Panduan Guru Informatika_BG_KLS_IX_Rev.pdf"
+    },
+    {
+      "id": "panduan_informatika_fase_d_f",
+      "title": "Panduan Mata Pelajaran Informatika Fase D–F",
+      "grade": "D–F",
+      "role": "panduan_kurikulum",
+      "path": "referensi/kurikulum/Panduan Mata Pelajaran Informatika Fase D-F.pdf"
+    }
+  ]
+}

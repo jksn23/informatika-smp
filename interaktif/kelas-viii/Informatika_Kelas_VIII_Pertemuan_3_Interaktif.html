@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e303f">
+  <meta name="description" content="Studio Visualisasi Data, pembelajaran aktif Informatika kelas VIII pertemuan 3 dengan grafik bergerak, simulasi skala, LKPD, kuis, dan refleksi.">
+  <title>Data Studio 03 — Visualisasi Data | Informatika VIII</title>
+  <style>
+    :root{color-scheme:light;--navy:#0e303f;--teal:#087f73;--mint:#dff5ea;--cream:#f7f6f0;--paper:#fff;--ink:#213f49;--muted:#57707a;--line:#dbe8e5;--orange:#e6a05d;--rose:#d77874;--shadow:0 16px 50px #183a4910;--r:23px}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,textarea,input,select{font:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid #eaa638;outline-offset:3px}
+    [hidden]{display:none!important}
+    a{color:#087770}
+    .wrap{width:min(1160px,calc(100% - 36px));margin:0 auto}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 12%,#317b7d85,transparent 34%),linear-gradient(123deg,#0a2739,#0e4e56);color:#f7ffff}
+    .hero::before{position:absolute;content:"";inset:0;background-image:linear-gradient(#ccf8df0d 1px,transparent 1px),linear-gradient(90deg,#ccf8df0d 1px,transparent 1px);background-size:35px 35px}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(24px,5vw,68px);padding:68px 0 77px}
+    .eyebrow{display:inline-block;padding:7px 15px;border:1px solid #a8e7d266;border-radius:100px;background:#ffffff14;color:#c9f8e1;font-size:.75rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+    h1{font-size:clamp(2.6rem,6.3vw,5.4rem);letter-spacing:-.064em;line-height:1.02;margin:20px 0 23px}
+    h1 em{font-style:normal;color:#b0e9cc}
+    .lead{color:#deefed;max-width:600px;font-size:1.1rem;margin:0 0 21px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .tags span{font-size:.82rem;font-weight:740;padding:5px 11px;background:#ffffff12;border:1px solid #ffffff3d;border-radius:30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .hero-actions .btn.primary{background:#d8f4df;color:#184942}
+    .hero-actions .btn.secondary{background:#ffffff1a;color:white;border-color:#ffffff75}
+    .hero-card{border:1px solid #def2dc;background:#f9fdf8;box-shadow:0 30px 80px #061a295e;color:#26434a;border-radius:22px;overflow:hidden;transform:rotate(1.2deg)}
+    .hero-card-top{padding:15px 19px;background:#e4f4eb;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.76rem;font-weight:850;letter-spacing:.05em}
+    .dots{display:flex;gap:6px}.dots i{width:9px;height:9px;background:#87c0b6;border-radius:50%}.dots i:first-child{background:#e8b064}.dots i:nth-child(2){background:#e5a9a0}
+    .hero-plot{padding:28px 27px 9px}
+    .hero-plot .caption{font-weight:850;font-size:.87rem}
+    .decorchart{height:212px;display:flex;align-items:flex-end;gap:19px;border-left:2px solid #b5c9c5;border-bottom:2px solid #b5c9c5;padding:12px 22px 0;margin:17px 0 11px}
+    .decorchart .col{flex:1;min-width:0;background:linear-gradient(180deg,#62c9a9,#158b7e);border-radius:10px 10px 0 0;position:relative;transform-origin:bottom;animation:grow-up 1.2s cubic-bezier(.2,.7,.3,1) both}
+    .decorchart .col:nth-child(2){background:linear-gradient(180deg,#edbf7a,#d69145);animation-delay:.15s}
+    .decorchart .col:nth-child(3){background:linear-gradient(180deg,#7dafce,#488bb6);animation-delay:.28s}
+    .decorchart .col:nth-child(4){background:linear-gradient(180deg,#83d1b7,#239b8d);animation-delay:.38s}
+    .decorchart .col b{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:.87rem}
+    .decorlabels{display:grid;grid-template-columns:repeat(4,1fr);padding:0 9px;text-align:center;font-size:.73rem;font-weight:800;color:#68817e}
+    .hero-card-foot{padding:15px 19px;display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:#37675f;border-top:1px solid #e1ece8}
+    .topnav{position:sticky;top:0;z-index:15;background:#fffc;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .navrow{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:64px}
+    .brand{font-weight:950;letter-spacing:-.04em;color:#124a52;white-space:nowrap;text-decoration:none}
+    .brand strong{color:var(--teal)}
+    .navlinks{display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:thin}
+    .navlinks a{display:block;padding:9px 11px;white-space:nowrap;font-size:.83rem;text-decoration:none;font-weight:800;color:#496871;border-radius:10px}
+    .navlinks a:hover{background:#e4f2ec}
+    .progress{display:flex;gap:8px;align-items:center;color:#28736a;font-size:.76rem;font-weight:850;flex:0 0 auto}
+    .progress-track{width:76px;height:8px;border-radius:20px;background:#d9e9e2;overflow:hidden}
+    #progressFill{display:block;height:100%;width:0;background:#119782;transition:width .35s}
+    main{padding:31px 0 64px}
+    section{scroll-margin-top:87px}
+    .panel{margin-bottom:25px;background:white;border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3.5vw,40px);box-shadow:var(--shadow)}
+    .section-no{font-size:.73rem;font-weight:900;letter-spacing:.15em;color:#078277;text-transform:uppercase;margin:0 0 7px}
+    h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.04em;line-height:1.15;margin:0 0 12px}
+    h3{margin:19px 0 7px;font-size:1.16rem;letter-spacing:-.018em;line-height:1.35}
+    p{margin:9px 0 13px}
+    .muted{color:var(--muted)}
+    .intro{max-width:900px;color:#516e77}
+    .pill{display:inline-block;background:#e7f5ee;color:#167364;border-radius:50px;padding:3px 11px;font-size:.77rem;font-weight:850}
+    .pill.orange{background:#fff0dc;color:#8a5822}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .card{background:#f9fbf8;border:1px solid #dfebe5;border-radius:17px;padding:20px;min-width:0}
+    .card h3{margin:9px 0}
+    .card small{display:block;color:#627a7d;font-weight:700}
+    .icon{font-size:2rem;line-height:1}
+    .map-card{position:relative;border-top:4px solid #22a38c}
+    .map-card:nth-child(2){border-color:#e1a65e}
+    .map-card:nth-child(3){border-color:#679dcc}
+    .map-card .link{background:none;border:0;padding:0;text-align:left;color:#077970;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:12px;padding:11px 17px;background:#0d756f;color:white;font-weight:850;text-decoration:none;line-height:1.35;transition:transform .15s,background .2s}
+    .btn:hover{transform:translateY(-1px);background:#0a5559}
+    .btn.light{background:#e3f4ec;color:#176b63}
+    .btn.light:hover{background:#ccebdc}
+    .btn.outline{background:transparent;border-color:#abcfc2;color:#206760}
+    .btn.outline:hover{background:#e5f6ee}
+    .btn:disabled{opacity:.46;cursor:not-allowed;transform:none}
+    .actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .field{margin:15px 0}
+    label.field-label{display:block;font-weight:800;margin:0 0 7px;overflow-wrap:anywhere}
+    textarea,input[type="text"],input[type="number"]{width:100%;padding:12px 13px;border:1px solid #b9d2cc;border-radius:12px;color:var(--ink);background:white}
+    textarea{min-height:100px;resize:vertical}
+    input[type="number"]{max-width:115px}
+    .prompt{border-bottom:1px dashed #d5e4de;padding:12px 0}
+    .prompt:last-child{border-bottom:0}
+    .callout{padding:16px 19px;background:#e8f6ef;border-left:5px solid #159f87;border-radius:13px;margin:17px 0}
+    .callout.warn{background:#fff3e5;border-color:#e0a054}
+    .callout strong{color:#166c62}
+    .feedback{margin-top:15px;padding:14px 17px;border-radius:13px;background:#f2f7f4;border:1px solid #d5e7dd}
+    .feedback.good{background:#e5f7e9;border-color:#98d9b4;color:#205d40}
+    .feedback.try{background:#fff0e5;border-color:#eac7b1;color:#87472b}
+    .checklist{padding-left:20px}
+    .steps{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:22px 0;list-style:none}
+    .steps li{display:flex;align-items:center;gap:9px;padding:8px 13px;border-radius:12px;background:#edf6f0;font-weight:800;font-size:.83rem}
+    .steps li b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#1b9080;color:white}
+    .table-scroll{overflow-x:auto;max-width:100%}
+    table{border-collapse:collapse;width:100%;font-size:.9rem}
+    th,td{padding:10px 12px;border-bottom:1px solid #e3ede8;text-align:left}
+    th{background:#eaf5ed;color:#225e5c}
+    td:not(:first-child),th:not(:first-child){text-align:center}
+    .quizbox{background:#f9fcfa;border:1px solid #dcebe3;border-radius:15px;padding:17px;margin:14px 0}
+    .quizbox legend{font-weight:850;padding:0 6px;overflow-wrap:anywhere}
+    .options{display:grid;gap:8px;margin:10px 0}
+    .options label{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border:1px solid #dce8e2;border-radius:10px;cursor:pointer;background:white;font-weight:650}
+    .options label:has(input:checked){background:#e5f7ee;border-color:#46b59c}
+    .options input{margin-top:6px;accent-color:#098372}
+    .studio{background:linear-gradient(155deg,#f0f9f3,#f8faf8);border:1px solid #d9ebe0;border-radius:20px;padding:clamp(15px,2.5vw,26px)}
+    .studio-head{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+    .studio-head h3{margin:2px 0 4px}
+    .dataset-options{display:flex;gap:8px;flex-wrap:wrap}
+    .choice{border:1px solid #afd0c4;border-radius:12px;padding:10px 15px;background:white;color:#2f6264;font-weight:850}
+    .choice:hover{background:#e9f6ee}
+    .choice[aria-pressed="true"]{background:#0b6e67;border-color:#0b6e67;color:white;box-shadow:0 4px 13px #18635c2e}
+    .studio-content{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(250px,.58fr);gap:18px}
+    .chartbox{background:white;border:1px solid #d5e4dd;border-radius:17px;min-width:0;overflow:hidden}
+    .chartbox-top{padding:14px 18px;border-bottom:1px solid #e4eee8;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .chartbox-top strong{font-size:.9rem}
+    .chartbox-top span{font-size:.73rem;color:#638278;font-weight:850}
+    .chart-body{padding:10px;min-height:300px;display:grid;place-items:center}
+    .chart-body svg{display:block;width:100%;height:auto;max-height:336px}
+    .empty-chart{text-align:center;padding:25px 15px;color:#54726d}
+    .empty-chart .icon{font-size:3rem}
+    .data-card{border:1px solid #deebe5;background:white;border-radius:17px;padding:18px;align-self:start}
+    .data-card h3{margin:0 0 10px}
+    .data-card td,.data-card th{padding:8px 7px;font-size:.81rem}
+    .insight{margin:13px 0 0;padding:12px;background:#edf8f1;border-radius:10px;font-size:.86rem;color:#235f53}
+    .chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:13px 17px;border-top:1px solid #e1ece6}
+    .chart-controls .btn{font-size:.8rem;padding:8px 11px}
+    .toggle{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:850;cursor:pointer}
+    .toggle input{accent-color:#078c79;min-width:19px;min-height:19px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 4px}
+    .toolbar button{padding:9px 14px}
+    .chart-feedback{min-height:40px}
+    .formula{display:block;padding:11px 15px;background:#e9f6f1;border-radius:11px;font:700 .93rem/1.6 ui-monospace,monospace;color:#14584f;overflow-x:auto}
+    .compare-reveal{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .mini-panel{background:#f8fbf8;border:1px solid #dce9df;border-radius:15px;padding:16px}
+    .mini-panel h3{margin:0 0 5px;font-size:1rem}
+    .mini-plot{height:174px;display:flex;align-items:flex-end;justify-content:center;gap:38px;border-left:2px solid #bed2cb;border-bottom:2px solid #bed2cb;margin:19px 10px 10px;padding:0 28px}
+    .bar-wrap{height:100%;display:flex;align-items:flex-end;position:relative;flex:1;max-width:92px}
+    .mini-bar{width:100%;background:linear-gradient(#61c6a6,#159780);height:0;transition:height 950ms cubic-bezier(.25,.68,.25,1);border-radius:9px 9px 0 0;position:relative}
+    .bar-wrap:nth-child(2) .mini-bar{background:linear-gradient(#f2c380,#d99750)}
+    .comparison.is-shown .mini-bar{height:var(--height)}
+    .mini-bar b{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:.85rem}
+    .mini-labels{display:flex;gap:38px;justify-content:center;text-align:center;font-size:.82rem;font-weight:850}
+    .mini-labels span{flex:1;max-width:92px}
+    .small-note{font-size:.82rem;color:#56777b}
+    .reflection-options{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0}
+    .reflection-options button{border:1px solid #ccdcd5;background:#f6f9f6;border-radius:12px;padding:11px 15px;font-weight:900}
+    .reflection-options button[aria-pressed="true"]{background:#d8f1e6;border-color:#399d7e;box-shadow:inset 0 0 0 1px #399d7e}
+    .footer{padding:26px 0 40px;color:#5a7776;font-size:.86rem}
+    .footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #d9e6e0;padding-top:19px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @keyframes grow-up{from{transform:scaleY(.06);opacity:.3}to{transform:scaleY(1);opacity:1}}
+    @media(max-width:950px){.hero-grid{grid-template-columns:1fr}.hero-card{width:min(560px,100%)}.studio-content{grid-template-columns:1fr}.navlinks{max-width:57vw}}
+    @media(max-width:650px){.hero-grid{padding:49px 0 57px}.grid2,.grid3,.compare-reveal{grid-template-columns:1fr}.panel{padding:21px}.hero-plot{padding:20px 18px 7px}.navrow{min-height:57px}.navlinks{max-width:58vw}.navlinks a{padding:8px 7px;font-size:.78rem}.progress{display:none}.decorchart{height:160px}.chart-body{min-height:230px}.steps{gap:7px}.steps li{font-size:.76rem}.hero-card{transform:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.comparison.is-shown .mini-bar{height:var(--height)}}
+    @media print{.hero,.topnav,.hero-actions,.btn,.chart-controls,.toolbar,.footer{display:none!important}body{background:white}.panel{box-shadow:none;break-inside:avoid}.studio-content{display:block}.chart-body{min-height:0}textarea{min-height:54px}}
+  </style>
+</head>
+<body>
+  <header class="hero" id="atas">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Informatika · Kelas VIII · Pertemuan 03</span>
+        <h1>Data punya <em>cerita.</em><br>Kamu yang<br>membuatnya jelas.</h1>
+        <p class="lead">Dari tabel ke grafik yang mudah dibaca. Pilih visualisasi, gerakkan datanya, lalu uji apakah suatu grafik dapat membuat angka yang sama terasa berbeda.</p>
+        <div class="tags"><span>Visualisasi data</span><span>Simulasi grafik</span><span>2 JP · 80 menit</span><span>Belajar aktif</span></div>
+        <div class="hero-actions"><a class="btn primary" href="#pemanasan">Mulai belajar →</a><a class="btn secondary" href="#studio">Buka studio grafik ↗</a></div>
+      </div>
+      <div class="hero-card" aria-label="Pratinjau animasi grafik kolom peminjaman buku menurut kelas">
+        <div class="hero-card-top"><span>DATA STUDIO / PREVIEW 03</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="hero-plot">
+          <div class="caption">Peminjaman buku menurut kelas <span class="pill">Data simulasi</span></div>
+          <div class="decorchart" aria-hidden="true">
+            <div class="col" style="height:70%"><b>28</b></div><div class="col" style="height:80%"><b>32</b></div><div class="col" style="height:75%"><b>30</b></div><div class="col" style="height:87.5%"><b>35</b></div>
+          </div>
+          <div class="decorlabels"><span>VIII A</span><span>VIII B</span><span>VIII C</span><span>VIII D</span></div>
+        </div>
+        <div class="hero-card-foot"><span>● Sumbu nilai dimulai dari 0</span><strong>35 buku tertinggi</strong></div>
+      </div>
+    </div>
+  </header>
+  <nav class="topnav" aria-label="Navigasi modul">
+    <div class="wrap navrow">
+      <a class="brand" href="#atas">DATA <strong>STUDIO.</strong></a>
+      <div class="navlinks"><a href="#pemanasan">Ingat</a><a href="#peta">Peta konsep</a><a href="#studio">Simulasi</a><a href="#kritik">Uji skala</a><a href="#lkpd">LKPD</a><a href="#kuis">Kuis</a><a href="#refleksi">Refleksi</a></div>
+      <div class="progress"><span id="progressText">0/7</span><span class="progress-track"><span id="progressFill"></span></span></div>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section class="panel" id="pemanasan">
+      <p class="section-no">01 / Retrieval practice · 8 menit</p>
+      <h2>Tarik kembali yang sudah kamu tahu</h2>
+      <p class="intro">Tutup catatan. Jawab tiga pertanyaan dari pertemuan 1–2 dalam tiga menit. Berusaha mengingat adalah latihan, meskipun jawaban awal belum tepat.</p>
+      <div class="grid2">
+        <div class="prompt"><label class="field-label" for="entrance1">1. Apa beda SORT dan FILTER?</label><textarea id="entrance1" placeholder="Tuliskan dari ingatanmu ..."></textarea></div>
+        <div class="prompt"><label class="field-label" for="entrance2">2. MATCH untuk BIN pada daftar MAT, IPA, BIN, IPS menghasilkan angka berapa?</label><textarea id="entrance2" placeholder="Sebutkan angka dan arti posisinya ..."></textarea></div>
+      </div>
+      <div class="prompt"><label class="field-label" for="entrance3">3. Mengapa INDEX dapat digabung dengan MATCH?</label><textarea id="entrance3" placeholder="Ceritakan alurnya dengan kata-katamu ..."></textarea></div>
+      <div class="actions"><button type="button" class="btn" id="entranceCheck">Periksa setelah menjawab</button></div>
+      <div class="feedback" id="entranceFeedback" hidden aria-live="polite"><strong>Periksa dan perbaiki jawabanmu.</strong> SORT mengurutkan data, sedangkan FILTER menampilkan baris sesuai syarat. MATCH("BIN") pada daftar itu menghasilkan <strong>3</strong> sebagai posisi relatif. MATCH menemukan posisi, kemudian INDEX mengambil isi pada posisi tersebut. Tandai satu bagian jawabanmu yang perlu diperbaiki.</div>
+    </section>
+
+    <section class="panel" id="peta">
+      <p class="section-no">02 / Peta konsep · 10 menit</p>
+      <h2>Satu tabel, tiga pertanyaan berbeda</h2>
+      <p class="intro">Sebelum memilih grafik, kenali dulu pertanyaan yang ingin dijawab. Pilih salah satu kartu untuk mencoba kasusnya di studio.</p>
+      <div class="grid3">
+        <article class="card map-card"><span class="icon" aria-hidden="true">▥</span><small>MEMBANDINGKAN KATEGORI</small><h3>Grafik kolom atau batang</h3><p>Siapa yang paling banyak? Bandingkan tinggi kolom atau panjang batang menggunakan skala yang sama.</p><button class="link jump-case" data-jump="kelas" type="button">Coba data empat kelas →</button></article>
+        <article class="card map-card"><span class="icon" aria-hidden="true">⌁</span><small>MELIHAT PERUBAHAN</small><h3>Grafik garis</h3><p>Kapan naik, turun, atau tetap? Hubungkan titik dari waktu ke waktu secara berurutan.</p><button class="link jump-case" data-jump="pekan" type="button">Coba data empat pekan →</button></article>
+        <article class="card map-card"><span class="icon" aria-hidden="true">◕</span><small>MENUNJUKKAN BAGIAN TOTAL</small><h3>Grafik lingkaran</h3><p>Berapa porsi dari satu keseluruhan? Semua bagian harus berjumlah 100%.</p><button class="link jump-case" data-jump="tema" type="button">Coba data empat tema →</button></article>
+      </div>
+      <div class="callout"><strong>Periksa setiap grafik.</strong> Judul menyatakan apa yang diukur. Label memberi nama kategori atau waktu. Satuan menjelaskan angka. Kolom/batang perlu sumbu nilai yang dimulai dari nol. Lingkaran perlu satu total yang jelas.</div>
+      <div class="grid2">
+        <div class="card"><h3>Tambahan bentuk grafik</h3><p><strong>Batang mendatar</strong> membantu saat nama kategori panjang. <strong>Area</strong> menyerupai grafik garis dengan daerah di bawah garis diisi, berguna untuk menunjukkan besaran sepanjang waktu.</p></div>
+        <div class="card"><h3>Pola pikir pembaca data</h3><p><strong>Pertanyaan → jenis grafik → label dan skala → interpretasi.</strong> Periksa kembali angka pada tabel sebelum menerima cerita dari sebuah grafik.</p></div>
+      </div>
+    </section>
+
+    <section class="panel" id="recall">
+      <p class="section-no">03 / Read & Recall · 17 menit bersama materi</p>
+      <h2>Baca. Tutup. Ingat. Cocokkan.</h2>
+      <ol class="steps" aria-label="Langkah latihan"><li><b>1</b> Baca peta 2 menit</li><li><b>2</b> Tutup materi 2 menit</li><li><b>3</b> Tulis dari ingatan</li><li><b>4</b> Cek lalu perbaiki</li></ol>
+      <label for="brainDump" class="field-label">Tanpa melihat bagian atas, tulis kapan memakai grafik kolom, garis, dan lingkaran. Tambahkan dua syarat grafik yang jelas.</label>
+      <textarea id="brainDump" placeholder="Kolom digunakan ketika ...&#10;Garis digunakan ketika ...&#10;Lingkaran digunakan ketika ..."></textarea>
+      <div class="actions"><button class="btn" type="button" id="recallCheck">Tampilkan panduan pengecekan</button></div>
+      <div class="feedback" id="recallFeedback" hidden aria-live="polite"><strong>Sudah mencoba? Cek empat hal.</strong> Kolom untuk perbandingan kategori, garis untuk perubahan berurutan menurut waktu, lingkaran untuk bagian dari satu total 100%. Grafik perlu judul, label/satuan, dan skala yang sesuai. Tulis satu perbaikan pada catatanmu.</div>
+      <div class="callout warn"><strong>Praktik spreadsheet atau kertas.</strong> Setelah simulasi, buat satu grafik kolom memakai angka 28, 32, 30, 35. Di spreadsheet gunakan Sisipkan/Insert → Chart/Grafik → Kolom. Cantumkan judul, label kelas, satuan “buku”, dan sumbu dari nol. Bila tanpa komputer, buat di kertas berpetak.</div>
+    </section>
+
+    <section class="panel" id="studio">
+      <p class="section-no">04 / Studio grafik bergerak</p>
+      <h2>Pilih cerita. Prediksi grafik. Lihat akibatnya.</h2>
+      <p class="intro">Ada tiga data simulasi tentang kegiatan peminjaman buku. Setiap kali berganti kasus, <strong>pilih grafik terbaik dahulu</strong>. Setelah itu grafik bergerak akan digambar dan bisa diubah. Semua angka tetap bisa dibaca pada tabel.</p>
+      <div class="studio">
+        <div class="studio-head">
+          <div><span class="pill orange">LANGKAH A</span><h3>Pilih pertanyaan</h3><p class="muted" style="margin:0">Tentukan informasi apa yang ingin kamu sampaikan.</p></div>
+          <div class="dataset-options" role="group" aria-label="Pilih skenario data">
+            <button type="button" class="choice" data-dataset="kelas" aria-pressed="true">Banding kelas</button>
+            <button type="button" class="choice" data-dataset="pekan" aria-pressed="false">Amati pekan</button>
+            <button type="button" class="choice" data-dataset="tema" aria-pressed="false">Bagian tema</button>
+          </div>
+        </div>
+        <p id="casePrompt"><strong>Pertanyaan:</strong> Kelas mana yang paling banyak meminjam buku?</p>
+        <span class="pill orange">LANGKAH B</span>
+        <h3>Prediksi bentuk grafik yang paling tepat</h3>
+        <div class="dataset-options" role="group" aria-label="Prediksi jenis grafik">
+          <button type="button" class="choice" data-predict="column" aria-pressed="false">▥ Kolom</button>
+          <button type="button" class="choice" data-predict="line" aria-pressed="false">⌁ Garis</button>
+          <button type="button" class="choice" data-predict="pie" aria-pressed="false">◕ Lingkaran</button>
+        </div>
+        <div class="chart-feedback" aria-live="polite"><div class="feedback" id="predictFeedback" hidden></div></div>
+        <div class="studio-content" style="margin-top:15px">
+          <div class="chartbox">
+            <div class="chartbox-top"><strong id="chartTitle">Grafik menunggu prediksimu</strong><span id="axisIndicator">Sumber: data simulasi</span></div>
+            <div class="chart-body" id="chartContainer">
+              <div class="empty-chart"><div class="icon" aria-hidden="true">◫</div><p>Pilih kolom, garis, atau lingkaran untuk memulai animasi.</p></div>
+            </div>
+            <div class="chart-controls">
+              <button class="btn light" id="replay" type="button" disabled>↻ Putar ulang</button>
+              <button class="btn outline" id="pause" type="button" disabled>Ⅱ Jeda</button>
+              <label class="toggle" title="Tersedia ketika membandingkan kolom antar kelas"><input type="checkbox" id="zeroAxis" checked disabled> Sumbu kolom mulai 0</label>
+              <button class="btn outline" id="studioReset" type="button">Reset studio</button>
+            </div>
+          </div>
+          <aside class="data-card">
+            <span class="pill">DATA ASLI</span><h3 id="tableTitle">Peminjaman menurut kelas</h3>
+            <div class="table-scroll" id="dataTable"></div>
+            <div class="insight" id="dataInsight">Periksa angka terlebih dahulu. Apakah grafik sesuai tujuan?</div>
+            <h3>Ganti tampilan setelah mencoba</h3>
+            <div class="dataset-options" role="group" aria-label="Mengubah jenis grafik">
+              <button type="button" class="choice" data-chart="column" disabled aria-pressed="false">Kolom</button>
+              <button type="button" class="choice" data-chart="line" disabled aria-pressed="false">Garis</button>
+              <button type="button" class="choice" data-chart="pie" disabled aria-pressed="false">Lingkaran</button>
+            </div>
+            <p class="small-note">Pada data kelas, matikan centang “Sumbu kolom mulai 0” untuk melihat perubahan kesan. Kontrol jeda, putar ulang, dan reset mengatur animasi grafik.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="callout" id="studioConclusion"><strong>Catatan pengamat:</strong> Data kelas 28, 32, 30, 35. Angka VIII D lebih tinggi 7 daripada VIII A. Saat mengganti skala, pastikan selisihnya masih 7.</div>
+    </section>
+
+    <section class="panel" id="kritik">
+      <p class="section-no">05 / Uji kebenaran visual</p>
+      <h2>Bisa jadi dua grafik, satu kenyataan</h2>
+      <p class="intro">Seorang siswa mengatakan bahwa VIII D meminjam lebih dari tiga kali jumlah buku VIII A karena kolomnya tampak sangat tinggi. Nilai asli A = <strong>28</strong>, D = <strong>35</strong>. Apa yang akan kamu sampaikan?</p>
+      <div class="grid2">
+        <button class="choice" id="scaleRight" type="button">Selisih angka tetap 7 buku</button>
+        <button class="choice" id="scaleWrong" type="button">Selisih angka berubah ketika skala dipotong</button>
+      </div>
+      <div class="feedback" id="scaleFeedback" hidden aria-live="polite"></div>
+      <div class="compare-reveal comparison" id="comparison" hidden>
+        <div class="mini-panel"><span class="pill">Skala 0–40</span><h3>Mulai dari nol</h3><div class="mini-plot"><div class="bar-wrap"><div class="mini-bar" style="--height:70%"><b>28</b></div></div><div class="bar-wrap"><div class="mini-bar" style="--height:87.5%"><b>35</b></div></div></div><div class="mini-labels"><span>VIII A</span><span>VIII D</span></div><p class="small-note">Tinggi menggambarkan nilai total dengan dasar 0.</p></div>
+        <div class="mini-panel"><span class="pill orange">Skala 25–40</span><h3>Dasar dipotong</h3><div class="mini-plot"><div class="bar-wrap"><div class="mini-bar" style="--height:20%"><b>28</b></div></div><div class="bar-wrap"><div class="mini-bar" style="--height:66.67%"><b>35</b></div></div></div><div class="mini-labels"><span>VIII A</span><span>VIII D</span></div><p class="small-note">Bagian terlihat hanya 3 dan 10 unit di atas 25.</p></div>
+      </div>
+      <div class="feedback" id="scaleExplanation" hidden><strong>Periksa rasio dengan angka.</strong> Selisihnya <strong>35 − 28 = 7 buku</strong>. Rasio jumlah sebenarnya <strong>35 ÷ 28 = 1,25 kali</strong>. Namun panjang bagian kolom yang tampak pada dasar 25 menjadi <strong>10 ÷ 3 ≈ 3,33 kali</strong>. Poster sekolah sebaiknya memakai kolom bersumbu dari 0 agar tidak membesar-besarkan kesan perbedaan.</div>
+    </section>
+
+    <section class="panel" id="lkpd">
+      <p class="section-no">06 / LKPD berpasangan · 24 menit</p>
+      <h2>Lima misi untuk membuktikan pemahaman</h2>
+      <p class="intro">Diskusikan bersama pasangan. Perancang memilih grafik dan pemeriksa menantang alasannya. Misi 1–4 membahas grafik, misi 5 mengulang pencarian data pertemuan 2. Hasilnya boleh ditulis di sini dan dapat dicetak melalui menu browser.</p>
+      <div class="prompt"><label class="field-label" for="task1">Misi 1. Pilih grafik untuk membandingkan VIII A = 28, B = 32, C = 30, D = 35. Sebutkan nilai tertinggi dan selisihnya dengan A.</label><textarea id="task1" placeholder="Bentuk grafik, nilai tertinggi, selisih, alasan ..."></textarea></div>
+      <div class="prompt"><label class="field-label" for="task2">Misi 2. Pekan 1–4 memiliki 12, 16, 14, 21 buku. Pilih grafik dan sebutkan kapan terjadi penurunan.</label><textarea id="task2" placeholder="Grafik ..., turun pada pekan ... sebesar ..."></textarea></div>
+      <div class="prompt"><label class="field-label" for="task3">Misi 3. Dari 40 buku, tema cerita 18 dan sains 12. Pilih grafik, hitung kedua persentase.</label><textarea id="task3" placeholder="Grafik ..., cerita ...%, sains ...%"></textarea></div>
+      <div class="prompt"><label class="field-label" for="task4">Misi 4. Bandingkan sumbu 0 dan sumbu 25 pada grafik kolom. Apakah angka berubah? Poster mana lebih jujur?</label><textarea id="task4" placeholder="Selisih ..., sumbu yang dipilih ..., karena ..."></textarea></div>
+      <div class="prompt"><label class="field-label" for="task5">Misi 5 (kilas balik). Apa hasil =INDEX(B2:B5,MATCH("BIN",A2:A5,0)) jika kode MAT, IPA, BIN, IPS berpasangan dengan nama mata pelajarannya?</label><textarea id="task5" placeholder="MATCH menghasilkan posisi ..., INDEX mengambil ..."></textarea></div>
+      <div class="callout warn"><strong>Produk kelompok.</strong> Buat satu grafik kolom dari data kelas di spreadsheet atau kertas berpetak. Sertakan judul, label kelas, “Buku dipinjam”, dan sumbu mulai 0. Saat diskusi, tantang kalimat “VIII D lebih dari tiga kali VIII A!” dengan perhitungan dari tabel.</div>
+      <div class="actions"><button class="btn" type="button" id="taskCheck">Periksa panduan jawaban setelah mencoba</button><button class="btn outline" type="button" id="printPage">Cetak halaman / simpan PDF</button></div>
+      <div class="feedback" id="taskFeedback" hidden aria-live="polite"><strong>Panduan cek mandiri.</strong> (1) Kolom, VIII D 35, selisih 7. (2) Garis, pekan 2 ke 3 turun 2. (3) Lingkaran, cerita 45%, sains 30%. (4) Angka tetap, pilih sumbu kolom 0; dasar 25 memperbesar kesan. (5) MATCH = 3, INDEX = Bahasa Indonesia. Periksa juga judul, label, satuan, dan skala grafik hasil kelompok.</div>
+    </section>
+
+    <section class="panel" id="kuis">
+      <p class="section-no">07 / Self-testing · 11 menit</p>
+      <h2>Kuis campuran — cek tanpa melihat catatan</h2>
+      <p class="intro">Empat pertanyaan tentang grafik dan satu pertanyaan ulasan dari pertemuan 2. Perkirakan skormu dahulu (0–5), lalu jawab kelimanya. Setelah dikirim, kamu mendapat pembahasan setiap soal.</p>
+      <label class="field-label" for="predicted">Perkiraan skor benar dari 5</label><input type="number" min="0" max="5" step="1" id="predicted" placeholder="0–5">
+      <form id="quizForm" novalidate>
+        <div id="quizItems"></div>
+        <div class="actions"><button class="btn" type="submit">Kirim dan periksa jawaban</button><button class="btn outline" type="button" id="quizReset">Ulang kuis</button></div>
+      </form>
+      <div class="feedback" id="quizWarning" hidden role="alert"></div>
+      <div class="feedback" id="quizFeedback" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="refleksi">
+      <p class="section-no">08 / Exit ticket & refleksi · 10 menit termasuk umpan balik</p>
+      <h2>Apa yang benar-benar kamu pahami?</h2>
+      <p class="intro">Tanpa melihat catatan, jawab singkat tiga pertanyaan. Setelah itu pilih lampu belajar sesuai <strong>bukti jawaban</strong>, bukan sekadar perasaan.</p>
+      <div class="grid3">
+        <div class="card"><label class="field-label" for="exit1">Grafik untuk tren empat pekan dan alasannya?</label><textarea id="exit1"></textarea></div>
+        <div class="card"><label class="field-label" for="exit2">Apa yang harus dicek pada sumbu kolom?</label><textarea id="exit2"></textarea></div>
+        <div class="card"><label class="field-label" for="exit3">Berapa persen 12 dari 40?</label><textarea id="exit3"></textarea></div>
+      </div>
+      <div class="actions"><button class="btn light" type="button" id="exitCheck">Cek jawaban tiket keluar</button></div>
+      <div class="feedback" id="exitFeedback" hidden aria-live="polite">Jawaban acuan: <strong>garis</strong> karena waktu berurutan; sumbu kolom perlu <strong>label/satuan dan dimulai dari 0</strong>; 12 ÷ 40 × 100% = <strong>30%</strong>.</div>
+      <h3>Lampu metakognitif</h3>
+      <div class="reflection-options" role="group" aria-label="Tingkat pemahaman">
+        <button type="button" data-level="green" aria-pressed="false">🟢 Hijau · Bisa menjelaskan</button>
+        <button type="button" data-level="yellow" aria-pressed="false">🟡 Kuning · Perlu uji ulang</button>
+        <button type="button" data-level="red" aria-pressed="false">🔴 Merah · Perlu bantuan</button>
+      </div>
+      <label class="field-label" for="reflectionProof">Bukti dan langkah lanjutmu (contoh: “Aku benar 4/5, perlu mengulang persentase”)</label>
+      <textarea id="reflectionProof" placeholder="Bukti dari misi/kuis ... Langkah lanjut ..."></textarea>
+      <div class="actions"><button type="button" class="btn" id="reflectionCheck">Simpan refleksi pada tampilan ini</button></div>
+      <div class="feedback" id="reflectionFeedback" hidden aria-live="polite"></div>
+      <div class="callout"><strong>Latihan berjarak.</strong> Hari ke-3 pilih grafik dari data baru. Hari ke-7 periksa grafik bersumbu terpotong. Hari ke-14 buat satu grafik dan selesaikan satu soal MATCH dari ingatan. Jawaban hanya ada di tampilan perangkat saat ini dan tidak dikirim ke internet.</div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>Informatika VIII · Pertemuan 3 · Bab I Analisis Data · Buku Siswa Edisi Revisi bagian Visualisasi Data hlm. 22–29</span><span>Data latihan bersifat simulasi · Bekerja sepenuhnya offline</span></div></footer>
+  <script>
+    "use strict";
+    const cases = {
+      kelas: {label:"Peminjaman menurut kelas",prompt:"Kelas mana yang paling banyak meminjam buku?",labels:["VIII A","VIII B","VIII C","VIII D"],values:[28,32,30,35],unit:"buku",x:"Kelas",best:"column",reason:"Kolom membandingkan jumlah antar kategori kelas. Tinggi kolom sebaiknya diukur dari nol.",insight:"VIII D = 35 buku, VIII A = 28 buku. Selisihnya tepat 7 buku."},
+      pekan: {label:"Peminjaman per pekan",prompt:"Bagaimana perubahan jumlah buku dari pekan 1 ke pekan 4?",labels:["Pekan 1","Pekan 2","Pekan 3","Pekan 4"],values:[12,16,14,21],unit:"buku",x:"Pekan",best:"line",reason:"Garis menghubungkan titik menurut waktu sehingga kenaikan dan penurunan mudah dilihat.",insight:"Dari pekan 2 ke 3 turun 2 buku. Dari pekan 1 ke 4 naik bersih 9 buku."},
+      tema: {label:"Tema dari 40 buku yang dipinjam",prompt:"Berapa bagian setiap tema dari keseluruhan 40 buku?",labels:["Cerita","Sains","Sejarah","Seni"],values:[18,12,6,4],unit:"buku",x:"Tema",best:"pie",reason:"Lingkaran memperlihatkan bagian dari satu total 40 buku, sehingga irisan harus berjumlah 100%.",insight:"Cerita 45%, sains 30%, sejarah 15%, seni 10% dari total 40 buku."}
+    };
+    const typeNames = {column:"kolom",line:"garis",pie:"lingkaran"};
+    const colors = ["#16967f","#dfa35f","#659fc1","#d77d79"];
+    let activeCase = "kelas";
+    let activeType = null;
+    let animationId = 0;
+    let animationProgress = 0;
+    let animationPaused = false;
+    let lastFrame = 0;
+    const animationDuration = 1250;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const completed = new Set();
+    const el = id => document.getElementById(id);
+    const escapeHTML = text => String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    function updateProgress(key){
+      completed.add(key);
+      el("progressText").textContent = completed.size + "/7";
+      el("progressFill").style.width = (completed.size / 7 * 100) + "%";
+    }
+    function feedback(id,message,good){
+      const box = el(id);
+      box.hidden = false;
+      box.className = "feedback" + (good === true ? " good" : good === false ? " try" : "");
+      box.innerHTML = message;
+    }
+    function answered(ids){return ids.every(id => el(id).value.trim().length > 0);}
+    el("entranceCheck").addEventListener("click",()=>{
+      if(!answered(["entrance1","entrance2","entrance3"])){feedback("entranceFeedback","Tulis jawaban pada ketiga pertanyaan terlebih dahulu. Kamu boleh menjawab dengan dugaan awal.",false);return;}
+      feedback("entranceFeedback","<strong>Periksa dan perbaiki.</strong> SORT mengurutkan data, FILTER menampilkan baris yang cocok dengan syarat. MATCH untuk BIN menghasilkan <strong>3</strong> (posisi relatif). MATCH mencari posisi dan INDEX mengambil isi pada posisi itu. Lingkari bagian yang perlu diperbaiki.",true);
+      updateProgress("entrance");
+    });
+    el("recallCheck").addEventListener("click",()=>{
+      if(!el("brainDump").value.trim()){feedback("recallFeedback","Coba tuliskan apa yang kamu ingat tanpa melihat peta konsep sebelum membuka panduan.",false);return;}
+      feedback("recallFeedback","<strong>Cek empat hal.</strong> Kolom untuk kategori, garis untuk waktu, lingkaran untuk bagian dari satu total 100%. Periksa judul, label, satuan, dan skala. Koreksi satu detail yang terlewat.",true);
+      updateProgress("recall");
+    });
+    function updateTable(){
+      const data = cases[activeCase];
+      el("tableTitle").textContent = data.label;
+      el("casePrompt").innerHTML = "<strong>Pertanyaan:</strong> " + escapeHTML(data.prompt);
+      el("dataInsight").textContent = data.insight;
+      let rows = "<table><thead><tr><th scope='col'>" + escapeHTML(data.x) + "</th><th scope='col'>Jumlah</th></tr></thead><tbody>";
+      data.labels.forEach((label,index)=>{rows += "<tr><th scope='row'>" + escapeHTML(label) + "</th><td>" + data.values[index] + " " + data.unit + "</td></tr>";});
+      el("dataTable").innerHTML = rows + "</tbody></table>";
+    }
+    function markButtons(attr,selected){
+      document.querySelectorAll("button[data-" + attr + "]").forEach(button=>{
+        button.setAttribute("aria-pressed",String(button.dataset[attr] === selected));
+      });
+    }
+    function clearAnimation(){
+      if(animationId)cancelAnimationFrame(animationId);
+      animationId = 0;
+      animationPaused = false;
+      lastFrame = 0;
+      el("pause").textContent = "Ⅱ Jeda";
+    }
+    function chooseCase(key){
+      clearAnimation();
+      activeCase = key;
+      activeType = null;
+      animationProgress = 0;
+      markButtons("dataset",key);
+      markButtons("predict","");
+      markButtons("chart","");
+      el("predictFeedback").hidden = true;
+      el("predictFeedback").className = "feedback";
+      el("chartTitle").textContent = "Grafik menunggu prediksimu";
+      el("axisIndicator").textContent = "Sumber: data simulasi";
+      el("chartContainer").innerHTML = "<div class='empty-chart'><div class='icon' aria-hidden='true'>◫</div><p>Pilih kolom, garis, atau lingkaran untuk memulai animasi.</p></div>";
+      el("replay").disabled = true;
+      el("pause").disabled = true;
+      el("zeroAxis").checked = true;
+      el("zeroAxis").disabled = true;
+      document.querySelectorAll("[data-chart]").forEach(button=>button.disabled = true);
+      updateTable();
+      el("studioConclusion").innerHTML = "<strong>Catatan pengamat:</strong> " + escapeHTML(cases[activeCase].insight);
+    }
+    function choosePrediction(type){
+      const data=cases[activeCase];
+      markButtons("predict",type);
+      feedback("predictFeedback",(type === data.best ? "<strong>✓ Tepat!</strong> " : "<strong>➜ Mari periksa alasannya.</strong> ") + data.reason + (type !== data.best ? " Grafik yang kamu pilih tetap bisa dicoba untuk membandingkan hasilnya." : ""),type === data.best);
+      activeType = type;
+      document.querySelectorAll("[data-chart]").forEach(button=>button.disabled = false);
+      updateProgress("studio");
+      updateChartControls();
+      animateChart();
+    }
+    function updateChartControls(){
+      markButtons("chart",activeType || "");
+      el("replay").disabled = !activeType;
+      el("pause").disabled = !activeType || reduceMotion;
+      el("zeroAxis").disabled = !(activeCase === "kelas" && activeType === "column");
+      if(el("zeroAxis").disabled)el("zeroAxis").checked = true;
+      const data = cases[activeCase];
+      el("chartTitle").textContent = data.label + " · grafik " + typeNames[activeType];
+      el("axisIndicator").textContent = activeType === "column" ? (el("zeroAxis").checked ? "Sumbu mulai 0" : "Sumbu mulai 25 ⚠") : (activeType === "line" ? "Urutan titik menurut kategori/waktu" : "Total " + data.values.reduce((a,b)=>a+b,0) + " buku");
+      el("studioConclusion").innerHTML = "<strong>Catatan pengamat:</strong> " + escapeHTML(data.insight) + (activeCase === "kelas" && activeType === "column" && !el("zeroAxis").checked ? " <strong>Perhatian:</strong> dasar 25 membuat selisih visual tampak berlebihan. Selisih angka tetap 7 buku." : "");
+    }
+    function drawAxes(data,min,max,plot,progress){
+      const [left,top,width,height] = plot;
+      const n=data.values.length;
+      let svg="<g font-family='system-ui,sans-serif' font-size='13' fill='#557078'>";
+      const divisions=4;
+      for(let i=0;i<=divisions;i++){
+        const value=min+(max-min)*i/divisions;
+        const y=top+height-i*height/divisions;
+        svg+="<line x1='"+left+"' y1='"+y+"' x2='"+(left+width)+"' y2='"+y+"' stroke='"+(i===0?"#8cab9f":"#e5eee9")+"' stroke-width='"+(i===0?2:1)+"'/>";
+        svg+="<text x='"+(left-13)+"' y='"+(y+5)+"' text-anchor='end'>"+Number(value.toFixed(2)).toLocaleString("id-ID")+"</text>";
+      }
+      const step=width/n;
+      data.values.forEach((value,index)=>{
+        const center=left+step*(index+.5);
+        const y=top+height-(value-min)/(max-min)*height;
+        if(activeType==="column"){
+          const barW=Math.min(step*.53,76),barH=Math.max(0,(value-min)/(max-min)*height*progress);
+          svg+="<rect x='"+(center-barW/2)+"' y='"+(top+height-barH)+"' width='"+barW+"' height='"+barH+"' rx='5' fill='"+colors[index]+"' />";
+          svg+="<text x='"+center+"' y='"+Math.max(top+14,top+height-barH-9)+"' text-anchor='middle' font-weight='800' fill='#20494f'>"+value+"</text>";
+        }
+        svg+="<text x='"+center+"' y='"+(top+height+26)+"' text-anchor='middle' font-size='"+(activeCase==="pekan"?12:13)+"'>"+escapeHTML(data.labels[index])+"</text>";
+      });
+      svg+="<text x='"+(left+width/2)+"' y='300' text-anchor='middle' fill='#466970' font-weight='800'>"+escapeHTML(data.x)+"</text>";
+      svg+="<text transform='translate(16,"+(top+height/2)+") rotate(-90)' text-anchor='middle' fill='#466970' font-weight='800'>Buku dipinjam (buku)</text>";
+      if(activeType==="line"){
+        const points=data.values.map((value,index)=>({
+          x:left+step*(index+.5),
+          y:top+height-(value-min)/(max-min)*height
+        }));
+        const d=points.map((p,i)=>(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)).join(" ");
+        let length=0;
+        for(let i=1;i<points.length;i++)length+=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+        svg+="<path d='"+d+"' fill='none' stroke='#108f7d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='"+length+"' stroke-dashoffset='"+(length*(1-progress))+"' />";
+        points.forEach((p,i)=>{
+          const reveal=Math.max(0,Math.min(1,(progress*points.length-i)*2));
+          svg+="<circle cx='"+p.x+"' cy='"+p.y+"' r='"+(6*reveal)+"' fill='"+colors[i]+"' stroke='white' stroke-width='2'/>";
+          if(reveal>.4)svg+="<text x='"+p.x+"' y='"+(p.y-15)+"' text-anchor='middle' fill='#20494f' font-weight='800' opacity='"+reveal+"'>"+data.values[i]+"</text>";
+        });
+      }
+      return "<svg viewBox='0 0 640 320' role='img' aria-label='Grafik "+typeNames[activeType]+" "+escapeHTML(data.label)+", data "+data.values.join(", ")+"'>"+svg+"</g></svg>";
+    }
+    function drawPie(data,progress){
+      const total=data.values.reduce((a,b)=>a+b,0);
+      const r=86, circumference=2*Math.PI*r;
+      let offset=0;
+      let svg="<svg viewBox='0 0 640 320' role='img' aria-label='Grafik lingkaran "+escapeHTML(data.label)+", total "+total+" buku'><g transform='rotate(-90 252 155)'>";
+      svg+="<circle cx='252' cy='155' r='"+r+"' fill='none' stroke='#edf1ef' stroke-width='76'/>";
+      data.values.forEach((value,i)=>{
+        const segment=value/total*circumference;
+        const shown=segment*progress;
+        svg+="<circle cx='252' cy='155' r='"+r+"' fill='none' stroke='"+colors[i]+"' stroke-width='76' stroke-dasharray='"+shown+" "+circumference+"' stroke-dashoffset='"+(-offset)+"' />";
+        offset+=segment;
+      });
+      svg+="</g><circle cx='252' cy='155' r='48' fill='#fff' /><text x='252' y='149' text-anchor='middle' font-size='24' font-weight='900' fill='#1f4f53'>"+total+"</text><text x='252' y='170' text-anchor='middle' font-size='12' fill='#5b7772'>buku</text>";
+      data.labels.forEach((label,i)=>{
+        const y=84+i*51;
+        svg+="<rect x='420' y='"+(y-12)+"' width='17' height='17' rx='4' fill='"+colors[i]+"'/>";
+        svg+="<text x='449' y='"+y+"' font-size='14' fill='#21484a' font-family='system-ui,sans-serif' font-weight='750'>"+escapeHTML(label)+"</text>";
+        svg+="<text x='449' y='"+(y+18)+"' font-size='12' fill='#57757b' font-family='system-ui,sans-serif'>"+data.values[i]+" buku · "+((data.values[i]/total*100).toFixed(0))+"%</text>";
+      });
+      return svg+"</svg>";
+    }
+    function renderChart(progress){
+      if(!activeType)return;
+      const data=cases[activeCase];
+      if(activeType==="pie"){
+        el("chartContainer").innerHTML=drawPie(data,progress);
+      }else{
+        const min=activeCase==="kelas" && activeType==="column" && !el("zeroAxis").checked?25:0;
+        const max=activeCase==="kelas"?40:activeCase==="pekan"?25:20;
+        el("chartContainer").innerHTML=drawAxes(data,min,max,[74,39,520,213],progress);
+      }
+    }
+    function tick(time){
+      if(animationPaused)return;
+      if(!lastFrame)lastFrame=time;
+      const elapsed=Math.min(time-lastFrame,48);
+      lastFrame=time;
+      animationProgress=Math.min(1,animationProgress+elapsed/animationDuration);
+      const easing=1-Math.pow(1-animationProgress,3);
+      renderChart(easing);
+      if(animationProgress<1)animationId=requestAnimationFrame(tick);
+      else animationId=0;
+    }
+    function animateChart(){
+      clearAnimation();
+      animationProgress=reduceMotion?1:0;
+      updateChartControls();
+      renderChart(animationProgress);
+      if(!reduceMotion)animationId=requestAnimationFrame(tick);
+    }
+    document.querySelectorAll("[data-dataset]").forEach(button=>button.addEventListener("click",()=>chooseCase(button.dataset.dataset)));
+    document.querySelectorAll("[data-predict]").forEach(button=>button.addEventListener("click",()=>choosePrediction(button.dataset.predict)));
+    document.querySelectorAll("[data-chart]").forEach(button=>button.addEventListener("click",()=>{
+      activeType=button.dataset.chart;
+      updateChartControls();
+      feedback("predictFeedback","<strong>Eksplorasi tampilan:</strong> "+cases[activeCase].reason+(activeType!==cases[activeCase].best?" Kamu sedang mencoba bentuk alternatif. Periksa apakah pembacaan polanya menjadi lebih sulit.":""),activeType===cases[activeCase].best);
+      animateChart();
+    }));
+    document.querySelectorAll(".jump-case").forEach(button=>button.addEventListener("click",()=>{
+      chooseCase(button.dataset.jump);
+      el("studio").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});
+    }));
+    el("zeroAxis").addEventListener("change",()=>{if(activeType){animateChart();}});
+    el("replay").addEventListener("click",()=>{if(activeType)animateChart();});
+    el("pause").addEventListener("click",()=>{
+      if(!activeType||reduceMotion)return;
+      animationPaused=!animationPaused;
+      el("pause").textContent=animationPaused?"▶ Lanjut":"Ⅱ Jeda";
+      if(animationPaused){if(animationId)cancelAnimationFrame(animationId);animationId=0;}
+      else{lastFrame=0;animationId=requestAnimationFrame(tick);}
+    });
+    el("studioReset").addEventListener("click",()=>chooseCase("kelas"));
+    const revealScale=correct=>{
+      feedback("scaleFeedback",correct?"<strong>✓ Tepat!</strong> Selisih 35 − 28 selalu 7 buku. Lihat mengapa gambarnya bisa menipu.":"<strong>Periksa angka dulu.</strong> Skala dapat mengubah kesan tinggi kolom. Nilai 28 dan 35 tetap sama, sehingga selisihnya tetap 7.",correct);
+      el("comparison").hidden=false;
+      el("scaleExplanation").hidden=false;
+      requestAnimationFrame(()=>el("comparison").classList.add("is-shown"));
+      updateProgress("scale");
+    };
+    el("scaleRight").addEventListener("click",()=>revealScale(true));
+    el("scaleWrong").addEventListener("click",()=>revealScale(false));
+    el("taskCheck").addEventListener("click",()=>{
+      if(!answered(["task1","task2","task3","task4","task5"])){feedback("taskFeedback","Kerjakan semua lima misi terlebih dahulu bersama pasangan. Tuliskan setidaknya satu prediksi pada setiap misi.",false);return;}
+      feedback("taskFeedback","<strong>Cek bersama pasangan.</strong> (1) Kolom, VIII D = 35, selisih 7. (2) Garis, pekan 2 ke 3 turun 2. (3) Lingkaran, cerita 45%, sains 30%. (4) Angka tetap, sumbu mulai 0 lebih jujur untuk kolom. (5) MATCH = 3, INDEX = Bahasa Indonesia. Pastikan grafik buatanmu mempunyai judul, label, satuan, dan skala.",true);
+      updateProgress("tasks");
+    });
+    el("printPage").addEventListener("click",()=>window.print());
+    const questions=[
+      {q:"Kamu ingin membandingkan banyak peminjaman pada empat kelas. Grafik yang sesuai?",opts:["Kolom","Garis","Lingkaran"],answer:0,why:"Perbandingan antar kategori jelas lewat panjang kolom yang dimulai dari sumbu 0."},
+      {q:"Jumlah buku dipinjam berubah dari pekan 1 sampai pekan 4. Grafik yang memudahkan membaca tren?",opts:["Lingkaran","Garis","Batang"],answer:1,why:"Garis menghubungkan titik menurut urutan waktu sehingga pola naik-turun terlihat."},
+      {q:"Sebanyak 12 dari 40 buku bertema sains. Berapa persentase sains?",opts:["12%","30%","40%"],answer:1,why:"12 ÷ 40 × 100% = 30%, karena 40 adalah jumlah seluruh buku."},
+      {q:"Grafik kolom untuk angka 28 dan 35 diganti dasar sumbunya dari 0 menjadi 25. Selisih data ...",opts:["Tetap 7","Berubah 10","Menjadi tiga kali lipat"],answer:0,why:"Selisih angka tetap 35 − 28 = 7. Dasar 25 hanya memperbesar tampilan perbedaannya."},
+      {q:"Kilas balik. Pada A2:A5 tercantum MAT, IPA, BIN, IPS. Hasil =MATCH(\"BIN\",A2:A5,0) adalah ...",opts:["4","3","BIN"],answer:1,why:"MATCH memberikan posisi relatif ketiga dalam A2:A5. Baris fisiknya berada di baris 4."}
+    ];
+    function buildQuiz(){
+      el("quizItems").innerHTML=questions.map((item,index)=>{
+        const options=item.opts.map((option,i)=>"<label><input type='radio' name='quiz"+index+"' value='"+i+"'>"+escapeHTML(option)+"</label>").join("");
+        return "<fieldset class='quizbox' id='quizQuestion"+index+"'><legend>"+(index+1)+". "+escapeHTML(item.q)+"</legend><div class='options'>"+options+"</div></fieldset>";
+      }).join("");
+    }
+    el("quizForm").addEventListener("submit",event=>{
+      event.preventDefault();
+      const expected=Number(el("predicted").value);
+      if(el("predicted").value.trim()===""||!Number.isInteger(expected)||expected<0||expected>5){
+        feedback("quizWarning","Isi perkiraan skor berupa bilangan bulat dari 0 sampai 5 sebelum mengirim kuis.",false);
+        el("predicted").focus();return;
+      }
+      const answers=questions.map((item,i)=>document.querySelector("input[name='quiz"+i+"']:checked"));
+      const missing=answers.findIndex(answer=>!answer);
+      if(missing>=0){feedback("quizWarning","Jawab seluruh lima pertanyaan lebih dulu. Periksa nomor "+(missing+1)+".",false);el("quizQuestion"+missing).scrollIntoView({block:"center"});return;}
+      el("quizWarning").hidden=true;
+      let score=0;
+      const explanations=questions.map((item,i)=>{
+        const choice=Number(answers[i].value),correct=choice===item.answer;
+        if(correct)score++;
+        return "<p><strong>"+(correct?"✓ Tepat":"↻ Perlu diperbaiki")+" — No. "+(i+1)+"</strong>. Jawabanmu "+escapeHTML(item.opts[choice])+". Jawaban acuan <strong>"+escapeHTML(item.opts[item.answer])+"</strong>. "+escapeHTML(item.why)+"</p>";
+      }).join("");
+      feedback("quizFeedback","<h3>Hasil "+score+"/5 benar</h3><p>Prediksimu "+expected+"/5. Selisih prediksi dan hasil "+Math.abs(score-expected)+" poin. Gunakan perbedaan ini untuk menilai seberapa tepat perkiraan pemahamanmu.</p>"+explanations+(score<4?"<p><strong>Tindak lanjut:</strong> Kunjungi lagi simulasi dan periksa soal yang keliru.</p>":"<p><strong>Tindak lanjut:</strong> Coba kasus data baru dan jelaskan alasannya kepada teman.</p>"),score>=4);
+      updateProgress("quiz");
+    });
+    el("quizReset").addEventListener("click",()=>{
+      el("quizForm").reset();
+      el("predicted").value="";
+      el("quizWarning").hidden=true;
+      el("quizFeedback").hidden=true;
+      el("predicted").focus();
+    });
+    el("exitCheck").addEventListener("click",()=>{
+      if(!answered(["exit1","exit2","exit3"])){feedback("exitFeedback","Tulis jawaban tiga tiket keluar dari ingatan terlebih dahulu.",false);return;}
+      feedback("exitFeedback","Jawaban acuan: <strong>garis</strong> karena waktu berurutan; sumbu kolom perlu <strong>label, satuan, dan dasar nol</strong>; 12 ÷ 40 × 100% = <strong>30%</strong>. Perbaiki satu jawabanmu jika perlu.",true);
+    });
+    let reflectionLevel=null;
+    document.querySelectorAll("[data-level]").forEach(button=>button.addEventListener("click",()=>{
+      reflectionLevel=button.dataset.level;
+      markButtons("level",reflectionLevel);
+    }));
+    el("reflectionCheck").addEventListener("click",()=>{
+      if(!reflectionLevel||!el("reflectionProof").value.trim()){
+        feedback("reflectionFeedback","Pilih salah satu lampu belajar dan tulis bukti dari misi atau kuis beserta latihan berikutnya.",false);return;
+      }
+      const prompts={
+        green:"Hijau — Coba jelaskan grafik dan alasan memilih skala kepada teman, lalu kerjakan satu kasus baru.",
+        yellow:"Kuning — Pilih satu soal yang keliru, coba tanpa catatan, kemudian periksa penjelasannya.",
+        red:"Merah — Minta teman/guru mendampingi saat menggambar dua kolom sederhana mulai dari nol."
+      };
+      feedback("reflectionFeedback","<strong>Refleksimu tercatat pada tampilan ini.</strong> "+prompts[reflectionLevel]+" Catat pengulangan pada hari ke-3, ke-7, dan ke-14.",true);
+      updateProgress("reflection");
+    });
+    buildQuiz();
+    chooseCase("kelas");
+  </script>
+</body>
+</html>

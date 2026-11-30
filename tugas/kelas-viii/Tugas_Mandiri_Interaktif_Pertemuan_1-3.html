@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Studio Data VIII | Tugas Mandiri Informatika Pertemuan 1–3</title>
+<style>
+:root{--ink:#163449;--muted:#557083;--deep:#102b40;--teal:#137d7a;--mint:#dff5ea;--gold:#f2b64d;--line:#dce7e9;--paper:#fff;--bg:#f3f7f7;--bad:#923d37}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}:focus-visible{outline:3px solid #d99121;outline-offset:3px}
+[hidden]{display:none!important}a{color:inherit}.wrap{max-width:1180px;margin:auto;width:calc(100% - 32px)}
+.top{background:var(--deep);color:#f5fff9}.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:15px 0;gap:14px}.brand{font-weight:850;letter-spacing:.025em;display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;display:grid;place-items:center;border-radius:14px;border:1px solid #7abfbd;color:#bcfff2;font-size:24px}.top a{font-size:.88rem;color:#b8e9d9;text-decoration:none}.top a:hover{text-decoration:underline}
+.hero{background:radial-gradient(circle at 90% 0,#2d7769 0,transparent 37%),linear-gradient(112deg,#102b40,#16495d);color:white}.hero .wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;padding:55px 0 50px;align-items:center}.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#b2f3d9;font-size:.8rem;font-weight:820}h1{font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.05;letter-spacing:-.045em;margin:13px 0 17px}h1 em{font-style:normal;color:#aaf3d8}.hero p{max-width:600px;color:#d7e9ec;font-size:1.08rem}.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hero-tags span{border-radius:30px;border:1px solid #ffffff40;background:#ffffff16;padding:6px 13px;font-size:.83rem}.hero-card{background:#ffffff12;border:1px solid #ffffff38;border-radius:25px;padding:27px 21px;min-height:230px;display:grid;gap:12px;align-content:center}.hero-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;height:115px;border-bottom:2px solid #cee6e2;padding:0 16px}.hero-rows i{display:block;border-radius:8px 8px 0 0;background:#87d7c6}.hero-rows i:nth-child(1){height:52%}.hero-rows i:nth-child(2){height:88%;background:#f1bc62}.hero-rows i:nth-child(3){height:65%}.hero-card strong{font-size:.94rem}.hero-card small{color:#d5eae7}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:23px;align-items:start;padding:31px 0 70px}.sidebar{position:sticky;top:15px;background:white;border:1px solid var(--line);padding:19px;border-radius:18px;box-shadow:0 10px 24px #12324609}.sidebar h2{font-size:1rem;margin:0 0 8px}.sidebar strong{font-size:.9rem}.meter{margin:11px 0 15px;background:#e6f0f0;border-radius:20px;height:9px;overflow:hidden}.meter>div{height:100%;width:0;background:#159d87;transition:width .25s}.sidebar ol{list-style:none;padding:0;margin:12px 0}.sidebar li{border-top:1px solid #edf2f3}.sidebar a{display:block;padding:11px 0;color:#3a5569;text-decoration:none;font-size:.88rem}.sidebar a:hover{color:#137d7a;text-decoration:underline}.muted{color:var(--muted)}.small{font-size:.86rem}.statusline{font-size:.78rem;color:#526b72}
+.content{min-width:0;display:grid;gap:22px}.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:clamp(21px,3vw,33px);box-shadow:0 12px 25px #12324609;scroll-margin-top:15px}.tag{display:inline-flex;gap:7px;text-transform:uppercase;letter-spacing:.095em;color:var(--teal);font-size:.77rem;font-weight:850}.panel h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.21;letter-spacing:-.03em;margin:10px 0 12px}.panel h3{font-size:1.08rem;margin:0 0 9px}.panel p{margin:10px 0 15px}.callout{padding:15px 18px;border-radius:12px;background:#e9f7f1;border-left:4px solid #18a58f;margin:17px 0}.hints{display:flex;flex-wrap:wrap;gap:7px}.hints span{border-radius:8px;background:#edf3f5;padding:6px 9px;font-size:.79rem;font-weight:650;color:#456172}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.subcard{border:1px solid var(--line);background:#fbfdfd;border-radius:17px;padding:19px;min-width:0}.field{margin:13px 0}.field label{display:block;font-weight:720;font-size:.92rem;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1.5px solid #bccfd5;border-radius:11px;padding:10px 12px;background:white;color:var(--ink)}.field textarea{min-height:78px;resize:vertical}.field input[type=number]{appearance:textfield}.buttons{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px 0}.btn{padding:10px 16px;min-height:44px;font-weight:750;border-radius:11px;border:1px solid #b8ccd0;background:white;color:#184359}.btn:hover:not(:disabled){background:#f0f8f5;border-color:#179780}.btn.primary{border-color:#137d7a;background:#137d7a;color:white}.btn.primary:hover:not(:disabled){background:#086761}.btn.secondary{background:#e4f5ee;border-color:#a8cdbc}.btn.danger{border-color:#e5b6ad;color:#913e35}
+.feedback{padding:13px 16px;border-radius:12px;background:#edf4f8;color:#29495e;white-space:pre-line;margin:12px 0;font-size:.91rem}.feedback.good{background:#e2f5e8;color:#195b47}.feedback.warn{background:#fff5e3;color:#705221}.feedback.error{background:#fdeeea;color:#85382f}
+.data-table{width:100%;border-collapse:collapse;font-size:.9rem}.data-table th{background:#eaf3f2;color:#2a4f5a;text-align:left;padding:9px;border-bottom:1px solid #cbdcde}.data-table td{padding:9px;border-bottom:1px solid #e3ecee;vertical-align:middle}.data-table tr:last-child td{border-bottom:0}.data-table input{width:100%;min-width:90px;padding:8px;border:1px solid #bfd0d4;border-radius:8px;background:white;color:var(--ink)}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:13px;margin:12px 0}.generated{background:#f1f8f7}.generated td,.generated th{white-space:nowrap}.table-label{font-weight:750;color:#325866;margin:12px 0 5px}
+.flowmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:17px 0}.flowmap>div{border:1px solid #c8e3e0;border-radius:11px;padding:10px;text-align:center;background:#f2fbf6}.flowmap strong{display:block;color:#146b68}.flowmap small{font-size:.78rem;color:#486571}.choice-row{display:grid;grid-template-columns:1fr minmax(125px,.55fr);gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.choice-row:last-child{border-bottom:0}.choice-row select{border:1px solid #bccdd1;border-radius:9px;padding:9px;width:100%;background:white}.choice-row strong{display:block}
+.graph-shell{border-radius:18px;background:linear-gradient(155deg,#f7fcfa,#ecf5f7);border:1px solid #d2e5e7;padding:15px;margin:17px 0}.graph-shell svg{display:block;width:100%;height:auto;max-height:400px}.graph-caption{margin-top:4px;font-size:.87rem;color:#4c6e7c}.traffic{display:flex;gap:9px;flex-wrap:wrap}.traffic .btn[aria-pressed=true]{background:#dff4e9;border:2px solid #148b79}.quiz-item{padding:17px 0;border-bottom:1px solid var(--line)}.quiz-item fieldset{border:0;padding:0;margin:0}.quiz-item legend{font-weight:770;margin:0 0 8px}.quiz-option{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:7px 0;border-radius:10px;border:1px solid #dfe9eb;background:#f6faf9;cursor:pointer}.quiz-option input{accent-color:var(--teal)}.quiz-result{font-size:.9rem;margin-top:9px}.footer{background:var(--deep);color:white;border-radius:16px;padding:21px;margin-top:18px}.footer p{color:#d1e3ea}.footer .btn{border-color:#d1e3e9}.footer .primary{border-color:#40ad9a;background:#1a907e}.print-report{display:none;white-space:pre-wrap}
+.notebook-preview{background:#f6faf8;border:1px solid var(--line);padding:20px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font:inherit;max-height:700px;overflow:auto}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.sidebar{position:static}.sidebar ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.hero .wrap{grid-template-columns:1fr}.hero-card{display:none}}
+@media(max-width:650px){.grid2,.grid3,.flowmap{grid-template-columns:1fr}.choice-row{grid-template-columns:1fr}.hero .wrap{padding:42px 0}.sidebar ol{grid-template-columns:1fr 1fr}.panel{padding:20px}.table-scroll{margin-left:-4px;margin-right:-4px}}
+@media print{body{background:#fff}.top,.hero,.layout{display:none!important}.print-report{display:block!important;padding:12mm;color:black;font:10pt/1.5 Consolas,monospace;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><div class="brand"><div class="logo" aria-hidden="true">▥</div> STUDIO DATA <span style="font-weight:500;opacity:.73">/ KELAS VIII</span></div><a href="#petunjuk">Petunjuk tugas ↓</a></div></div>
+<header class="hero"><div class="wrap"><div><div class="eyebrow">Informatika · Analisis Data · Pertemuan 1–3</div><h1>Data buatanmu.<br><em>Temuanmu sendiri.</em></h1><p>Buat mini perpustakaan, buktikan hasil pencarian dengan rumus, lalu ceritakan datanya lewat grafik yang jujur.</p><div class="hero-tags"><span>01 · Cari informasi</span><span>02 · Temukan posisi</span><span>03 · Visualisasikan</span><span>Mandiri · Offline</span></div></div><div class="hero-card" aria-hidden="true"><div class="hero-rows"><i></i><i></i><i></i></div><strong>Tabel → Pencarian → Grafik</strong><small>Satu kumpulan data, tiga cara berpikir</small></div></div></header>
+<div class="wrap layout">
+<aside class="sidebar" aria-label="Navigasi tahapan"><h2>Progres belajarmu</h2><strong id="progress-text">0 dari 7 tahap</strong><div role="progressbar" id="progress-bar" aria-label="Tahap selesai" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" class="meter"><div id="progress-fill"></div></div><ol><li><a href="#ingat">01 · Ingat kembali</a></li><li><a href="#tabel">02 · Susun tabel</a></li><li><a href="#pencarian">03 · Uji pencarian</a></li><li><a href="#referensi">04 · MATCH & INDEX</a></li><li><a href="#grafik">05 · Studio grafik</a></li><li><a href="#kuis">06 · Kuis campuran</a></li><li><a href="#hasil">07 · Refleksi & hasil</a></li></ol><p class="small"><a href="#catatan-buku">Format catatan buku tulis</a></p><div class="statusline" id="save-status" role="status">Menyiapkan penyimpanan…</div></aside>
+<main class="content" id="main">
+<section class="panel" id="petunjuk"><span class="tag">Mulai di sini</span><h2>Satu proyek mini, tujuh tantangan</h2><p>Kamu menjadi pengelola perpustakaan kelas. Buat data <strong>empat jenis atau judul buku</strong>, masing-masing memiliki kode, nama, dan jumlah peminjaman. Gunakan angka simulasi buatanmu, lalu selesaikan semua tantangan.</p><div class="flowmap"><div><strong>Data</strong><small>Tulis 4 baris sendiri</small></div><div><strong>Rumus</strong><small>Tebak, uji, jelaskan</small></div><div><strong>Grafik</strong><small>Pilih, buat, kritik</small></div></div><div class="field" style="max-width:380px"><label for="student-code">Kode siswa / nama panggilan (opsional)</label><input id="student-code" data-store maxlength="36" placeholder="Contoh: VIII-A-07" autocomplete="off"></div><div class="callout"><strong>Pengumpulan: buku tulis pada pertemuan ke-4 (minggu depan)</strong><br>Kerjakan latihan dan periksa jawaban di halaman ini secara offline. Catat hasil penting di buku tulis dengan nama dan kelas. <strong>Tidak perlu mengirim file TXT, foto, atau tangkapan layar.</strong> Bawa buku tulismu saat pertemuan ke-4. <a href="#catatan-buku">Lihat format jawaban yang perlu ditulis.</a></div></section>
+<section class="panel" id="ingat"><span class="tag">01 · ±7 menit · Retrieval practice</span><h2>Mulai dari ingatanmu</h2><p>Tutup catatan selama dua menit. Jawab tiga pertanyaan berikut, lalu tekan <strong>Periksa ingatan</strong> untuk membandingkan penjelasanmu.</p><div class="field"><label for="recall-1">1. Apa perbedaan sort, filter, dan lookup?</label><textarea id="recall-1" data-store placeholder="Tulis dengan kata-katamu sendiri…"></textarea></div><div class="field"><label for="recall-2">2. Apa perbedaan arah pencarian VLOOKUP dan HLOOKUP?</label><textarea id="recall-2" data-store></textarea></div><div class="field"><label for="recall-3">3. Apa perbedaan keluaran MATCH dan INDEX?</label><textarea id="recall-3" data-store></textarea></div><div class="buttons"><button type="button" class="btn primary" id="recall-check">Periksa ingatan</button></div><div class="feedback" id="recall-feedback" role="status" hidden></div></section>
+<section class="panel" id="tabel"><span class="tag">02 · ±15 menit · Rancang datamu</span><h2>Bangun tabel perpustakaanmu</h2><p>Isi empat baris. Gunakan kode unik seperti B01 atau S02, nama buku atau tema yang kamu tentukan sendiri, dan jumlah peminjaman bulat antara 1–100. Semua data adalah simulasi untuk tugas ini.</p><div class="hints"><span>4 kode unik</span><span>4 nama pilihanmu</span><span>4 angka positif</span><span>Pencocokan kode persis</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>No.</th><th>A · Kode</th><th>B · Buku / tema</th><th>C · Peminjaman</th></tr></thead><tbody id="data-editor"></tbody></table></div><div class="field"><label for="data-reason">Mengapa kamu memilih empat buku atau tema tersebut?</label><textarea id="data-reason" data-store placeholder="Jelaskan alasan pengelompokan data…"></textarea></div><div class="buttons"><button type="button" class="btn primary" id="data-check">Periksa & gunakan tabel saya</button></div><div id="data-feedback" class="feedback" role="status">Isi semua sel, kemudian periksa tabel untuk membuka simulasi pencarian dan grafik.</div><div id="data-previews" hidden><div class="grid2"><div><div class="table-label">Tabel vertikal A2:C5</div><div id="vertical-table" class="table-scroll"></div></div><div><div class="table-label">Tabel horizontal E1:H3</div><div id="horizontal-table" class="table-scroll"></div></div></div><p class="small muted">Posisi pertama dalam A2:A5 ialah A2. Baris pertama tabel horizontal adalah kode. Cek tabelmu jika menemukan hasil berbeda.</p></div></section>
+<section class="panel" id="pencarian"><span class="tag">03 · ±12 menit · Pertemuan 1</span><h2>Temukan pasangan kodenya</h2><p>Lakukan dua pencarian dengan <strong>kode yang sudah kamu masukkan</strong>. Baca tabel vertikal dari kolom kode, dan tabel horizontal dari baris kode. Prediksi hasilnya sebelum memeriksa.</p><div class="grid2"><div class="subcard"><h3>↓ Misi VLOOKUP</h3><p class="small muted">Cari kode pada kolom A, ambil nama dari kolom B pada baris yang sama.</p><div class="field"><label for="v-code">Kode yang dicari</label><input id="v-code" data-store placeholder="Contoh B02"></div><div class="field"><label for="v-answer">Prediksi nama yang ditemukan</label><input id="v-answer" data-store placeholder="Nama persis dari tabelmu"></div><div class="buttons"><button class="btn primary" type="button" id="v-check">Periksa VLOOKUP</button></div><div id="v-feedback" class="feedback" role="status">Gunakan data dari tabel buatanmu.</div></div><div class="subcard"><h3>→ Misi HLOOKUP</h3><p class="small muted">Cari kode pada baris teratas, lalu ambil nama dari baris kedua di kolom yang sama.</p><div class="field"><label for="h-code">Kode yang dicari</label><input id="h-code" data-store placeholder="Gunakan kode lain"></div><div class="field"><label for="h-answer">Prediksi nama yang ditemukan</label><input id="h-answer" data-store placeholder="Nama persis dari tabelmu"></div><div class="buttons"><button class="btn primary" type="button" id="h-check">Periksa HLOOKUP</button></div><div id="h-feedback" class="feedback" role="status">Bandingkan susunan horizontal dengan vertikal.</div></div></div><div class="callout small">Ingat, mode cocok persis <strong>FALSE</strong> pada VLOOKUP/HLOOKUP meminta kode yang sama tepat. Kode yang tidak ada umumnya menghasilkan <strong>#N/A</strong> pada aplikasi spreadsheet.</div></section>
+<section class="panel" id="referensi"><span class="tag">04 · ±13 menit · Pertemuan 2</span><h2>Temukan posisi, lalu ambil isi</h2><p><strong>MATCH</strong> menemukan urutan relatif di A2:A5. <strong>INDEX</strong> mengambil isi berdasarkan posisi. <strong>CHOOSE</strong> mengambil pilihan yang ditulis di dalam rumus. Gunakan tabel yang sama agar jawabanmu bisa dibuktikan.</p><div class="grid2"><div class="subcard"><h3>MATCH → INDEX</h3><div class="field"><label for="ref-code">Kode dari tabelmu</label><input id="ref-code" data-store placeholder="Misalnya B03"></div><div class="field"><label for="ref-position">Prediksi MATCH(kode, A2:A5, 0)</label><input id="ref-position" data-store type="number" min="1" max="4" placeholder="Posisi 1 sampai 4"></div><div class="field"><label for="ref-name">Prediksi INDEX(B2:B5, posisi MATCH)</label><input id="ref-name" data-store placeholder="Nama pada posisi tersebut"></div></div><div class="subcard"><h3>CHOOSE</h3><p class="small">Daftar di dalam rumus adalah <strong>Selasa, Rabu, Kamis</strong>.</p><div class="field"><label for="choose-number">Pilih nomor CHOOSE</label><select id="choose-number" data-store><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></div><div class="field"><label for="choose-answer">Prediksi hasil CHOOSE</label><input id="choose-answer" data-store placeholder="Hari yang terpilih"></div><div class="callout small">Nomor posisi MATCH dihitung mulai dari awal rentang. A2 adalah posisi ke-1, meskipun nomor baris lembar kerjanya 2.</div></div></div><div class="buttons"><button id="ref-check" class="btn primary" type="button">Uji tiga hasil</button></div><div class="feedback" id="ref-feedback" role="status">Coba hitung sendiri sebelum membuka penjelasan.</div><div class="field"><label for="ref-reason">Mengapa INDEX + MATCH lebih mudah digunakan saat posisi kode bisa berubah?</label><textarea id="ref-reason" data-store placeholder="Jelaskan hubungan posisi dan isi sel…"></textarea></div></section>
+<section class="panel" id="grafik"><span class="tag">05 · ±18 menit · Pertemuan 3</span><h2>Ubah tabel menjadi cerita visual</h2><p>Data buatanmu digunakan untuk membandingkan kategori dan bagian dari total. Contoh data waktu untuk latihan tren adalah <strong>pekan 1–4: 12, 16, 14, 21 peminjaman</strong>.</p><div class="subcard"><h3>Pilih grafik sesuai pertanyaan</h3><div class="choice-row"><div><strong>A · Bandingkan empat kategori bukumu</strong><span class="muted small">Kategori mana paling banyak dipinjam?</span></div><select id="chart-a" data-store aria-label="Jenis grafik untuk membandingkan kategori"><option value="">Pilih grafik</option><option value="bar">Kolom / batang</option><option value="line">Garis</option><option value="pie">Lingkaran</option></select></div><div class="choice-row"><div><strong>B · Lihat perubahan dari pekan ke pekan</strong><span class="muted small">Apakah jumlah peminjaman naik atau turun?</span></div><select id="chart-b" data-store aria-label="Jenis grafik untuk tren waktu"><option value="">Pilih grafik</option><option value="bar">Kolom / batang</option><option value="line">Garis</option><option value="pie">Lingkaran</option></select></div><div class="choice-row"><div><strong>C · Lihat bagian dari satu total</strong><span class="muted small">Berapa persen tiap tema dari semua peminjaman?</span></div><select id="chart-c" data-store aria-label="Jenis grafik untuk bagian dari total"><option value="">Pilih grafik</option><option value="bar">Kolom / batang</option><option value="line">Garis</option><option value="pie">Lingkaran</option></select></div></div>
+<div class="grid2"><div class="field"><label for="chart-type">Jelajahi pratinjau grafik</label><select id="chart-type" data-store><option value="bar">Kolom · Data buatanmu</option><option value="line">Garis · Data empat pekan</option><option value="pie">Lingkaran · Data buatanmu</option></select></div><div class="field"><label for="chart-scale">Titik awal sumbu pada grafik kolom</label><select id="chart-scale" data-store><option value="zero">Mulai dari nol</option><option value="cut">Potong mendekati nilai terkecil</option></select></div></div><div class="field"><label for="chart-title">Judul grafik buatanmu</label><input data-store id="chart-title" placeholder="Contoh: Peminjaman Buku Perpustakaan Kelas VIII"></div><div class="graph-shell"><svg id="chart-svg" viewBox="0 0 720 350" role="img" aria-label="Pratinjau grafik"></svg><div class="graph-caption" id="graph-caption">Simpan tabelmu untuk menampilkan grafik.</div></div>
+<div class="grid2"><div class="subcard"><h3>Hitung bagian dari total</h3><div class="field"><label for="percent-code">Pilih kategori dari data buatanmu</label><select id="percent-code" data-store><option value="">Simpan tabel terlebih dahulu</option></select></div><div class="field"><label for="percent-answer">Persentasenya dari total (%)</label><input type="number" min="0" max="100" step="0.01" id="percent-answer" data-store placeholder="Contoh 30"></div><p class="small muted">Rumus: jumlah kategori ÷ jumlah semua kategori × 100%.</p></div><div class="subcard"><h3>Selidiki skala</h3><p>Gunakan pilihan sumbu <strong>nol</strong> dan <strong>dipotong</strong> di atas. Bandingkan panjang kolom, lalu lihat nilai di atas kolom.</p><div class="field"><label for="scale-reason">Mengapa grafik kolom dengan sumbu dipotong bisa menyesatkan?</label><textarea id="scale-reason" data-store placeholder="Apa yang berubah pada kesan visual? Apakah datanya ikut berubah?"></textarea></div></div></div><div class="buttons"><button id="chart-check" class="btn primary" type="button">Periksa rancangan grafik</button></div><div class="feedback" id="chart-feedback" role="status">Pilih tiga bentuk grafik, hitung persen, tulis judul, dan jelaskan skala.</div></section>
+<section class="panel" id="kuis"><span class="tag">06 · ±9 menit · Interleaving</span><h2>Kuis campuran tanpa catatan</h2><p>Sepuluh soal memadukan ulasan pertemuan 1–2 dan penerapan visualisasi pertemuan 3. Prediksi jumlah benar sebelum memeriksa. Jawaban dan alasan baru ditampilkan setelah kamu mencoba seluruh soal.</p><div class="field" style="max-width:300px"><label for="quiz-estimate">Prediksi hasil benar (0–10)</label><input id="quiz-estimate" data-store type="number" min="0" max="10" placeholder="Isi sebelum cek"></div><div id="quiz-list"></div><div class="buttons"><button id="quiz-check" class="btn primary" type="button">Periksa 10 jawaban</button></div><div id="quiz-feedback" class="feedback" role="status">Isi seluruh pertanyaan dan prediksi skor dahulu.</div></section>
+<section class="panel" id="hasil"><span class="tag">07 · ±6 menit · Metakognisi</span><h2>Refleksikan buktinya, lalu kumpulkan</h2><p>Setelah membaca umpan balik, pilih warna yang mencerminkan kemampuanmu sekarang.</p><div class="traffic" role="group" aria-label="Refleksi diri"><button class="btn" type="button" data-color="Hijau" aria-pressed="false">🟢 Hijau · Dapat menjelaskan</button><button class="btn" type="button" data-color="Kuning" aria-pressed="false">🟡 Kuning · Perlu latihan</button><button class="btn" type="button" data-color="Merah" aria-pressed="false">🔴 Merah · Perlu bantuan</button></div><div class="field"><label for="reflection-proof">Bukti yang mendukung pilihan warnamu</label><textarea id="reflection-proof" data-store placeholder="Contoh: Saya benar pada MATCH, tetapi masih keliru membaca skala…"></textarea></div><div class="field"><label for="reflection-next">Satu kegiatan yang akan kamu lakukan lagi dalam 3–7 hari</label><textarea id="reflection-next" data-store placeholder="Contoh: Menguji ulang perbedaan tiga grafik tanpa catatan…"></textarea></div><h3>🚪 Tiket keluar</h3><div class="field"><label for="exit-1">1. Bagaimana mencari nama buku dari kode di tabel vertikal?</label><input id="exit-1" data-store></div><div class="field"><label for="exit-2">2. Mengapa hasil MATCH berbeda dengan nomor baris lembar kerja?</label><input id="exit-2" data-store></div><div class="field"><label for="exit-3">3. Apa yang harus diperiksa pada sumbu nilai grafik kolom?</label><input id="exit-3" data-store></div><div class="footer"><h3>Pengumpulan di buku tulis</h3>
+<p>Selesaikan semua tantangan, periksa umpan balik, lalu tulis jawaban inti di buku tulis. Tidak perlu menyalin teks soal. <strong>Kumpulkan buku tulis pada pertemuan ke-4 minggu depan.</strong></p>
+<div class="buttons"><a class="btn primary" href="#catatan-buku">Lihat format dan ringkasan jawaban</a></div>
+<details><summary>Cadangan pribadi (opsional)</summary>
+<p>Berkas TXT dan cetak hanya untuk menyimpan salinan pribadi; guru menerima buku tulis.</p>
+<div class="buttons"><button class="btn" type="button" id="download-work">Unduh cadangan .txt</button><button class="btn" type="button" id="print-work">Cetak cadangan</button><button class="btn danger" type="button" id="reset-work">Mulai dari awal</button></div>
+<div id="export-feedback" class="small" role="status">Jawaban tetap perlu dicatat di buku tulis.</div></details></div></section>
+<section class="panel" id="catatan-buku"><span class="tag">Panduan pengumpulan</span>
+<h2>Salin jawaban inti ke buku tulis</h2>
+<p>Di bagian atas halaman buku, tulis <strong>nama, kelas, tanggal pengerjaan</strong> dan judul <strong>Tugas Informatika VIII - Pertemuan 1-3</strong>. Tulis nomor bagian dan jawabannya saja. Kamu boleh mencatat sedikit demi sedikit setelah setiap tahap.</p>
+<ol>
+<li><strong>Ingat kembali:</strong> tiga jawaban singkat yang sudah kamu coba.</li>
+<li><strong>Tabel:</strong> empat kode, judul buku, jumlah peminjaman, dan alasan pemilihan.</li>
+<li><strong>VLOOKUP dan HLOOKUP:</strong> kode serta nama hasil masing-masing pencarian.</li>
+<li><strong>MATCH, INDEX, CHOOSE:</strong> hasil dan alasan INDEX+MATCH.</li>
+<li><strong>Grafik:</strong> tiga pilihan jenis grafik, judul, kategori serta persentasenya, dan penjelasan sumbu terpotong. <strong>Gambar satu grafik kolom/batang sederhana</strong> dari empat angka tabelmu, dengan judul, nama kategori, angka sumbu yang mulai dari nol, serta satuan peminjaman.</li>
+<li><strong>Kuis 1-10:</strong> tulis huruf A/B/C saja, prediksi skor, skor sesudah diperiksa, dan satu hal yang akan diperbaiki.</li>
+<li><strong>Refleksi:</strong> warna pilihan, bukti, rencana belajar ulang, dan tiga jawaban tiket keluar.</li>
+</ol>
+<div class="callout"><strong>Pengingat:</strong> periksa dan perbaiki jawaban di layar terlebih dahulu. Ringkasan berikut diambil dari isianmu, jadi cocokkan kembali dengan hasil pemeriksaan. Tulisan tangan dan sketsa grafik adalah tugas yang diserahkan ke guru.</div>
+<div class="buttons"><button type="button" class="btn primary" id="show-notebook" aria-controls="notebook-preview" aria-expanded="false">Tampilkan / perbarui ringkasan untuk disalin</button></div>
+<pre id="notebook-preview" class="notebook-preview" hidden tabindex="-1"></pre>
+<p class="small muted">Jika ada bagian bertanda (belum diisi), kembali ke tahap terkait. Tidak ada jawaban yang dikirim ke internet dari halaman ini. <strong>Bawa buku tulis saat pertemuan ke-4 minggu depan.</strong></p></section>
+</main></div>
+<pre id="print-report" class="print-report" aria-hidden="true"></pre>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="spekat_viii_tugas_p1_p3_v1";
+const defaults=()=>({rows:Array.from({length:4},()=>({code:"",name:"",count:""})),datasetReady:false,recallChecked:false,lookup:{v:false,h:false},referenceSolved:false,chartSolved:false,quizAnswers:{},quizChecked:false,color:"",fields:{}});
+let state=defaults();
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&Array.isArray(saved.rows)&&saved.rows.length===4){
+    state=Object.assign(defaults(),saved);
+    state.lookup=Object.assign({v:false,h:false},saved.lookup||{});
+    state.fields=saved.fields&&typeof saved.fields==="object"?saved.fields:{};
+  }
+}catch(err){}
+const inputs=[...document.querySelectorAll("[data-store]")];
+for(const field of inputs){
+  if(Object.prototype.hasOwnProperty.call(state.fields,field.id))field.value=state.fields[field.id];
+  field.addEventListener("input",()=>{state.fields[field.id]=field.value;invalidateFromInput(field.id);save();});
+  if(field.tagName==="SELECT")field.addEventListener("change",()=>{state.fields[field.id]=field.value;invalidateFromInput(field.id);save();});
+}
+function save(){
+  for(const field of inputs)state.fields[field.id]=field.value;
+  try{localStorage.setItem(KEY,JSON.stringify(state));$("save-status").textContent="● Pekerjaan otomatis tersimpan di peramban.";}
+  catch(err){$("save-status").textContent="Penyimpanan otomatis terbatas. Catat jawaban di buku tulis sebelum menutup halaman.";}
+  progress();
+}
+function feedback(id,msg,kind=""){
+  const el=$(id);el.textContent=msg;el.className="feedback"+(kind?" "+kind:"");el.hidden=false;
+}
+function nonempty(id){return $(id).value.trim().length>0}
+function clearClaims(){
+  state.lookup={v:false,h:false};state.referenceSolved=false;state.chartSolved=false;
+  feedback("v-feedback","Tabel telah diperbarui. Uji kembali pencarian.");
+  feedback("h-feedback","Tabel telah diperbarui. Uji kembali pencarian.");
+  feedback("ref-feedback","Periksa kembali hasil fungsi berdasarkan tabel terbaru.");
+  feedback("chart-feedback","Periksa kembali grafik berdasarkan data terbaru.");
+}
+function invalidateFromInput(id){
+  if(id.startsWith("recall-"))state.recallChecked=false;
+  if(id==="data-reason"){}
+  if(id==="v-code"||id==="v-answer")state.lookup.v=false;
+  if(id==="h-code"||id==="h-answer")state.lookup.h=false;
+  if(["ref-code","ref-position","ref-name","choose-number","choose-answer","ref-reason"].includes(id))state.referenceSolved=false;
+  if(["chart-a","chart-b","chart-c","chart-title","chart-scale","chart-type","percent-code","percent-answer","scale-reason"].includes(id)){
+    state.chartSolved=false;
+    if(id==="chart-type"||id==="chart-scale"||id==="chart-title")drawChart();
+  }
+  if(id==="quiz-estimate"){state.quizChecked=false;quizFeedback();}
+}
+function normalize(s){return String(s).trim().replace(/\s+/g," ").toLocaleLowerCase("id");}
+function rows(){return state.rows.map(r=>({code:r.code.trim(),name:r.name.trim(),count:Number(r.count)}));}
+function validRows(){
+  const r=rows();
+  return r.length===4&&r.every(x=>/^[a-zA-Z0-9_-]{2,10}$/.test(x.code)&&x.name.length>=2&&x.name.length<=40&&Number.isInteger(x.count)&&x.count>=1&&x.count<=100)&&new Set(r.map(x=>normalize(x.code))).size===4;
+}
+function requireData(id){
+  if(state.datasetReady&&validRows())return true;
+  feedback(id,"Periksa dan simpan empat baris tabelmu di tahap 02 terlebih dahulu.","warn");return false;
+}
+function renderEditor(){
+  $("data-editor").replaceChildren();
+  const keys=[["code","Kode buku, misalnya B01","B01"],["name","Nama buku atau tema","Misalnya Cerita"],["count","Banyak peminjaman","28"]];
+  state.rows.forEach((row,index)=>{
+    const tr=document.createElement("tr"),number=document.createElement("th");
+    number.scope="row";number.textContent=String(index+1);tr.appendChild(number);
+    keys.forEach(([key,label,placeholder])=>{
+      const td=document.createElement("td"),el=document.createElement("input");
+      el.value=row[key];el.type=key==="count"?"number":"text";el.setAttribute("aria-label",label+" baris "+(index+1));
+      el.placeholder=placeholder;el.maxLength=key==="code"?10:40;
+      if(key==="count"){el.min="1";el.max="100";el.step="1";}
+      el.addEventListener("input",()=>{
+        state.rows[index][key]=el.value;
+        if(state.datasetReady){
+          state.datasetReady=false;
+          $("data-previews").hidden=true;
+          clearClaims();
+          feedback("data-feedback","Ada perubahan data. Tekan Periksa & gunakan tabel saya untuk memperbarui simulasi.","warn");
+          $("chart-svg").replaceChildren();
+          $("graph-caption").textContent="Periksa kembali tabel sebelum menampilkan grafik.";
+        }
+        save();
+      });
+      td.appendChild(el);tr.appendChild(td);
+    });$("data-editor").appendChild(tr);
+  });
+}
+function tableOf(headers,data){
+  const table=document.createElement("table");table.className="data-table generated";
+  const thead=document.createElement("thead"),tr=document.createElement("tr");
+  headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;tr.appendChild(th);});thead.appendChild(tr);table.appendChild(thead);
+  const tbody=document.createElement("tbody");
+  data.forEach(row=>{const tr=document.createElement("tr");row.forEach(value=>{const td=document.createElement("td");td.textContent=String(value);tr.appendChild(td);});tbody.appendChild(tr);});
+  table.appendChild(tbody);return table;
+}
+function renderData(){
+  $("data-previews").hidden=!state.datasetReady;
+  if(!state.datasetReady)return;
+  const r=rows();
+  $("vertical-table").replaceChildren(tableOf(["Baris","A · Kode","B · Nama","C · Jumlah"],r.map((x,i)=>[i+2,x.code,x.name,x.count])));
+  $("horizontal-table").replaceChildren(tableOf(r.map(x=>x.code),[r.map(x=>x.name),r.map(x=>x.count)]));
+  const sel=$("percent-code"),keep=sel.value;sel.replaceChildren();
+  const empty=document.createElement("option");empty.value="";empty.textContent="Pilih kategori";sel.appendChild(empty);
+  r.forEach(x=>{const option=document.createElement("option");option.value=x.code;option.textContent=x.name+" ("+x.code+")";sel.appendChild(option);});
+  if(r.some(x=>x.code===keep))sel.value=keep;
+  else if(r.some(x=>x.code===state.fields["percent-code"]))sel.value=state.fields["percent-code"];
+  drawChart();
+}
+$("data-check").addEventListener("click",()=>{
+  if(!validRows())return feedback("data-feedback","Periksa 4 baris. Kode harus unik (2–10 huruf/angka), nama minimal 2 karakter, jumlah bilangan bulat 1–100. Jangan tinggalkan sel kosong.","warn");
+  state.datasetReady=true;clearClaims();renderData();
+  feedback("data-feedback","✓ Tabel valid. Sekarang gunakan kode-kodemu untuk mencoba pencarian pada tabel vertikal dan horizontal.","good");save();
+});
+$("recall-check").addEventListener("click",()=>{
+  if(["recall-1","recall-2","recall-3"].some(id=>!nonempty(id)))return feedback("recall-feedback","Isi tiga jawaban dari ingatan terlebih dahulu.","warn");
+  state.recallChecked=true;
+  feedback("recall-feedback","Pembahasan untuk pemeriksaan diri:\n1. SORT mengurutkan, FILTER menyaring baris sesuai syarat, LOOKUP mencari informasi pasangan kode.\n2. VLOOKUP mencari kode pada kolom kiri; HLOOKUP mencari kode pada baris teratas.\n3. MATCH menghasilkan nomor posisi relatif dalam rentang; INDEX mengambil isi sel pada posisi tersebut.\nBaca lagi bagian yang belum sama dengan jawabanmu, lalu perbaiki penjelasanmu.","good");save();
+});
+function lookupCheck(mode){
+  const id=mode+"-feedback";if(!requireData(id))return;
+  const code=$(mode+"-code").value,answer=$(mode+"-answer").value;
+  if(!code.trim()||!answer.trim())return feedback(id,"Isi kode serta perkiraan nama yang ditemukan sebelum memeriksa.","warn");
+  const row=rows().find(x=>normalize(x.code)===normalize(code));
+  state.lookup[mode]=Boolean(row&&normalize(row.name)===normalize(answer));
+  if(!row)feedback(id,"Kode "+code.trim()+" tidak ada pada tabelmu. Pencarian cocok persis biasanya menghasilkan #N/A. Pilih salah satu kode yang tersedia.","warn");
+  else feedback(id,(state.lookup[mode]?"✓ Jawaban tepat. ":"Masih perlu diperbaiki. ")+(mode==="v"?"Temukan "+row.code+" di kolom A, lalu baca nama pada baris yang sama. ":"Temukan "+row.code+" di baris kode teratas, lalu baca nama pada kolom yang sama. ")+"Hasilnya: "+row.name+".",state.lookup[mode]?"good":"warn");
+  save();
+}
+$("v-check").addEventListener("click",()=>lookupCheck("v"));
+$("h-check").addEventListener("click",()=>lookupCheck("h"));
+$("ref-check").addEventListener("click",()=>{
+  if(!requireData("ref-feedback"))return;
+  const code=$("ref-code").value;
+  const position=rows().findIndex(x=>normalize(x.code)===normalize(code));
+  const choice=Number($("choose-number").value);
+  const days=["Selasa","Rabu","Kamis"];
+  if(!code.trim()||!nonempty("ref-position")||!nonempty("ref-name")||!nonempty("choose-answer")||!nonempty("ref-reason"))
+    return feedback("ref-feedback","Isi semua prediksi dan alasan INDEX + MATCH sebelum memeriksa.","warn");
+  if(position<0)return feedback("ref-feedback","Kode ini tidak ada pada tabelmu. MATCH dengan cocok persis tidak menemukan kode tersebut.","warn");
+  const pOk=Number($("ref-position").value)===position+1;
+  const nOk=normalize($("ref-name").value)===normalize(rows()[position].name);
+  const cOk=normalize($("choose-answer").value)===normalize(days[choice-1]);
+  state.referenceSolved=pOk&&nOk&&cOk;
+  feedback("ref-feedback",(pOk?"✓":"○")+" MATCH = "+(position+1)+" (nomor posisi relatif dalam A2:A5).\n"+(nOk?"✓":"○")+" INDEX mengambil nama posisi "+(position+1)+": "+rows()[position].name+".\n"+(cOk?"✓":"○")+" CHOOSE("+choice+", Selasa, Rabu, Kamis) = "+days[choice-1]+".\n"+(state.referenceSolved?"Ketiga hasil benar. Alasan tertulismu akan diperiksa guru.":"Bandingkan prediksi dengan setiap hasil, lalu ubah jawaban yang belum tepat."),state.referenceSolved?"good":"warn");save();
+});
+const SVG="http://www.w3.org/2000/svg";
+function svgNode(tag,attrs={},label){
+  const el=document.createElementNS(SVG,tag);
+  Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,String(value)));
+  if(label!==undefined)el.textContent=String(label);
+  return el;
+}
+function drawChart(){
+  const svg=$("chart-svg");svg.replaceChildren();
+  if(!state.datasetReady||!validRows()){$("graph-caption").textContent="Simpan tabel untuk melihat hasilnya.";return;}
+  const r=rows(),kind=$("chart-type").value,title=$("chart-title").value.trim()||"Peminjaman Perpustakaan Kelas VIII";
+  svg.setAttribute("aria-label",title+". Pratinjau grafik "+kind);
+  svg.appendChild(svgNode("text",{x:360,y:26,"text-anchor":"middle",fill:"#183a4b","font-size":20,"font-weight":800},title.slice(0,44)));
+  const colors=["#168b86","#e7aa4a","#6397d1","#8c85c9"];
+  if(kind==="pie"){
+    const total=r.reduce((sum,x)=>sum+x.count,0),cx=267,cy=177,rad=110;let start=-Math.PI/2;
+    r.forEach((x,i)=>{
+      const end=start+2*Math.PI*x.count/total;
+      const point=ang=>(cx+rad*Math.cos(ang))+","+(cy+rad*Math.sin(ang));
+      const path="M "+cx+" "+cy+" L "+point(start)+" A "+rad+" "+rad+" 0 "+(end-start>Math.PI?1:0)+" 1 "+point(end)+" Z";
+      svg.appendChild(svgNode("path",{d:path,fill:colors[i],stroke:"#fff","stroke-width":3}));
+      svg.appendChild(svgNode("rect",{x:475,y:93+i*53,width:17,height:17,rx:4,fill:colors[i]}));
+      svg.appendChild(svgNode("text",{x:503,y:106+i*53,fill:"#284c60","font-size":15},x.name.slice(0,20)));
+      svg.appendChild(svgNode("text",{x:503,y:125+i*53,fill:"#496777","font-size":13},x.count+" dari "+total+" peminjaman"));
+      start=end;
+    });
+    $("graph-caption").textContent="Bagian dari total "+total+" peminjaman. Hitung persentase satu kategori di bawah.";
+    return;
+  }
+  const isLine=kind==="line",values=isLine?[12,16,14,21]:r.map(x=>x.count),labels=isLine?["Pekan 1","Pekan 2","Pekan 3","Pekan 4"]:r.map(x=>x.name);
+  const min=Math.min(...values),max=Math.max(...values);
+  const axisMin=!isLine&&$("chart-scale").value==="cut"?Math.max(0,Math.floor(min*.8)):0;
+  const axisMax=Math.max(axisMin+1,Math.ceil(max/5)*5);
+  const left=78,bottom=274,top=64,chartHeight=bottom-top,scale=v=>bottom-(v-axisMin)/(axisMax-axisMin)*chartHeight;
+  for(let i=0;i<=4;i++){
+    const y=bottom-i*chartHeight/4,val=axisMin+(axisMax-axisMin)*i/4;
+    svg.appendChild(svgNode("line",{x1:left,y1:y,x2:674,y2:y,stroke:"#d6e3e7","stroke-width":1}));
+    svg.appendChild(svgNode("text",{x:68,y:y+5,"text-anchor":"end",fill:"#647b86","font-size":13},Number(val.toFixed(1))));
+  }
+  if(isLine){
+    const points=values.map((v,i)=>[130+i*166,scale(v)]);
+    svg.appendChild(svgNode("polyline",{points:points.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#168b86","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"}));
+    points.forEach(([x,y],i)=>{svg.appendChild(svgNode("circle",{cx:x,cy:y,r:7,fill:"#f3b34b",stroke:"#166b72","stroke-width":3}));svg.appendChild(svgNode("text",{x,y:y-15,"text-anchor":"middle",fill:"#214758","font-size":15,"font-weight":700},values[i]));svg.appendChild(svgNode("text",{x,y:302,"text-anchor":"middle",fill:"#476b7b","font-size":14},labels[i]));});
+    $("graph-caption").textContent="Grafik garis memakai data contoh pekan 1–4. Dari pekan 2 ke 3 turun 2 peminjaman.";
+  }else{
+    values.forEach((value,i)=>{
+      const x=124+i*151,y=scale(value),height=bottom-y;
+      svg.appendChild(svgNode("rect",{x,y,width:78,height,rx:5,fill:colors[i]}));
+      svg.appendChild(svgNode("text",{x:x+39,y:y-9,"text-anchor":"middle",fill:"#204357","font-size":16,"font-weight":800},value));
+      svg.appendChild(svgNode("text",{x:x+39,y:302,"text-anchor":"middle",fill:"#476b7b","font-size":13},labels[i].slice(0,14)));
+    });
+    $("graph-caption").textContent="Grafik kolom dari data buatanmu. Sumbu mulai "+axisMin+". Nilai asli tetap sama meskipun tampilan sumbu diubah.";
+  }
+  svg.appendChild(svgNode("text",{x:27,y:181,transform:"rotate(-90 27 181)","text-anchor":"middle",fill:"#517081","font-size":14},"Jumlah peminjaman (buku)"));
+}
+$("chart-check").addEventListener("click",()=>{
+  if(!requireData("chart-feedback"))return;
+  const types=[$("chart-a").value,$("chart-b").value,$("chart-c").value],right=types[0]==="bar"&&types[1]==="line"&&types[2]==="pie";
+  const code=$("percent-code").value,chosen=rows().find(x=>x.code===code),total=rows().reduce((sum,x)=>sum+x.count,0);
+  if(!types.every(Boolean)||!chosen||!nonempty("percent-answer")||!nonempty("chart-title")||!nonempty("scale-reason"))
+    return feedback("chart-feedback","Pilih tiga grafik, satu kategori, prediksi persentasenya, judul, dan alasan skala dahulu.","warn");
+  const actual=chosen.count/total*100;
+  const percentOk=Math.abs(Number($("percent-answer").value)-actual)<=.11;
+  state.chartSolved=right&&percentOk;
+  feedback("chart-feedback",(right?"✓":"○")+" Pilihan bentuk: bandingkan kategori → kolom/batang; lihat perubahan waktu → garis; bagian dari satu total → lingkaran.\n"+
+   (percentOk?"✓":"○")+" Persentase "+chosen.name+": "+chosen.count+" ÷ "+total+" × 100 = "+Number(actual.toFixed(2))+"%.\n"+
+   "Grafik batang dari nol menjaga tinggi kolom proporsional. Memotong sumbu dapat membesar-besarkan selisih visual walau angka tidak berubah.\n"+
+   (state.chartSolved?"Pemeriksaan numerik selesai. Guru akan membaca penjelasan skala dan judulmu.":"Perbaiki pilihan atau perhitungan yang belum sesuai."),state.chartSolved?"good":"warn");save();
+});
+const questions=[
+{q:"Kamu ingin menampilkan hanya buku yang dipinjam sedikitnya 10 kali. Langkah yang sesuai adalah…",a:["Sort","Filter","MATCH"],c:1,why:"Filter menyaring baris yang memenuhi syarat tanpa mengubah pasangan data."},
+{q:"Dalam A2:A5, kode berurutan MAT, IPA, BIN, IPS. Hasil MATCH(\"BIN\",A2:A5,0) adalah…",a:["4","3","BIN"],c:1,why:"BIN adalah elemen ketiga dalam rentang yang dimulai dari baris 2."},
+{q:"CHOOSE(2,\"Selasa\",\"Rabu\",\"Kamis\") mengambil…",a:["Selasa","Rabu","Kamis"],c:1,why:"CHOOSE memilih isi berdasarkan nomor urutan yang ditulis."},
+{q:"Empat kategori buku ingin dibandingkan jumlahnya. Jenis yang paling sesuai…",a:["Kolom","Garis","Lingkaran"],c:0,why:"Panjang kolom memudahkan perbandingan antar kategori."},
+{q:"Data mingguan berurutan 12, 16, 14, 21 ingin diperiksa trennya. Pilih…",a:["Lingkaran","Kolom saja","Garis"],c:2,why:"Garis menampilkan perubahan naik dan turun sepanjang waktu."},
+{q:"Dari satu total 40 buku, 12 merupakan sains. Jenis untuk menunjukkan bagian terhadap keseluruhan…",a:["Garis","Lingkaran","Scatter"],c:1,why:"Lingkaran menunjukkan proporsi bagian dari satu total yang sama."},
+{q:"Berapa persentase 12 dari 40?",a:["12%","30%","40%"],c:1,why:"12 ÷ 40 × 100% = 30%."},
+{q:"Dari pekan 2 (16) ke pekan 3 (14), jumlah peminjaman…",a:["Naik 2","Tetap","Turun 2"],c:2,why:"14 − 16 = −2, artinya berkurang dua."},
+{q:"Grafik kolom 28 dan 35 memakai sumbu 25–40. Pernyataan yang tepat…",a:["Selisih tetap 7, tetapi visual tampak lebih besar","Selisih menjadi 10","Nilai asli berubah"],c:0,why:"Skala mengubah tampilan panjang kolom, sedangkan 35 − 28 tetap 7."},
+{q:"Agar grafik bisa dipahami tanpa melihat tabel asli, berikan…",a:["Judul, label kategori, satuan dan skala jelas","Hanya warna cerah","Efek tiga dimensi"],c:0,why:"Judul, label, satuan, dan skala membantu pembaca memeriksa apa yang digambarkan."}
+];
+function renderQuiz(){
+  $("quiz-list").replaceChildren();
+  questions.forEach((q,i)=>{
+    const container=document.createElement("div");container.className="quiz-item";
+    const fieldset=document.createElement("fieldset"),legend=document.createElement("legend");
+    legend.textContent=(i+1)+". "+q.q;fieldset.appendChild(legend);
+    q.a.forEach((answer,j)=>{
+      const label=document.createElement("label");label.className="quiz-option";
+      const input=document.createElement("input");input.type="radio";input.name="quiz-"+i;input.value=String(j);input.checked=state.quizAnswers[i]===j;
+      input.addEventListener("change",()=>{state.quizAnswers[i]=j;state.quizChecked=false;quizFeedback();save();});
+       const text=document.createElement("span");text.textContent=String.fromCharCode(65+j)+". "+answer;label.append(input,text);fieldset.appendChild(label);
+    });
+    const result=document.createElement("div");result.id="quiz-result-"+i;result.className="quiz-result";result.setAttribute("role","status");fieldset.appendChild(result);container.appendChild(fieldset);$("quiz-list").appendChild(container);
+  });
+  quizFeedback();
+}
+function score(){return questions.filter((q,i)=>state.quizAnswers[i]===q.c).length;}
+function quizFeedback(){
+  questions.forEach((q,i)=>{
+    const el=$("quiz-result-"+i);if(!el)return;
+    if(!state.quizChecked){el.textContent="";return;}
+    const correct=state.quizAnswers[i]===q.c;
+    el.textContent=(correct?"✓ Tepat. ":"↻ Periksa lagi. ")+q.why;
+    el.style.color=correct?"#177153":"#925528";
+  });
+  if(state.quizChecked)feedback("quiz-feedback","Skor latihan "+score()+" / 10. Prediksimu "+$("quiz-estimate").value+" jawaban benar. Bandingkan prediksi dengan skor, kemudian perbaiki konsep yang masih keliru.",score()>=8?"good":"warn");
+  else feedback("quiz-feedback","Lengkapi sepuluh soal, lalu tekan Periksa 10 jawaban.");
+}
+$("quiz-check").addEventListener("click",()=>{
+  if(questions.some((q,i)=>!Number.isInteger(state.quizAnswers[i])))return feedback("quiz-feedback","Masih ada soal yang belum dijawab. Lengkapi semua sepuluh soal.","warn");
+  const estimate=$("quiz-estimate").value;
+  if(estimate===""||!Number.isInteger(Number(estimate))||Number(estimate)<0||Number(estimate)>10)return feedback("quiz-feedback","Tuliskan prediksi skor berupa bilangan bulat 0–10 dahulu.","warn");
+  state.quizChecked=true;quizFeedback();save();
+});
+document.querySelectorAll("[data-color]").forEach(btn=>btn.addEventListener("click",()=>{state.color=btn.dataset.color;renderColor();save();}));
+function renderColor(){document.querySelectorAll("[data-color]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.color===state.color)));}
+function progress(){
+  const completed=[
+    state.recallChecked&&["recall-1","recall-2","recall-3"].every(nonempty),
+    state.datasetReady&&validRows()&&nonempty("data-reason"),
+    state.lookup.v&&state.lookup.h,
+    state.referenceSolved&&nonempty("ref-reason"),
+    state.chartSolved&&nonempty("chart-title")&&nonempty("scale-reason"),
+    state.quizChecked,
+    Boolean(state.color&&["reflection-proof","reflection-next","exit-1","exit-2","exit-3"].every(nonempty))
+  ].filter(Boolean).length;
+  $("progress-text").textContent=completed+" dari 7 tahap";
+  $("progress-fill").style.width=(completed/7*100)+"%";
+  $("progress-bar").setAttribute("aria-valuenow",String(completed));
+}
+function report(){
+  const get=id=>$(id).value.trim()||"(belum diisi)";
+  const r=rows();
+  return [
+    "TUGAS MANDIRI INFORMATIKA VIII — ANALISIS DATA, PERTEMUAN 1–3",
+    "Kode siswa: "+get("student-code"),
+    "Tanggal ekspor: "+new Date().toLocaleDateString("id-ID"),
+    "",
+    "01 — INGAT KEMBALI",
+    "Sort / filter / lookup: "+get("recall-1"),
+    "VLOOKUP / HLOOKUP: "+get("recall-2"),
+    "MATCH / INDEX: "+get("recall-3"),
+    "",
+    "02 — DATA BUATAN SISWA",
+    "No. | Kode | Nama | Jumlah",
+    ...r.map((x,i)=>(i+1)+" | "+x.code+" | "+x.name+" | "+state.rows[i].count),
+    "Alasan pemilihan: "+get("data-reason"),
+    "Tabel diperiksa: "+(state.datasetReady?"Ya":"Belum"),
+    "",
+    "03 — PENCARIAN DATA",
+    "Vertikal / VLOOKUP: kode "+get("v-code")+" → prediksi "+get("v-answer")+" | "+(state.lookup.v?"tepat":"perlu diperiksa"),
+    "Horizontal / HLOOKUP: kode "+get("h-code")+" → prediksi "+get("h-answer")+" | "+(state.lookup.h?"tepat":"perlu diperiksa"),
+    "",
+    "04 — FUNGSI REFERENCE",
+    "Kode: "+get("ref-code"),
+    "MATCH posisi: "+get("ref-position"),
+    "INDEX nama: "+get("ref-name"),
+    "CHOOSE("+get("choose-number")+"): "+get("choose-answer"),
+    "Alasan INDEX+MATCH: "+get("ref-reason"),
+    "Pemeriksaan ketiga fungsi: "+(state.referenceSolved?"Tepat":"Belum tepat"),
+    "",
+    "05 — GRAFIK DAN INTERPRETASI",
+    "Jenis kategori: "+get("chart-a"),
+    "Jenis tren waktu: "+get("chart-b"),
+    "Jenis bagian total: "+get("chart-c"),
+    "Judul grafik di web: "+get("chart-title"),
+    "Judul sketsa kolom di buku: ____________________ (sesuaikan dengan kategori tabel)",
+    "Pratinjau jenis: "+get("chart-type"),
+    "Skala yang dipilih: "+get("chart-scale"),
+    "Kategori persentase: "+get("percent-code"),
+    "Perkiraan persen: "+get("percent-answer")+"%",
+    "Alasan pemeriksaan skala: "+get("scale-reason"),
+    "Pemeriksaan bentuk & persen: "+(state.chartSolved?"Tepat":"Perlu diperiksa"),
+    "",
+    "06 — KUIS CAMPURAN",
+    ...questions.map((q,i)=>(i+1)+". "+q.q+"\n   Jawaban: "+(Number.isInteger(state.quizAnswers[i])?q.a[state.quizAnswers[i]]:"(kosong)")),
+    "Prediksi skor: "+get("quiz-estimate"),
+    "Skor setelah cek: "+(state.quizChecked?score()+"/10":"Belum diperiksa"),
+    "",
+    "07 — REFLEKSI DAN TIKET KELUAR",
+    "Warna: "+(state.color||"(belum dipilih)"),
+    "Bukti: "+get("reflection-proof"),
+    "Rencana ulang: "+get("reflection-next"),
+    "Pencarian vertikal: "+get("exit-1"),
+    "MATCH relatif: "+get("exit-2"),
+    "Sumbu grafik: "+get("exit-3"),
+    "",
+    "Dihasilkan dari tugas HTML mandiri. Guru memeriksa jawaban uraian dan orisinalitas data."
+  ].join("\n");
+}
+function notebookReport(){
+  const get=id=>$(id).value.trim()||"(belum diisi)";
+  const type=value=>({bar:"Kolom / batang",line:"Garis",pie:"Lingkaran"})[value]||"(belum dipilih)";
+  const quiz=questions.map((q,i)=>(i+1)+". "+(Number.isInteger(state.quizAnswers[i])?String.fromCharCode(65+state.quizAnswers[i]):"-"));
+  return [
+    "TUGAS INFORMATIKA VIII - PERTEMUAN 1-3",
+    "Nama: ____________________   Kelas: __________",
+    "Tanggal pengerjaan: ____________________",
+    "",
+    "1. INGAT KEMBALI",
+    "a. Sort / filter / lookup: "+get("recall-1"),
+    "b. VLOOKUP / HLOOKUP: "+get("recall-2"),
+    "c. MATCH / INDEX: "+get("recall-3"),
+    "",
+    "2. TABEL BUATAN SENDIRI",
+    "No. | Kode | Buku / tema | Jumlah peminjaman",
+    ...state.rows.map((x,i)=>(i+1)+" | "+(x.code||"-")+" | "+(x.name||"-")+" | "+(x.count||"-")),
+    "Alasan: "+get("data-reason"),
+    "",
+    "3. PENCARIAN",
+    "VLOOKUP: kode "+get("v-code")+" -> "+get("v-answer"),
+    "HLOOKUP: kode "+get("h-code")+" -> "+get("h-answer"),
+    "",
+    "4. MATCH, INDEX, CHOOSE",
+    "Kode: "+get("ref-code"),
+    "MATCH (posisi): "+get("ref-position"),
+    "INDEX (nama): "+get("ref-name"),
+    "CHOOSE nomor "+get("choose-number")+" -> "+get("choose-answer"),
+    "Alasan INDEX+MATCH: "+get("ref-reason"),
+    "",
+    "5. GRAFIK DAN PERHITUNGAN",
+    "A. Bandingkan kategori: "+type($("chart-a").value),
+    "B. Tren waktu: "+type($("chart-b").value),
+    "C. Bagian dari total: "+type($("chart-c").value),
+    "Judul grafik: "+get("chart-title"),
+    "Kategori persen: "+get("percent-code")+" = "+get("percent-answer")+"%",
+    "Mengapa sumbu terpotong bisa menyesatkan: "+get("scale-reason"),
+    "GAMBAR DI BUKU: satu grafik kolom/batang dari empat angka pada tabel di atas.",
+    "Sertakan judul, nama kategori, satuan dan sumbu jumlah dari nol.",
+    "",
+    "6. KUIS CAMPURAN (HURUF A/B/C)",
+    quiz.join("   "),
+    "Prediksi skor: "+get("quiz-estimate")+"/10",
+    "Skor setelah diperiksa: "+(state.quizChecked?score()+"/10":"(belum diperiksa)"),
+    "Satu hal yang perlu diperbaiki: ____________________",
+    "",
+    "7. REFLEKSI DAN TIKET KELUAR",
+    "Warna: "+(state.color||"(belum dipilih)"),
+    "Bukti: "+get("reflection-proof"),
+    "Rencana belajar ulang: "+get("reflection-next"),
+    "a. Pencarian vertikal: "+get("exit-1"),
+    "b. Posisi MATCH: "+get("exit-2"),
+    "c. Sumbu grafik: "+get("exit-3"),
+    "",
+    "Kumpulkan BUKU TULIS pada PERTEMUAN KE-4 minggu depan."
+  ].join("\n");
+}
+$("show-notebook").addEventListener("click",()=>{
+  $("notebook-preview").textContent=notebookReport();
+  $("notebook-preview").hidden=false;
+  $("show-notebook").setAttribute("aria-expanded","true");
+  $("notebook-preview").focus();
+});
+$("download-work").addEventListener("click",()=>{
+  const code=$("student-code").value.trim().replace(/[^a-zA-Z0-9_-]/g,"_").slice(0,30)||"siswa";
+  const blob=new Blob(["\ufeff"+report()],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="Tugas_Data_VIII_P1-3_"+code+".txt";document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  $("export-feedback").textContent="Berkas jawaban berhasil dibuat. Periksa folder Unduhan.";
+});
+$("print-work").addEventListener("click",()=>{$("print-report").textContent=report();window.print();});
+$("reset-work").addEventListener("click",()=>{if(!window.confirm("Hapus pekerjaan dan mulai lagi? Pastikan jawaban penting sudah dicatat di buku tulis."))return;try{localStorage.removeItem(KEY);}catch(err){}window.location.reload();});
+renderEditor();
+if(!validRows()){state.datasetReady=false;clearClaims();}
+renderData();
+renderQuiz();
+renderColor();
+if(state.recallChecked)feedback("recall-feedback","Ingatan sudah pernah diperiksa. Kamu dapat mencoba lagi setelah jeda.","good");
+progress();save();
+</script>
+</body></html>
